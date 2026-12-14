@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Ecosystem: how the public resources fit together</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/ecosystem.md</div>
+<h1 id="ecosystem-how-the-public-resources-fit-together">Ecosystem: how the public resources fit together</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>Several public resources cover MPEG-I Scene Description. Each has its own role. This repository links to them and
+does not copy them. Facts below were checked on 2026-12-11; implementation status per extension is in
+<a href="../docs/implementations.html">implementations.md</a>.</p>
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Role</th>
+<th>Authoritative for</th>
+<th>Not authoritative for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISO/IEC 23090-14 and 23090-24</td>
+<td>The standards and their published electronic inserts</td>
+<td>Normative text, schemas, reference and conformance software snapshots</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MPEG GitLab (MPEG members)</td>
+<td>Development of the Part 24 software, test scenarios and assets; contribution tracking</td>
+<td>Live development state</td>
+<td>Public information</td>
+</tr>
+<tr>
+<td><strong>MPEGGroup/Scene-Description</strong> (this repository)</td>
+<td>Contributor entry point: register, workflow, navigation, public extension packages</td>
+<td>Public register and procedures, once adopted by WG 3</td>
+<td>Normative content; software</td>
+</tr>
+<tr>
+<td>KhronosGroup/glTF-Community</td>
+<td>Hosting of registered vendor extension packages</td>
+<td>Registered package location</td>
+<td>ISO/IEC text</td>
+</tr>
+<tr>
+<td><a href="https://mpeg-sd.org/">mpeg-sd.org</a></td>
+<td>Informative tutorial: architecture, dynamic scenes, extension examples</td>
+<td>— (informative)</td>
+<td>Status, edition, register</td>
+</tr>
+<tr>
+<td><a href="https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/">5G-MAG Reference Tools</a></td>
+<td>Open-source implementations, authoring tools, reference scenes and demonstrations</td>
+<td>Their own software</td>
+<td>MPEG reference software or conformance</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mpeg-sdorg">mpeg-sd.org</h2>
+<p>An independent, informative site maintained outside this repository. It has three pages: an architecture overview
+(Presentation Engine and Media Access Function), dynamic scenes (scene updates) and an extensions introduction with
+two examples. It gives no edition or project status and has no outgoing links.</p>
+<p>Proposed complementary roles (subject to the site maintainer's agreement):</p>
+<ul>
+<li>mpeg-sd.org stays the tutorial and showcase entry for newcomers;</li>
+<li>this repository is the authoritative place for status, the extension register, the contribution workflow and the
+  links to Part 24 software and tests.</li>
+</ul>
+<p>Proposed cross-links:</p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This README, Introduction</td>
+<td>mpeg-sd.org home page (done in this repository)</td>
+</tr>
+<tr>
+<td>Extension pages of <code>MPEG_scene_dynamic</code>, <code>MPEG_texture_video</code>, <code>MPEG_audio_spatial</code></td>
+<td>the matching mpeg-sd.org pages (when agreed)</td>
+</tr>
+<tr>
+<td>mpeg-sd.org Extensions page</td>
+<td>this repository's extension register (proposal to the site maintainer)</td>
+</tr>
+<tr>
+<td>mpeg-sd.org footer</td>
+<td>edition status in this README, section 2 (proposal to the site maintainer)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5g-mag-reference-tools">5G-MAG Reference Tools</h2>
+<p>5G-MAG maintains open-source tools that implement MPEG-I Scene Description:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Repository</th>
+<th>Kind</th>
+<th>Public state (2026-12-11)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blender exporter</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-blender-exporter">rt-xr-blender-exporter</a></td>
+<td>Authoring tool</td>
+<td>Release v1.1.0 (2025-04-16)</td>
+</tr>
+<tr>
+<td>Reference scenes</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content">rt-xr-content</a></td>
+<td>Content</td>
+<td>PRs 41 and 47 merged (scenes aligned with the 2nd edition draft; timed accessor scenes)</td>
+</tr>
+<tr>
+<td>glTFast-based parser</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast">rt-xr-gITFast</a></td>
+<td>Implementation</td>
+<td>PR 16 merged (extension and interactivity fixes)</td>
+</tr>
+<tr>
+<td>Media Access Function</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-maf-native">rt-xr-maf-native</a></td>
+<td>Implementation</td>
+<td>PR 33 merged (timed metadata tracks); tag 7 (2026-12-04)</td>
+</tr>
+<tr>
+<td>Unity player (Windows, Android)</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player">rt-xr-unity-player</a></td>
+<td>Implementation, demonstration</td>
+<td>PR 126 merged (XR Scene Player); pre-release v1.2.0-rc1 (2026-12-07)</td>
+</tr>
+<tr>
+<td>MAF Unity plugin</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-maf-plugin">rt-xr-maf-plugin</a></td>
+<td>Implementation</td>
+<td>Archived (2024-12-06)</td>
+</tr>
+<tr>
+<td>Scene validator</td>
+<td>rt-xr-content PR 45</td>
+<td>External validator</td>
+<td>Closed without merge (2026-10-24); follow-up in <a href="https://github.com/5G-MAG/glTF-Validator/pull/9">5G-MAG/glTF-Validator PR 9</a>, open</td>
+</tr>
+</tbody>
+</table>
+<p>How this evidence is used here:</p>
+<ul>
+<li>It is recorded per extension as <strong>external implementation experience</strong>, with version, the specification edition
+  it claims and the date it was checked. It never counts as MPEG reference software or as proof of conformance.</li>
+<li>The 5G-MAG coverage matrix is a starting point. Each entry is checked against code where possible. Entries are
+  <em>verified</em> (handling seen in code at a pinned commit or release), <em>in review</em> (open pull request), <em>claimed, not
+  verified</em> (documentation only) or <em>not found</em> (absent from every branch).</li>
+<li>Several 5G-MAG components cite the 2024 draft of the 2nd edition; the published edition is ISO/IEC 23090-14:2025.
+  Naming differences in the 5G-MAG documentation are listed in <a href="../docs/known-discrepancies.html">known-discrepancies.md</a>.</li>
+<li>Reference scenes and validation rules can become inputs to ISO/IEC 23090-24. They become
+  MPEG test assets or conformance software only through an MPEG input contribution, under the Part 24 procedures
+  and with their licensing clarified (<a href="../docs/part24.html">part24.md</a>).</li>
+</ul>
+<p>Only public repositories are used as evidence.</p>
+</main><script src="../assets/preview.js"></script></body></html>

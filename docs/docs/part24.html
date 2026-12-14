@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Part 24: test scenarios, assets, reference software and validator</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html" class="here">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/part24.md</div>
+<h1 id="part-24-test-scenarios-assets-reference-software-and-validator">Part 24: test scenarios, assets, reference software and validator</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>This page links ISO/IEC 23090-14 (Part 14) extension development to the ISO/IEC 23090-24 (Part 24) deliverables.
+It summarises the approved procedures in <strong>WG 3 N1771 / MDS 26163</strong> ("Procedures for test scenarios and reference
+software development for MPEG-I Scene Description", approved 2026-06-08). Those procedures are authoritative. The
+MPEG 156 output list names a successor, WG 3 N1897 / MDS 26788; reconcile this page with it when it is issued. The
+development repositories in MPEG GitLab keep their own authoritative content; this page only provides navigation.</p>
+<h2 id="1-what-every-extension-owes-part-24">1 What every extension owes Part 24</h2>
+<p>Every extension in ISO/IEC 23090-14 is expected to provide the following (N1771 clause 3.1; N1896 editor's draft
+clause 5):</p>
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Due</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schema (in the standard and as a JSON document), semantics, processing model, conformance requirements</td>
+<td>before the extension leaves the TuC</td>
+<td>MPEG documents; published schemas on the <a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/">ISO site</a> and in this repository</td>
+</tr>
+<tr>
+<td>Example content that uses the extension</td>
+<td>within <strong>one</strong> MPEG meeting after the technology is added</td>
+<td>MPEG GitLab <a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/assets">software/assets</a></td>
+</tr>
+<tr>
+<td>Reference implementation in the reference software, and in the conformance software</td>
+<td>within <strong>two</strong> MPEG meetings</td>
+<td>MPEG GitLab <a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/reference">software/reference</a> and <a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/23090-24-gltf-validator">23090-24-gltf-validator</a></td>
+</tr>
+<tr>
+<td>Carriage: a sample file for each new format definition, integrated with the reference software; carriage library code advised</td>
+<td>with the reference implementation</td>
+<td>MPEG GitLab <a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/23090-24-carriage">23090-24-carriage</a></td>
+</tr>
+<tr>
+<td>Validator unit tests with the test content</td>
+<td>with the validator implementation</td>
+<td>MPEG GitLab <a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/23090-24-gltf-validator">23090-24-gltf-validator</a></td>
+</tr>
+</tbody>
+</table>
+<p>If a deliverable is missing, it is recorded in the draft and in the register.</p>
+<ul>
+<li>N1771 says the feature is "expected to be removed".</li>
+<li>The N1896 editor's draft requires a recorded WG 3 decision instead: retain, return to the TuC, defer or remove
+  (<a href="../docs/extension-development.html#5-delivery-obligations">extension-development.md</a>).</li>
+</ul>
+<p>The register shows each extension's status for these deliverables: see the
+<a href="../index.html#3-mpeg-extension-register">extension register</a> and <a href="../docs/implementations.html">implementations.md</a>.</p>
+<h2 id="2-test-scenarios">2 Test scenarios</h2>
+<ul>
+<li>An extension is supported by one or more well-defined, agreed scenarios (N1771 clause 2.2).</li>
+<li>A new scenario is proposed through an input contribution to an MPEG meeting. The issue form
+  <a href="../.github/ISSUE_TEMPLATE/11-test-scenario.yml">Test scenario</a> prepares it, using the N1771 template: title,
+  description, required test assets, current support, and criteria.</li>
+<li>Agreed scenarios are kept in <a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/test-assets">MPEG GitLab: test-assets</a>.</li>
+<li><strong>Meeting the reference-software requirement.</strong> It is enough to show that the reference software correctly
+  processes the test scenario.</li>
+<li>The scenario has at least one glTF scene description, in textual format, that uses the extension.</li>
+<li>It should build on an available asset.</li>
+<li>It states its dependencies on other extensions.</li>
+<li>N1771 marks this procedure as "recommended, but needs final verification".</li>
+<li>Example from N1771: a video-texture scenario extends the <code>conferenceroom</code> asset with a video texture that shows
+  <code>bbb.mp4</code> on a rectangular mesh. N1771 writes the extension as <code>MPEG_video_texture</code>; the normative identifier is
+  <code>MPEG_texture_video</code> (<a href="../docs/known-discrepancies.html">known discrepancies</a>).</li>
+</ul>
+<h2 id="3-test-assets">3 Test assets</h2>
+<ul>
+<li><strong>Available assets</strong> (N1771 clause 2.6): conference room, living room, island, chair, <code>bbb.mp4</code>, a longdress point
+  cloud frame, the scenario 11 forest scene with spatial audio, and the clustered spatial audio scene. Licences are
+  as stated per asset; several are under CC BY 4.0.</li>
+<li><strong>Uploading.</strong> Create a new branch in
+  <a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/assets">software/assets</a> with a README that
+  describes the asset and the extensions it uses, and push large binaries with Git LFS. A supporting input
+  contribution is possible but not advised (N1771 clause 5.5).</li>
+<li><strong>Calls for test data</strong> (N1771 clause 2.4): 2D overlays and video textures, captured 2D/3D content, game content,
+  cinematographic scenes, VR, mesh and point cloud content.</li>
+<li><strong>Large 3D scan datasets</strong> (N1771 clause 2.9): the 3RScan and 3DSSG datasets are converted to glTF with the
+  <a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/gltfconversiontool">gltfconversiontool</a>.</li>
+<li><strong>Public snapshots</strong> of the assets are published with ISO/IEC 23090-24:
+  <a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/">assets-main</a> and
+  <a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/">Amd 1 assets-1.0</a>.</li>
+</ul>
+<p>Restricted assets are not copied into this public repository. External reference scenes, for example 5G-MAG
+<code>rt-xr-content</code>, become MPEG test assets only through an input contribution (<a href="../docs/ecosystem.html">ecosystem.md</a>).</p>
+<h2 id="4-validator-development">4 Validator development</h2>
+<p>The conformance software extends the Khronos glTF-Validator (Dart). For each extension (N1771 clause 2.8):</p>
+<ol>
+<li>create sample glTF files that use the extension;</li>
+<li>generate a validation report for each sample file;</li>
+<li>create an <code>asset.json</code> with the paths to the sample files;</li>
+<li>implement the test scripts (one Dart test file per extension, for example <code>mpeg_media_test.dart</code>, with a data
+   folder);</li>
+<li>run <code>dart run</code> in the root folder of the glTF-Validator.</li>
+</ol>
+<p>Test content used to validate an extension in the validator must come with a unit test and be hosted with it.</p>
+<p><strong>Upstream promotion</strong> (N1771 clause 6.1): the MPEG extensions are contributed to KhronosGroup/glTF-Validator
+through a fork in MPEGGroup (<a href="https://github.com/MPEGGroup/glTF-Validator">MPEGGroup/glTF-Validator</a>, PR 1 open).
+Committers sign the Khronos open-source CLA when they open the pull request upstream. The licence model for the
+upstream contribution is an open liaison item (<a href="../docs/liaison-history.html">liaison-history.md</a>).</p>
+<h2 id="5-gitlab-conventions">5 GitLab conventions</h2>
+<p>These apply to the MPEG GitLab software repositories (N1771 clause 5).</p>
+<ul>
+<li><strong>Commit message:</strong> <code>&lt;optional WIP&gt; &lt;type&gt;(#&lt;issue id&gt; &lt;optional scope&gt;): &lt;description&gt;</code>, where type is one of
+  <code>feat</code>, <code>fix</code>, <code>hotfix</code>, <code>style</code>, <code>refacto</code>, <code>test</code>, <code>doc</code> or <code>chore</code>.</li>
+<li><strong>Branch name:</strong> <code>&lt;type&gt;/&lt;initials&gt;_&lt;WhyInPascalCase&gt;</code>. Keep it up to date with <code>develop</code> by rebasing
+  (recommended) or merging.</li>
+<li><strong>Merge requests</strong> target <code>develop</code> and use the merge request template of the reference software and the
+  validator. The description of a merge request is input to the Scene Description AHG at the next MPEG meeting.</li>
+<li><strong>Access:</strong> an MPEG GitLab account is required. If you have an account but cannot access the projects, send your
+  name and GitLab username to the GitLab managers (N1771 clause 5.6; roles in <a href="../docs/governance.html#2-roles">governance.md</a>).
+  Do not post personal data in public issues.</li>
+</ul>
+<h2 id="6-how-this-repository-connects-to-part-24">6 How this repository connects to Part 24</h2>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Authoritative location</th>
+<th>Shown here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreed test scenarios</td>
+<td>MPEG GitLab test-assets</td>
+<td>Scenario issue form; per-extension status</td>
+</tr>
+<tr>
+<td>Test assets and vectors</td>
+<td>MPEG GitLab software/assets</td>
+<td>Status per extension (from public ISO/IEC snapshots); no copies</td>
+</tr>
+<tr>
+<td>Reference software</td>
+<td>MPEG GitLab software/reference</td>
+<td>Status per extension; public snapshot links</td>
+</tr>
+<tr>
+<td>Conformance software / validator</td>
+<td>MPEG GitLab 23090-24-gltf-validator; MPEGGroup/glTF-Validator</td>
+<td>Status per extension; known defects</td>
+</tr>
+<tr>
+<td>Carriage</td>
+<td>MPEG GitLab 23090-24-carriage</td>
+<td>Link only</td>
+</tr>
+<tr>
+<td>Merge request status</td>
+<td>MPEG GitLab</td>
+<td>Not mirrored (MPEG members only)</td>
+</tr>
+</tbody>
+</table>
+<p>Repository list with responsibilities: <a href="../docs/repositories.html">repositories.md</a>.</p>
+</main><script src="../assets/preview.js"></script></body></html>

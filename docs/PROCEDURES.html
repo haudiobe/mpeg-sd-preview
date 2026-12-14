@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Procedures for MPEG-I Scene Description glTF extensions</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="index.html">Home</a><a href="index.html#1-introduction">Learn</a><a href="docs/extensions/index.html">Extensions</a><a href="docs/implementations.html">Implementations</a><a href="docs/gaps.html">Missing deliverables</a><a href="docs/khronos-status.html">Khronos</a><a href="docs/contributor-workflow.html">Contribute</a><a href="docs/part24.html">Part 24</a><a href="docs/repositories.html">Repositories</a><a href="site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="index.html">MPEGGroup/Scene-Description</a> / PROCEDURES.md</div>
+<h1 id="procedures-for-mpeg-i-scene-description-gltf-extensions">Procedures for MPEG-I Scene Description glTF extensions</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>This repository is proposed as the living operational source of truth for the
+procedures, registration and status tracking of MPEG glTF 2.0 extensions
+specified in ISO/IEC 23090-14 (MPEG-I Scene Description) and of the related
+conformance work in ISO/IEC 23090-24.</p>
+<h2 id="relationship-to-mpeg-output-documents">Relationship to MPEG output documents</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WG 3 N1835 / MDS 26504 (July 2026)</td>
+<td>Approved procedures. Content carried into these pages; see <a href="docs/traceability.html">traceability</a>.</td>
+</tr>
+<tr>
+<td>m78838 (MPEG#156)</td>
+<td>Contribution proposing updates to MDS 26504 for KhronosGroup/glTF-Community. Mapped in <a href="docs/traceability.html">traceability</a>.</td>
+</tr>
+<tr>
+<td>WG 3 N1891 / MDS 26781 (MPEG#156 recommendations, Hangzhou, 2026-10-23, status Approved)</td>
+<td>Adopted Part 14 statement on submission to KhronosGroup/glTF-Community; see <a href="docs/khronos-submission.html">Khronos submission</a>.</td>
+</tr>
+<tr>
+<td>WG 3 N1896 / MDS 26787</td>
+<td>"Procedures for standard development for ISO/IEC 23090-14", the MPEG#156 successor of MDS 26504. <strong>Not yet reconciled</strong> with these pages.</td>
+</tr>
+<tr>
+<td>WG 3 N1910 / MDS 26801</td>
+<td>"Draft registration of Khronos extensions 2nd edition and Amd.1". Source for extension status.</td>
+</tr>
+<tr>
+<td>WG 3 N1897 / MDS 26788</td>
+<td>"Procedures for test scenarios and reference software development for MPEG-I Scene Description" (ISO/IEC 23090-24).</td>
+</tr>
+</tbody>
+</table>
+<p>Rules of precedence:</p>
+<ol>
+<li>ISO/IEC directives and WG 3 decisions recorded in MPEG output documents
+   take precedence over this repository.</li>
+<li>Until WG 3 approves this repository as the successor, the MPEG output
+   documents above remain authoritative. Where this repository and N1896
+   differ, N1896 prevails and this repository shall be corrected.</li>
+<li>Normative identifiers (extension names, clause numbers, document numbers)
+   shall be reproduced exactly as in the ISO/IEC text. They shall not be
+   changed by an edit in this repository.</li>
+<li>Existing MPEG repositories (MPEG GitLab, MPEGGroup GitHub, gitlab.com
+   projects) are preserved; this repository does not replace them.</li>
+</ol>
+<h2 id="contents">Contents</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="docs/projects.html">docs/projects.md</a></td>
+<td>ISO/IEC 23090-14 and 23090-24 projects, editions and extension lists</td>
+</tr>
+<tr>
+<td><a href="docs/extension-development.html">docs/extension-development.md</a></td>
+<td>Extension principles, naming, workflow stages, delivery obligations, consistency checks, metadata template</td>
+</tr>
+<tr>
+<td><a href="docs/khronos-submission.html">docs/khronos-submission.md</a></td>
+<td>Prefix registration, glTF-Community submission, CLA dependency, legacy pull requests</td>
+</tr>
+<tr>
+<td><a href="docs/licensing.html">docs/licensing.md</a></td>
+<td>ISO/IEC copyright notice, licence information, CLA scope</td>
+</tr>
+<tr>
+<td><a href="docs/publication.html">docs/publication.md</a></td>
+<td>Publication eligibility; public register and restricted record</td>
+</tr>
+<tr>
+<td><a href="docs/maintenance.html">docs/maintenance.md</a></td>
+<td>Maintenance of published extensions; Khronos migration tracking; responsibilities</td>
+</tr>
+<tr>
+<td><a href="docs/submission-approval-gate.html">docs/submission-approval-gate.md</a></td>
+<td>Approval gate for external submissions and publication</td>
+</tr>
+<tr>
+<td><a href="docs/conformance.html">docs/conformance.md</a></td>
+<td>ISO/IEC 23090-24, reference software, test scenarios, validator, test assets</td>
+</tr>
+<tr>
+<td><a href="docs/governance.html">docs/governance.md</a></td>
+<td>Roles, repository responsibilities, continuity</td>
+</tr>
+<tr>
+<td><a href="docs/account-transition.html">docs/account-transition.md</a></td>
+<td>Transition from the technical-preparation account to the official WG 3 GitHub identity</td>
+</tr>
+<tr>
+<td><a href="docs/liaison-history.html">docs/liaison-history.md</a></td>
+<td>Historical index of liaison documents with Khronos</td>
+</tr>
+<tr>
+<td><a href="docs/lifecycle.html">docs/lifecycle.md</a></td>
+<td>Lifecycle stages, transition guards, checklists, approvals, delivery obligations, high-level workflow (N1835 Figure 1)</td>
+</tr>
+<tr>
+<td><a href="docs/operations.html">docs/operations.md</a></td>
+<td>Operating the platform: roles, meeting cycle, register changes, labels, project board, issue forms, public and internal views</td>
+</tr>
+<tr>
+<td><a href="docs/automation.html">docs/automation.md</a></td>
+<td>Workflows, permissions, human gates, proposed repository settings, security, testing</td>
+</tr>
+<tr>
+<td><a href="docs/traceability.html">docs/traceability.md</a></td>
+<td>Requirement-level traceability of N1835, m78838 and N1891 (generated from <code>registry/requirements.yaml</code>)</td>
+</tr>
+<tr>
+<td><a href="docs/issues-found.html">docs/issues-found.md</a></td>
+<td>Outdated, duplicated and inconsistent passages found in N1835</td>
+</tr>
+<tr>
+<td><a href="CONTRIBUTING.html">CONTRIBUTING.md</a></td>
+<td>How to raise issues and pull requests in this repository</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MPEGGroup/Scene-Description/tree/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3/templates/">templates/</a></td>
+<td>Extension package README skeleton and meeting-report template</td>
+</tr>
+<tr>
+<td><a href="registry/extensions.yaml">registry/extensions.yaml</a></td>
+<td>Machine-readable extension register with lifecycle state (schema in <code>registry/schema/</code>); generated views in <a href="https://github.com/MPEGGroup/Scene-Description/tree/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3/docs/status/">docs/status/</a>, the README dashboard and <a href="site/">site/</a></td>
+</tr>
+<tr>
+<td><a href="registry/lifecycle.yaml">registry/lifecycle.yaml</a>, <a href="registry/milestones.yaml">registry/milestones.yaml</a>, <a href="registry/requirements.yaml">registry/requirements.yaml</a></td>
+<td>Lifecycle model, milestone calendar, procedure requirements</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MPEGGroup/Scene-Description/tree/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3/tools/">tools/</a></td>
+<td>Package validator, provenance manifest, transform replay, registry report generator, publication and format checks</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MPEGGroup/Scene-Description/tree/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3/migration/edition1/">migration/edition1/</a></td>
+<td>Provenance manifest and documented changes of the Edition 1 migration</td>
+</tr>
+</tbody>
+</table>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>"shall" denotes a requirement of this procedure, "should" a recommendation,
+  "may" a permission.</li>
+<li>Statuses not verifiable from the cited sources are written as
+  "to be confirmed from <identifier>".</li>
+<li>Each page carries a PROPOSED status line until WG 3 approval.</li>
+</ul>
+</main><script src="assets/preview.js"></script></body></html>

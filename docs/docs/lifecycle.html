@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Extension lifecycle</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/lifecycle.md</div>
+<h1 id="extension-lifecycle">Extension lifecycle</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>Back to <a href="../PROCEDURES.html">PROCEDURES.md</a>. Machine-readable model:
+<a href="../registry/lifecycle.yaml">registry/lifecycle.yaml</a>. Checked by
+<code>tools/lifecycle.py</code>. The stage descriptions and obligations themselves are in
+<a href="../docs/extension-development.html#3-workflow-stages">extension-development.md</a>; this
+page explains how the register records progress and what controls a change of
+stage.</p>
+<p>The lifecycle model is an operational aid. A stage records what WG 3, ISO or
+Khronos has already done; it never replaces a WG 3 decision. Every approval in
+the register is a record of a human decision taken elsewhere (WG 3 output
+document, meeting decision, ISO/IEC publication, or the approval record of the
+<a href="../docs/submission-approval-gate.html">submission and publication gate</a>). No workflow or
+tool adds an approval or changes a stage.</p>
+<h2 id="stages">Stages</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Meaning</th>
+<th>Enters when (in addition to all earlier requirements)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proposed</code></td>
+<td>A technology proposal exists</td>
+<td>Proposal issue or input contribution recorded</td>
+</tr>
+<tr>
+<td><code>tuc</code></td>
+<td>Technologies under Consideration</td>
+<td>Use case, overlap analysis, coordinator; WG 3 accepts it into the TuC</td>
+</tr>
+<tr>
+<td><code>development</code></td>
+<td>In a WD or amendment text</td>
+<td>Required content (schema, semantics, processing model, conformance); naming rules; schema and draft synchronised; WG 3 decision; incorporation meeting recorded</td>
+</tr>
+<tr>
+<td><code>mpeg-approved</code></td>
+<td>Text approved at an ISO stage and snapshot tagged</td>
+<td>One-meeting deliverables; immutable tag; consistency checks; WG 3 approval at DIS/FDIS or ISO publication</td>
+</tr>
+<tr>
+<td><code>published</code></td>
+<td>Package in the MPEG public repository</td>
+<td>Publication basis; public package; licence metadata; publication gate approval</td>
+</tr>
+<tr>
+<td><code>khronos-submitted</code></td>
+<td>Pull request open in KhronosGroup/glTF-Community</td>
+<td>Prefix registered; CLA accepted; package validated; legacy disposition; pull request and submission data recorded; review tracking; submission gate approval</td>
+</tr>
+<tr>
+<td><code>khronos-hosted</code></td>
+<td>Merged in glTF-Community</td>
+<td>Hosted location recorded; superseded material marked</td>
+</tr>
+<tr>
+<td><code>maintained</code></td>
+<td>Deliverables complete; under maintenance</td>
+<td>Two-meeting deliverables; validator rules; implementation, conformance and validator states; WG 3 confirmation</td>
+</tr>
+<tr>
+<td><code>superseded</code>, <code>withdrawn</code></td>
+<td>Terminal</td>
+<td>WG 3 decision (and successor for <code>superseded</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Submission to Khronos and adoption by Khronos are separate milestones
+(<code>khronos-submitted</code>, <code>khronos-hosted</code>): an extension can be complete for the
+ISO/IEC project while it still awaits Khronos review. Each register entry also
+records separate status dimensions shown on the dashboard: <code>mpeg_approval</code>,
+<code>publication</code>, <code>khronos</code>, <code>implementation</code>, <code>conformance</code> and <code>validator</code>.
+<code>null</code> means that no source evidences a value; it is never replaced by a guess.</p>
+<h2 id="transition-guards">Transition guards</h2>
+<ul>
+<li><strong>Forward:</strong> one stage at a time. A stage cannot be skipped. The target
+  stage's checklist items, approvals, dimension values and fields must all be
+  recorded, together with those of every earlier stage.</li>
+<li><strong>Blocked:</strong> while <code>lifecycle.blocked</code> is set, no forward transition is
+  possible.</li>
+<li><strong>Backward:</strong> allowed only with a recorded WG 3 decision for that transition
+  (<code>for_transition</code> in the approval), e.g. returning a feature to the TuC after
+  a missing deliverable. The decision must be added in the same pull request;
+  an approval bound to one transition never counts for another stage.</li>
+<li><strong>Approval records:</strong> an approval counts only if its <code>record</code> cites a
+  document (WG 3 N-number, m-number, MDS number, ISO/IEC reference or https
+  URL). Placeholders and duplicate approvals for the same gate are reported.</li>
+<li><strong>New entries:</strong> an entry added to the register (or renumbered) is checked as
+  a whole against the model; entering beyond <code>proposed</code> is a consequential
+  change.</li>
+<li><strong>Terminal:</strong> <code>superseded</code> or <code>withdrawn</code> need a WG 3 decision.</li>
+<li><strong>Grandfathering:</strong> extensions approved before these procedures carry a
+  <code>grandfathered</code> record naming the stage up to which earlier requirements are
+  deemed met and why (normally: ISO/IEC publication is the approval record).
+  It covers only requirements of the entry's current stage or earlier, and
+  never requirements of later stages (<code>tools/lifecycle.py check</code> reports a
+  record that tries). A new or changed grandfathering record must cite the WG 3
+  decision that authorises it (<code>grandfathered.decision</code>); the PR quality gate
+  fails without it and lists every grandfathering change as consequential.</li>
+</ul>
+<p>Check a planned change before opening the pull request:</p>
+<pre><code>python -I tools/lifecycle.py transition 14 khronos-submitted
+</code></pre>
+<p>The pull-request gate re-evaluates every stage change in
+<code>registry/extensions.yaml</code> with the same rules (<a href="../docs/automation.html#human-gates">automation</a>).</p>
+<h2 id="checklists">Checklists</h2>
+<p>Checklist items are defined once in <code>registry/lifecycle.yaml</code> (<code>checklist</code>) with
+the requirement they implement. An entry records each item as
+<code>{done: true|false, evidence: &lt;reference&gt;}</code>. An item marked done without
+evidence is an error. Evidence is a public reference only: a commit, a pull
+request, a tool report, an ISO/IEC publication, a WG 3 document number.</p>
+<h2 id="approvals">Approvals</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Decided by</th>
+<th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wg3-tuc</code></td>
+<td>WG 3</td>
+<td>contribution disposition or output document</td>
+</tr>
+<tr>
+<td><code>wg3-wd</code></td>
+<td>WG 3</td>
+<td>output document</td>
+</tr>
+<tr>
+<td><code>wg3-stage</code></td>
+<td>WG 3 / ISO</td>
+<td>output document or ISO/IEC publication</td>
+</tr>
+<tr>
+<td><code>publication-gate</code></td>
+<td>gate approver</td>
+<td>approval record (<a href="../docs/submission-approval-gate.html">gate</a>)</td>
+</tr>
+<tr>
+<td><code>submission-gate</code></td>
+<td>gate approver</td>
+<td>approval record</td>
+</tr>
+<tr>
+<td><code>wg3-maintenance</code></td>
+<td>WG 3</td>
+<td>output document or meeting decision</td>
+</tr>
+<tr>
+<td><code>wg3-supersede</code></td>
+<td>WG 3</td>
+<td>output document</td>
+</tr>
+</tbody>
+</table>
+<p>Approval records in the register name the record, never the content of a
+restricted document. A pull request that adds an approval record needs the
+<code>human-approval:confirmed</code> label from a maintainer who checked the record
+(<a href="../docs/automation.html#human-gates">automation</a>).</p>
+<h2 id="blocked">Blocked</h2>
+<table>
+<thead>
+<tr>
+<th><code>reason_class</code></th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>normative-discrepancy</code></td>
+<td>The published ISO/IEC text, a schema and a repository disagree. Needs a WG 3 decision or a maintenance action. Use the <em>Normative discrepancy</em> issue form.</td>
+</tr>
+<tr>
+<td><code>external-dependency</code></td>
+<td>Repository, CLA, licensing or infrastructure issue. It is recorded as an external dependency and raised through the MPEG–Khronos liaison process; it is not a technical gap of the extension.</td>
+</tr>
+<tr>
+<td><code>decision-pending</code></td>
+<td>A recorded decision (WG 3, coordinator, Khronos review) is open.</td>
+</tr>
+<tr>
+<td><code>missing-deliverable</code></td>
+<td>A delivery obligation is overdue (see below).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delivery-obligations">Delivery obligations</h2>
+<p>Counted in MPEG meetings from <code>lifecycle.incorporated_meeting</code>, the meeting at
+which the technology first entered the WD or amendment text
+(<a href="../docs/extension-development.html#5-delivery-obligations">extension-development</a>):</p>
+<ul>
+<li>within one meeting: valid example, expected behaviour, dependency
+  information, validator tracking issue (<code>one_meeting_deliverables</code>);</li>
+<li>within two meetings: reference implementation or agreed path, positive and
+  negative validation cases, test-scenario evidence, implementation-status
+  update (<code>two_meeting_deliverables</code>).</li>
+</ul>
+<p><code>tools/deadlines.py</code> reports due and overdue obligations, the meeting milestones
+of <a href="../registry/milestones.yaml">registry/milestones.yaml</a> and dated external
+milestones such as the Khronos vendor migration deadline. If a deliverable is
+missing, the editor adds a note to the draft, the register shows the missing
+item (<code>blocked: missing-deliverable</code>), and WG 3 decides to retain the feature,
+return it to the TuC, defer it or remove it. Nothing is removed automatically.</p>
+<h2 id="high-level-workflow">High-level workflow</h2>
+<p>Figure 1 of WG 3 N1835 shows the relation between ISO stages, repositories and
+Khronos. The diagram below carries its content. Internal project names are
+generalised to "MPEG internal repository"; the Khronos target is updated to
+KhronosGroup/glTF-Community (WG 3 N1891), and publication and submission pass
+the approval gate. The last two points are proposed changes.</p>
+<pre><code class="language-mermaid">flowchart LR
+  subgraph ISO[&quot;ISO/IEC stages&quot;]
+    WD --&gt; CD --&gt; DIS --&gt; FDIS --&gt; IS
+  end
+  subgraph INT[&quot;MPEG internal repository&quot;]
+    B[&quot;development branch per feature&quot;]
+  end
+  subgraph PUB[&quot;MPEG public repositories (GitHub)&quot;]
+    P[&quot;MPEGGroup/Scene-Description (packages, register)&quot;]
+    G[&quot;MPEGGroup/glTF (submission branches)&quot;]
+  end
+  K[&quot;KhronosGroup/glTF-Community&quot;]
+  WD -- &quot;create branch&quot; --&gt; B
+  CD -- &quot;tag: edition + ISO stage&quot; --&gt; B
+  DIS -- &quot;tag: edition + ISO stage&quot; --&gt; B
+  FDIS -- &quot;tag: edition + ISO stage&quot; --&gt; B
+  B -- &quot;publication gate&quot; --&gt; P
+  B -- &quot;copy to submission branch&quot; --&gt; G
+  G -- &quot;submission gate: pull request&quot; --&gt; K
+  K -- &quot;review comments&quot; --&gt; P
+  P -. &quot;public comments: input for national bodies and editors&quot; .-&gt; DIS
+</code></pre>
+<ul>
+<li><strong>Branches and tags.</strong> A development branch is created when the technology
+  enters the WD. At CD, DIS and FDIS the branch is tagged with edition and ISO
+  stage (<code>iso_snapshot_tag</code>). Changes after a ballot go on a new branch and
+  never alter a tagged snapshot.</li>
+<li><strong>Two internal and two public repositories.</strong> The internal repositories
+  (extension packages, glTF fork) correspond to the public MPEGGroup
+  repositories (<a href="../docs/governance.html#3-repository-responsibilities">governance</a>).
+  Content is copied to the public side; work happens on branches.</li>
+<li><strong>Public feedback and ballots.</strong> During DIS/FDIS ballots, comments raised in
+  the public repository are input for national bodies and editors. They are not
+  a ballot channel: formal comments are made by national bodies through the ISO
+  process.</li>
+<li><strong>Khronos.</strong> The legacy route (pull requests to KhronosGroup/glTF from
+  MPEGGroup/glTF, with the fork synchronised from upstream) is replaced by
+  KhronosGroup/glTF-Community (<a href="../docs/khronos-submission.html#1-basis">Khronos submission</a>).</li>
+</ul>
+<h2 id="principles">Principles</h2>
+<ul>
+<li><strong>Timely visibility.</strong> Approved extensions are made visible to Khronos and the
+  public without delay after the publication basis exists. The dashboard shows
+  the stage and readiness, and the deadline report flags waiting items.</li>
+<li><strong>ISO rules first.</strong> The workflow does not contradict ISO rules and policies;
+  restricted material stays outside public repositories
+  (<a href="../docs/publication.html">publication</a>).</li>
+<li><strong>One source of truth.</strong> The register is authoritative for status; generated
+  views are never edited by hand.</li>
+</ul>
+</main><script src="../assets/preview.js"></script></body></html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Khronos registration and technical discussions</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html" class="here">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/khronos-status.md</div>
+<h1 id="khronos-registration-and-technical-discussions">Khronos registration and technical discussions</h1>
+<p>Generated 2026-12-13 by <code>tools/environment.py</code> from the public register.</p>
+<p>MPEG extensions are glTF vendor extensions with the <code>MPEG_</code> prefix. The register follows each extension from the earlier pull requests to KhronosGroup/glTF to hosting in KhronosGroup/glTF-Community. The procedure is in <a href="../docs/khronos-submission.html">khronos-submission.md</a>.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<p>Record: <a href="../registry/khronos.yaml">registry/khronos.yaml</a>, verified 2026-12-13.</p>
+<ul>
+<li><strong>Prefix <code>MPEG_</code>:</strong> merged on 2026-12-11 (<a href="https://github.com/KhronosGroup/glTF-Community/pull/11">KhronosGroup/glTF-Community pull request 11</a>).</li>
+<li><strong>Migrate the MPEG Scene Description (ISO/IEC 23090-14) extensions:</strong> <a href="https://github.com/KhronosGroup/glTF-Community/pull/14">pull request 14</a>, open, awaiting review; nine first-edition extensions, 17 JSON schemas; 37 changed files in two commits (13c7ac0, 8f5d0ff); no normative change, and no specification or schema change in the follow-up. Checks at 8f5d0ff (2026-12-13): license/cla success, reuse-compliance-check success, Code style and file formatting success, Prefix registrations success.</li>
+<li>Review comment 2026-12-12 (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693">comment</a>), REUSE annotations (suggestion): Suggested, with two options, leaving the repository-level REUSE.toml unchanged and giving each extension directory its own REUSE.toml with paths relative to that directory, so that adding or removing an extension is adding or removing its folder. Not a formal change request. Status: addressed. Pushed 8f5d0ff from the official account (fast-forward of 13c7ac0): one REUSE.toml per extension directory, repository file restored to upstream, effective licensing of every file unchanged. Reply: https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797</li>
+<li><strong>Migration deadline:</strong> none in force. The 31 December 2026 date is no longer enforced and no replacement deadline has been set (Khronos coordination, December 2026). The public glTF-Community contribution guidelines (vendors/README.md) still name the date; MPEG does not plan against a fixed date. See registry/milestones.yaml.</li>
+</ul>
+<h2 id="guidance-from-khronos">Guidance from Khronos</h2>
+<p>Applies to every MPEG extension. Outcomes of the coordination are recorded as outcomes, not quotes; the public Khronos text replaces them once published.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Outcome</th>
+<th>Status</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naming of existing identifiers</td>
+<td>Existing MPEG naming conventions may be retained, including capitalisation after the vendor prefix (MPEG_primitive_V3C, MPEG_sampler_YCbCr).</td>
+<td>resolved</td>
+<td>Khronos coordination, December 2026</td>
+<td>Resolves the naming question only. The schema differences between the MPEG packages and the published ISO/IEC schemas of these two extensions remain open for WG 3 (see their register entries).</td>
+</tr>
+<tr>
+<td>Example assets and viewers</td>
+<td>Sample models, example assets and viewers may be hosted by MPEG outside glTF-Community and linked from the specification.</td>
+<td>resolved</td>
+<td>Khronos coordination, December 2026</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Screenshots in extension folders</td>
+<td>Screenshots illustrating an extension are welcome.</td>
+<td>resolved</td>
+<td>Khronos coordination, December 2026</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Licensing annotations</td>
+<td>One REUSE.toml per extension directory; vendor pull requests do not change the repository-level REUSE.toml.</td>
+<td>under review</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693">link</a></td>
+<td>Applied in KhronosGroup/glTF-Community#14 at 8f5d0ff (REUSE check passes). The contribution guidelines of glTF-Community (vendors/README.md) still describe a repository-level entry; an update was suggested in the same comment. MPEG packages follow the per-directory layout (tools/reuse_local.py, docs/khronos-submission.md).</td>
+</tr>
+<tr>
+<td>References to common JSON schemas</td>
+<td>How vendor schemas reference glTF core and shared schemas is not yet settled.</td>
+<td>pending with Khronos</td>
+<td>Khronos coordination, December 2026</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Validator integration</td>
+<td>How vendor extension rules are integrated into the glTF Validator is not yet settled.</td>
+<td>pending with Khronos</td>
+<td>Khronos coordination, December 2026</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Legacy extension locations</td>
+<td>Vendor-level redirects from the former KhronosGroup/glTF folders are being considered; no policy is agreed.</td>
+<td>under discussion</td>
+<td>Khronos coordination, December 2026</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-discussions-are">Where the discussions are</h2>
+<ul>
+<li>MPEG prefix registration: <a href="https://github.com/KhronosGroup/glTF-Community/pull/11">KhronosGroup/glTF-Community pull request 11</a></li>
+<li>First-edition migration: <a href="https://github.com/KhronosGroup/glTF-Community/pull/14">KhronosGroup/glTF-Community pull request 14</a></li>
+<li>Earlier extension pull requests: <a href="https://github.com/KhronosGroup/glTF/pulls?q=is%3Apr+MPEG_">KhronosGroup/glTF pull requests by MPEG</a></li>
+<li>Questions and proposals about MPEG extensions: <a href="https://github.com/MPEGGroup/Scene-Description/issues">issues in this repository</a></li>
+<li>glTF core questions that affect MPEG extensions: <a href="https://github.com/KhronosGroup/glTF/issues">KhronosGroup/glTF issues</a></li>
+</ul>
+<h2 id="status-per-extension">Status per extension</h2>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Khronos</th>
+<th>Earlier pull request</th>
+<th>glTF-Community</th>
+<th>Waiting for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td>submitted, in review</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2203">#2203</a> merged</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14">#14</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_animation_timing.html">MPEG_animation_timing</a></td>
+<td>submitted, in review</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2203">#2203</a> merged</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14">#14</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_audio_spatial.html">MPEG_audio_spatial</a></td>
+<td>submitted, in review</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2203">#2203</a> merged</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14">#14</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td>submitted, in review</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2203">#2203</a> merged</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14">#14</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td>submitted, in review</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2203">#2203</a> merged</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14">#14</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_mesh_linking.html">MPEG_mesh_linking</a></td>
+<td>submitted, in review</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2203">#2203</a> merged</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14">#14</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_dynamic.html">MPEG_scene_dynamic</a></td>
+<td>submitted, in review</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2203">#2203</a> merged</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14">#14</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td>submitted, in review</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2203">#2203</a> merged</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14">#14</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_viewport_recommended.html">MPEG_viewport_recommended</a></td>
+<td>submitted, in review</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2203">#2203</a> merged</td>
+<td><a href="https://github.com/KhronosGroup/glTF-Community/pull/14">#14</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_anchor.html">MPEG_anchor</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2575">#2575</a> open</td>
+<td><code>extensions/MPEG/MPEG_anchor</code> (not yet submitted)</td>
+<td>coordinate/coordinates/geoCoordinate; schema file names</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic.html">MPEG_haptic</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2502">#2502</a> open</td>
+<td><code>extensions/MPEG/MPEG_haptic</code> (not yet submitted)</td>
+<td>dependency declaration</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic_material.html">MPEG_haptic_material</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2502">#2502</a> open</td>
+<td><code>extensions/MPEG/MPEG_haptic_material</code> (not yet submitted)</td>
+<td>unresolved $ref in MPEG_haptic_material.material.texture.schema.json (textureInfo, glTF core #2711); also in the published ISO/IEC schema</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_interactivity.html">MPEG_scene_interactivity</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2503">#2503</a> open</td>
+<td><code>extensions/MPEG/MPEG_scene_interactivity</code> (not yet submitted)</td>
+<td>folder split, file names; non-normative action properties</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_texture_based.html">MPEG_lights_texture_based</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2576">#2576</a> open</td>
+<td><code>extensions/MPEG/MPEG_lights_texture_based</code> (not yet submitted)</td>
+<td>shared package with entry 26 (KhronosGroup/glTF#2576): alignment decision recorded on entry 26; KHR_animation_pointer question</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_avatar.html">MPEG_node_avatar</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2574">#2574</a> open</td>
+<td><code>extensions/MPEG/MPEG_node_avatar</code> (not yet submitted)</td>
+<td>Edition 1 migration (KhronosGroup/glTF-Community#14) open, not merged; new-extension pull requests follow it (docs/khronos-submission.md section 3)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_primitive_V3C.html">MPEG_primitive_V3C</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2535">#2535</a> open</td>
+<td><code>extensions/MPEG/MPEG_primitive_V3C</code> (not yet submitted)</td>
+<td>package schema differs from the published ISO/IEC schema (occupancy map property name, CAD object, atlas object version vs buffer_format, glTFid and glTFProperty references)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2536">#2536</a> open</td>
+<td><code>extensions/MPEG/MPEG_sampler_YCbCr</code> (not yet submitted)</td>
+<td>package schema lacks the glTFProperty base of the published ISO/IEC schema</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_gaussian_splatting_transport.html">MPEG_gaussian_splatting_transport</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2573">#2573</a> open</td>
+<td><code>extensions/MPEG/MPEG_gaussian_splatting_transport</code> (not yet submitted)</td>
+<td>reference schema form; confirmations</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_material_stereo.html">MPEG_material_stereo</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2554">#2554</a> open</td>
+<td><code>extensions/MPEG/MPEG_material_stereo</code> (not yet submitted)</td>
+<td>schema constraint (details withheld until publication)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_mapping.html">MPEG_node_mapping</a></td>
+<td>not registered</td>
+<td>—</td>
+<td><code>extensions/MPEG/MPEG_node_mapping</code> (not yet submitted)</td>
+<td>no MPEGGroup/glTF branch, extension package or pull request; no sample asset, validator cases or implementation evidence</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/update-23-MPEG_audio_spatial.html">Update to MPEG_audio_spatial (2nd edition)</a></td>
+<td>not registered</td>
+<td>—</td>
+<td><code>extensions/MPEG/MPEG_audio_spatial</code> (not yet submitted)</td>
+<td>2nd-edition schema and README not on GitHub (register decisions_pending)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/update-24-MPEG_media.html">Update to MPEG_media (2nd edition)</a></td>
+<td>not registered</td>
+<td>—</td>
+<td><code>extensions/MPEG/MPEG_media</code> (not yet submitted)</td>
+<td>no staged 2nd-edition package (register submission_package.staging_branch null; verification.source unresolved)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_interactivity.html">MPEG_node_interactivity</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2503">#2503</a> open</td>
+<td><code>extensions/MPEG/MPEG_node_interactivity</code> (not yet submitted)</td>
+<td>folder split, file names; alignment with Amd 1 (details withheld until publication)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_punctual.html">MPEG_lights_punctual</a></td>
+<td>earlier PR open</td>
+<td><a href="https://github.com/KhronosGroup/glTF/pull/2576">#2576</a> open</td>
+<td><code>extensions/MPEG/MPEG_lights_punctual</code> (not yet submitted)</td>
+<td>KHR_animation_pointer question; dependency declarations</td>
+</tr>
+</tbody>
+</table>
+</main><script src="../assets/preview.js"></script></body></html>

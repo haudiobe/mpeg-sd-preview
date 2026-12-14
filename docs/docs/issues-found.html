@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Issues found in N1835 / MDS 26504</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/issues-found.md</div>
+<h1 id="issues-found-in-n1835--mds-26504">Issues found in N1835 / MDS 26504</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>Back to <a href="../PROCEDURES.html">PROCEDURES.md</a>. Findings from a review of a
+plain-text extraction of WG 3 N1835 (July 2026). Clause numbers follow the
+mapping in <a href="../docs/traceability.html#numbering">traceability.md</a>.
+Each finding gives the handling in this repository. Findings may already be
+resolved in N1896 / MDS 26787.</p>
+<h2 id="a-structure-and-formatting">A Structure and formatting</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Large runs of empty paragraphs after clause 2, inside clause 3.2 and after clause 3.5.</td>
+<td>Dropped.</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Two empty level-2 headings between clause 3.5 and clause 3.6.</td>
+<td>Dropped.</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Clause 4.2 contains pasted level-1 headings ("Introduction", "Summary of LSs", "Key Takeaways from Call", "Collected Action Items", "Updates on Communication", "Proposal") and several empty level-1 headings, which break the clause structure.</td>
+<td>Historical content indexed only (<a href="../docs/liaison-history.html">liaison-history.md</a>).</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Clause 4.2 "Communication prior to MPEG#154" precedes clause 4.3 "Communication prior to MPEG#152"; order is not chronological, and 4.2 contains post-MPEG#153 events.</td>
+<td>Liaison index sorted chronologically.</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Figure 1 "High-level workflow" was not available in the first text extraction.</td>
+<td>Figure recovered from the source document; its content is carried as a diagram in <a href="../docs/lifecycle.html#high-level-workflow">lifecycle.md</a>.</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Mixed requirement keywords: "MUST/SHOULD" in clause 5.2, "shall/should" elsewhere, and informal wording in clause 3.6 ("We also maintain a repository internally that needs to be taken care of").</td>
+<td>Normalized to shall/should/may.</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Cover page location "Geneva, ES".</td>
+<td>Not carried; to be confirmed.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-cross-references">B Cross-references</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>Clause 5.1 refers to reference software libraries "as documented in clause 8"; clause 8 is Coordinators. Reference software is clause 6 / ISO/IEC 23090-24.</td>
+<td>Linked to <a href="../docs/conformance.html#2-reference-software">conformance.md</a>.</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Clause 7 refers to GitLab managers "as listed in clause 10"; the document has eight clauses.</td>
+<td>Linked to <a href="../docs/governance.html#2-roles">governance.md</a>.</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Clause 7 refers to WG 3 N0782 for test assets and scenarios; MPEG#156 issued N1897 / MDS 26788 on this subject.</td>
+<td>Reference updated; needs N1897 reconciliation.</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>LS texts in clauses 4.11 and 4.12 contain unresolved placeholders "WG03Nxxxx" and "AG03_NXXXX".</td>
+<td>Not carried.</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Liaison identifiers use three notations ("w24029", "MDS24029", "WG03 N1259").</td>
+<td>Liaison index uses MDS and N columns.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c-copyright-and-licensing">C Copyright and licensing</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>The ISO/IEC copyright notice appears twice (in the clause 3.2 template and again after it), the first instance followed by an empty list item.</td>
+<td>Single notice in <a href="../docs/licensing.html#2-isoiec-copyright-notice">licensing.md</a>.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>The N1835 notice text differs from the notice proposed in m78838.</td>
+<td>The m78838 notice was not adopted (N1891 retains the applicable ISO/IEC notice); only the existing ISO/IEC notice is shown in licensing.md. Final procedure text to be confirmed from N1896.</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Clause 3.2 "Applicable software or schema license" gives no rule for when such a licence is valid.</td>
+<td>Rule added: only if verified (<a href="../docs/licensing.html#3-separate-implementation-or-schema-licence">licensing.md</a>).</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Clause 3.1 still describes the KhronosGroup/glTF vendor framework and its prefix list; superseded by KhronosGroup/glTF-Community (m78838, N1891).</td>
+<td>Updated in <a href="../docs/khronos-submission.html">khronos-submission.md</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d-deadlines-and-obligations">D Deadlines and obligations</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Clause 5.1 says that if example content (1 meeting) or a reference implementation (2 meetings) is not delivered, "the feature is expected to be removed". The later text in clause 5.2 requires a WG 3 decision and states "This avoids automatic removal without a recorded group decision". The two wordings conflict.</td>
+<td>Later wording kept: no automatic removal (<a href="../docs/extension-development.html#5-delivery-obligations">extension-development.md</a>).</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>The one-meeting obligation is "example content" in 5.1 but four items (example, expected behaviour, dependency information, validator tracking issue) in 5.2.</td>
+<td>Four-item list kept.</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>The two-meeting obligation is "a reference implementation" in 5.1 but "a reference implementation or an agreed implementation path" in 5.2.</td>
+<td>Kept with "agreed by WG 3"; needs N1896 reconciliation.</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>The deadline text has no heading and sits under "Extension Principles".</td>
+<td>Separate section.</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Clause 5.1 test-scenario text is marked "recommended, but needs final verification" in an approved document.</td>
+<td>Carried with the caveat; to be confirmed from N1897.</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Clause 3.6 stage 5 "one Khronos pull request per feature" does not match glTF-Community rules (migration in one PR; new extensions may be batched; an update PR contains one extension).</td>
+<td>Updated in <a href="../docs/khronos-submission.html#8-pull-request-rules">khronos-submission.md</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e-extension-names">E Extension names</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Clause 5.1 example uses "MPEG_video_texture"; the extension is <code>MPEG_texture_video</code> (clause 3.3, repositories).</td>
+<td>Corrected in <a href="../docs/conformance.html#4-test-scenarios">conformance.md</a>.</td>
+</tr>
+<tr>
+<td>E2</td>
+<td><code>MPEG_sampler_ycbcr</code> (N1835 clause 3.4, KhronosGroup/glTF #2536 title, MPEGGroup/glTF branch name) vs. folder <code>MPEG_sampler_YCbCr</code> in the MPEGGroup/glTF branch. Normative spelling to be confirmed from the ISO/IEC text.</td>
+<td>Recorded; never renamed silently.</td>
+</tr>
+<tr>
+<td>E3</td>
+<td><code>MPEG_Material_stereo</code> (N1835 clause 3.5) vs. <code>MPEG_material_stereo</code> (N1835 clause 4.11/4.12, KhronosGroup/glTF #2554 title, MPEGGroup/glTF branch).</td>
+<td>To be confirmed from the Amd 1 text.</td>
+</tr>
+<tr>
+<td>E4</td>
+<td><code>MPEG_GS</code> (N1835) vs. pull request #2573 "Add MPEG Gaussian Splats extension"; the MPEGGroup/glTF branch <code>dev/MPEG_GS</code> contains a folder <code>MPEG_gaussian_splatting_transport</code>.</td>
+<td>Normative name to be confirmed from the Amd 1 text.</td>
+</tr>
+<tr>
+<td>E5</td>
+<td><code>MPEG_primitive_V3C</code> and <code>MPEG_sampler_YCbCr</code> contain uppercase letters, contrary to clause 5.2 ("lowercase snake-case") and to the glTF-Community folder rule.</td>
+<td>Exception or WG 3 decision required (<a href="../docs/extension-development.html#23-existing-names-that-do-not-follow-the-lowercase-rule">extension-development.md</a>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="f-stale-statuses-and-lists">F Stale statuses and lists</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Clause 2 statuses are as of July 2026 (e.g. 23090-14 Amd 1 "ISO process ongoing", 23090-24 Amd 2 WD).</td>
+<td>Sources named; MPEG#156 outputs added (<a href="../docs/projects.html#2-projects">projects.md</a>).</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Clause 2 links a status summary in a personal namespace on MPEG GitLab.</td>
+<td>Not carried; register is the status source.</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Clause 3.4 records MPEG_anchor's second-edition submission as obsoleted, and clause 3.5 records "Update to MPEG_anchor" via #2575 — the same item in two lists.</td>
+<td>Single register entry per extension.</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>MPEG_interactivity is tracked through #2503 for both the second edition and the Amd 1 update; one PR represents two ISO stages.</td>
+<td>Register records edition per PR.</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>An Amd 2 work item is listed under the Amd 1 heading.</td>
+<td>Amd 2 content is not listed until it is eligible for publication (<a href="../docs/projects.html#34-isoiec-23090-14-2nd-edition-amd-2">projects.md</a>, <a href="../docs/publication.html">publication</a>).</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Clauses 3.3–3.5 contain editing instructions ("Mark the following as adopted…", "Record:") instead of statements.</td>
+<td>Rewritten as lists.</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Clause 3.1 cites a prefix update request (KhronosGroup/glTF #2247), while glTF-Community <code>LEGACY_PREFIXES.md</code> cites #1754 as the MPEG prefix request.</td>
+<td>#1754 used for prefix registration; #2247 status to be confirmed.</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Clause 8 "Coordinators for Efforts until MPEG#156" has expired and lists personal e-mail addresses; one entry has no contact.</td>
+<td>Roles only (<a href="../docs/governance.html">governance.md</a>); holders to be confirmed from N1896.</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>The MPEG#153 LS text lists MPEG_anchor twice and omits MPEG_lighting while stating "nine pull requests".</td>
+<td>Historical; not carried.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="g-process-wording">G Process wording</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Clause 3.2 is titled "Proposed mandatory metadata … require:" — draft wording in an approved document.</td>
+<td>Normative metadata template.</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Clause 3.6 bullets ("Every feature … creates its own pull request", "It should not contradict ISO rules") duplicate and partly contradict the staged workflow that follows.</td>
+<td>Merged into the stages.</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>Clause 3.7 does not cover CLA execution and copyright clearance as dependencies (m78838 clause 5).</td>
+<td>Added (<a href="../docs/khronos-submission.html#6-cla--external-dependency">khronos-submission.md</a>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="h-content-not-suitable-for-a-public-procedure">H Content not suitable for a public procedure</h2>
+<p>Clause 4.2 contains a quoted private e-mail, named action owners from an
+external call, presenter assignments, and a link to a non-public spreadsheet;
+the cover page and clause 8 contain personal e-mail addresses. None of this is
+carried into this repository.</p>
+<h2 id="r-repository-observations">R Repository observations</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>The project table in <a href="../index.html">README.md</a> predates N1835 (e.g. 2nd edition "DIS approved for registration as FDIS"; 23090-24 Amd 1 "Timeline extended").</td>
+<td>Not changed by this proposal; <a href="../docs/projects.html">projects.md</a> is maintained instead.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>The README list of extensions omits <code>MPEG_haptic</code> and <code>MPEG_haptic_material</code>, whose folders exist in this repository.</td>
+<td>Not changed by this proposal; register to list all.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>The README carries a BSD-style licence text whose scope is not stated.</td>
+<td>See <a href="../docs/licensing.html#3-separate-implementation-or-schema-licence">licensing.md</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s-requirements-from-the-normative-cross-check-2026-12-10">S Requirements from the normative cross-check (2026-12-10)</h2>
+<p>Proposed additions for the N1896 reconciliation. They are general editing and
+packaging rules; they contain no ISO text.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requirement</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Every normative statement in a package, register entry or review cites the accepted source (edition, amendment, document number, date). A draft (WD/CD/DAM) is labelled as draft and never presented as a requirement.</td>
+<td>Proposed for <a href="../docs/extension-development.html">extension-development.md</a>.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Electronic inserts (JSON schemas) are checked before FDIS/FDAM ballot: JSON syntax, metaschema, case-sensitive <code>$ref</code> resolution, property names against the semantics tables, references to existing identifiers.</td>
+<td>Proposed; the validator in <code>tools/</code> provides the checks.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Every extension in Table 2 has an Annex A schema location, and every amendment keeps Table 2 and Annex A complete.</td>
+<td>Proposed as an editing rule.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Every <code>MPEG_*</code> token in the ISO text is checked against Table 2 at each ballot stage.</td>
+<td>Proposed as an editing rule.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>A GitHub package states the normative state it implements (edition plus amendments); every amended clause is reflected in both schema and README.</td>
+<td>Proposed; recorded per register entry.</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>The README Dependencies section and the register list every referenced MPEG, KHR or EXT extension; submissions follow dependency order.</td>
+<td>Proposed; register field <code>dependencies</code>.</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Draft amendment content never enters a Khronos package; edition updates of published extensions are separate single-extension update pull requests.</td>
+<td>Proposed.</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>When an edition is withdrawn, README status lines and links are updated through a recorded update pull request.</td>
+<td>Proposed.</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Schema URLs in Annex A are verified against the ISO portal at publication.</td>
+<td>Proposed.</td>
+</tr>
+</tbody>
+</table>
+</main><script src="../assets/preview.js"></script></body></html>

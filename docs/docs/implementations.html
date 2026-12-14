@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Implementations, tools and demonstrations</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html" class="here">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/implementations.md</div>
+<h1 id="implementations-tools-and-demonstrations">Implementations, tools and demonstrations</h1>
+<p>Generated 2026-12-13 by <code>tools/environment.py</code> from <a href="../registry/implementations.yaml">registry/implementations.yaml</a>.</p>
+<p>Two kinds of evidence are kept apart:</p>
+<ul>
+<li><strong>MPEG deliverables</strong>: ISO/IEC 23090-24 reference software, conformance software (glTF validator) and test assets, and the ISO/IEC 23090-14 schemas and examples. Live development happens in MPEG GitLab (MPEG account); the public evidence below comes from the ISO/IEC electronic inserts and MPEGGroup on GitHub.</li>
+<li><strong>External implementation experience</strong>: for example the 5G-MAG Reference Tools. Useful evidence that the specification can be implemented; not MPEG reference software and not proof of conformance.</li>
+</ul>
+<p>Status values: <em>verified</em> (seen in a public artifact at the stated version), <em>in review</em> (open pull request), <em>claimed, not verified</em> (stated in documentation only), <em>not found</em> (the artifact was checked and the identifier is absent), <em>unknown</em> (no accessible source, or the source has not been analysed yet; for example the live MPEG GitLab or the 1st-edition asset snapshot).</p>
+<p>For reference software and validator, <em>verified</em> means that handling of the identifier was seen in the code of the public snapshot (read, not executed). Validator unit tests and the processing of the agreed test scenario are not assessed; the public validator snapshot 1.1.1 contains no unit tests.</p>
+<h2 id="coverage-of-required-mpeg-deliverables">Coverage of required MPEG deliverables</h2>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Edition</th>
+<th>ISO stage</th>
+<th>Khronos</th>
+<th>Example</th>
+<th>Reference SW</th>
+<th>Validator</th>
+<th>Test assets</th>
+<th>External impl.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_animation_timing.html">MPEG_animation_timing</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_audio_spatial.html">MPEG_audio_spatial</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_mesh_linking.html">MPEG_mesh_linking</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>claimed, not verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_dynamic.html">MPEG_scene_dynamic</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_viewport_recommended.html">MPEG_viewport_recommended</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_anchor.html">MPEG_anchor</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic.html">MPEG_haptic</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic_material.html">MPEG_haptic_material</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_interactivity.html">MPEG_scene_interactivity</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_texture_based.html">MPEG_lights_texture_based</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_avatar.html">MPEG_node_avatar</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>claimed, not verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_primitive_V3C.html">MPEG_primitive_V3C</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>verified</td>
+<td>verified</td>
+<td>in review</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_gaussian_splatting_transport.html">MPEG_gaussian_splatting_transport</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_material_stereo.html">MPEG_material_stereo</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_mapping.html">MPEG_node_mapping</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>none</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/update-23-MPEG_audio_spatial.html">Update to MPEG_audio_spatial (2nd edition)</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>none</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/update-24-MPEG_media.html">Update to MPEG_media (2nd edition)</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>none</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_interactivity.html">MPEG_node_interactivity</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_punctual.html">MPEG_lights_punctual</a></td>
+<td>2nd edition</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+</tbody>
+</table>
+<h2 id="external-implementation-experience-by-extension">External implementation experience by extension</h2>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Component</th>
+<th>Provider</th>
+<th>Version</th>
+<th>Status</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_media.py">rt-xr-blender-exporter</a></td>
+<td>5G-MAG</td>
+<td>8c55d75 (main; latest release v1.1.0)</td>
+<td>verified</td>
+<td>Authoring tool</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td><a href="https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_accessor_timed/mpeg_accessor_timed.dart">5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)</a></td>
+<td>5G-MAG</td>
+<td>c7a14ca</td>
+<td>in review</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/subprojects/avpipeline/include/Decoder.hpp">rt-xr-maf-native</a></td>
+<td>5G-MAG</td>
+<td>e21d046 (main; release tag '7' = 28c0125)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_animation_timing.html">MPEG_animation_timing</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_animation_timing.html">MPEG_animation_timing</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_animation_timing.html">MPEG_animation_timing</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_audio_spatial.html">MPEG_audio_spatial</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_audio_spatial.html">MPEG_audio_spatial</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_audio_spatial.html">MPEG_audio_spatial</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_audio_source.py">rt-xr-blender-exporter</a></td>
+<td>5G-MAG</td>
+<td>8c55d75 (main; latest release v1.1.0)</td>
+<td>verified</td>
+<td>Authoring tool</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_audio_spatial.html">MPEG_audio_spatial</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_audio_spatial.html">MPEG_audio_spatial</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_media.py">rt-xr-blender-exporter</a></td>
+<td>5G-MAG</td>
+<td>8c55d75 (main; latest release v1.1.0)</td>
+<td>verified</td>
+<td>Authoring tool</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td><a href="https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart">5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)</a></td>
+<td>5G-MAG</td>
+<td>c7a14ca</td>
+<td>in review</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_media.py">rt-xr-blender-exporter</a></td>
+<td>5G-MAG</td>
+<td>8c55d75 (main; latest release v1.1.0)</td>
+<td>verified</td>
+<td>Authoring tool</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td><a href="https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_media/mpeg_media.dart">5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)</a></td>
+<td>5G-MAG</td>
+<td>c7a14ca</td>
+<td>in review</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/README.md">rt-xr-maf-native</a></td>
+<td>5G-MAG</td>
+<td>e21d046</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_mesh_linking.html">MPEG_mesh_linking</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_mesh_linking.html">MPEG_mesh_linking</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_mesh_linking.html">MPEG_mesh_linking</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_dynamic.html">MPEG_scene_dynamic</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_dynamic.html">MPEG_scene_dynamic</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_dynamic.html">MPEG_scene_dynamic</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_video_texture.py">rt-xr-blender-exporter</a></td>
+<td>5G-MAG</td>
+<td>8c55d75 (main; latest release v1.1.0)</td>
+<td>verified</td>
+<td>Authoring tool</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td><a href="https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_texture_video/mpeg_texture_video.dart">5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)</a></td>
+<td>5G-MAG</td>
+<td>c7a14ca</td>
+<td>in review</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/subprojects/maf/include/maf.hpp">rt-xr-maf-native</a></td>
+<td>5G-MAG</td>
+<td>e21d046 (main; release tag '7' = 28c0125)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_viewport_recommended.html">MPEG_viewport_recommended</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_viewport_recommended.html">MPEG_viewport_recommended</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_viewport_recommended.html">MPEG_viewport_recommended</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_anchor.html">MPEG_anchor</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_anchor.html">MPEG_anchor</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_anchor.html">MPEG_anchor</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_anchor.py">rt-xr-blender-exporter</a></td>
+<td>5G-MAG</td>
+<td>8c55d75 (main; latest release v1.1.0)</td>
+<td>verified</td>
+<td>Authoring tool</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_anchor.html">MPEG_anchor</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/anchoring/anchorTest_floor_n.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_anchor.html">MPEG_anchor</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic.html">MPEG_haptic</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic.html">MPEG_haptic</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic.html">MPEG_haptic</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/hello_xr/hello_xr.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic.html">MPEG_haptic</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic_material.html">MPEG_haptic_material</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Mpeg/MPEGGltfImport.cs#L193-L213">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic_material.html">MPEG_haptic_material</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_haptic_material.html">MPEG_haptic_material</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_interactivity.html">MPEG_scene_interactivity</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_interactivity.html">MPEG_scene_interactivity</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_interactivity.html">MPEG_scene_interactivity</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/gravity/gravity.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_scene_interactivity.html">MPEG_scene_interactivity</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_texture_based.html">MPEG_lights_texture_based</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_texture_based.html">MPEG_lights_texture_based</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_texture_based.html">MPEG_lights_texture_based</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_avatar.html">MPEG_node_avatar</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_avatar.html">MPEG_node_avatar</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_avatar.html">MPEG_node_avatar</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_avatar.html">MPEG_node_avatar</a></td>
+<td><a href="https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/scope.html">Getting-Started docs (scope.html)</a></td>
+<td>5G-MAG</td>
+<td>57b0fa0 (main)</td>
+<td>not found</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_primitive_V3C.html">MPEG_primitive_V3C</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_primitive_V3C.html">MPEG_primitive_V3C</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_primitive_V3C.html">MPEG_primitive_V3C</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_primitive_V3C.html">MPEG_primitive_V3C</a></td>
+<td><a href="https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart">5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)</a></td>
+<td>5G-MAG</td>
+<td>c7a14ca</td>
+<td>in review</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Mpeg/MPEGGltfImport.cs#L193-L213">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene_ycbcr.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/subprojects/avpipeline/src/Decoder.cpp">rt-xr-maf-native</a></td>
+<td>5G-MAG</td>
+<td>e21d046 (main; release tag '7' = 28c0125)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td><a href="https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart">5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)</a></td>
+<td>5G-MAG</td>
+<td>c7a14ca</td>
+<td>in review</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_interactivity.html">MPEG_node_interactivity</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_interactivity.html">MPEG_node_interactivity</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_interactivity.html">MPEG_node_interactivity</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/gravity/gravity.gltf">rt-xr-content</a></td>
+<td>5G-MAG</td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>Reference scenes / content</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_node_interactivity.html">MPEG_node_interactivity</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_punctual.html">MPEG_lights_punctual</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145">rt-xr-gITFast (glTFast fork)</a></td>
+<td>5G-MAG</td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_punctual.html">MPEG_lights_punctual</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>5G-MAG</td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>Implementation</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_punctual.html">MPEG_lights_punctual</a></td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>5G-MAG</td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>Validator (external)</td>
+</tr>
+<tr>
+<td><a href="../docs/extensions/MPEG_lights_punctual.html">MPEG_lights_punctual</a></td>
+<td><a href="https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/scope.html">Getting-Started docs (scope.html)</a></td>
+<td>5G-MAG</td>
+<td>57b0fa0 (main)</td>
+<td>not found</td>
+<td>Implementation</td>
+</tr>
+</tbody>
+</table>
+<p>Use the <a href="https://github.com/MPEGGroup/Scene-Description/issues/new?template=12-implementation-evidence.yml">implementation evidence form</a> to add or correct an entry.</p>
+</main><script src="../assets/preview.js"></script></body></html>

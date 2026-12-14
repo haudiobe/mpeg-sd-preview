@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>External submission and publication approval gate</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/submission-approval-gate.md</div>
+<h1 id="external-submission-and-publication-approval-gate">External submission and publication approval gate</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>This gate applies to every action that leaves the WG 3 working environment:</p>
+<ul>
+<li>a pull request, issue or comment in a Khronos repository</li>
+<li>a push to any public repository, including this one</li>
+<li>acceptance of the Khronos Community Hosting CLA</li>
+<li>any message to a coordinator, Khronos maintainer or liaison</li>
+</ul>
+<p>Nothing passes the gate implicitly. Preparing a branch, a draft or a validation report is not approval.</p>
+<h2 id="1-who-approves">1 Who approves</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Approver</th>
+<th>Recorded in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accept the CLA for the Submitter entity</td>
+<td>Authorised representative named by the WG 3 convenor (N1891: "the leadership of WG 03")</td>
+<td>Approval record (section 4), with the entity and the CLA version</td>
+</tr>
+<tr>
+<td>Open a glTF-Community pull request (prefix, Edition 1, each Edition 2 package, update PRs)</td>
+<td>Authorised representative, after WG 3 leadership approval of the package</td>
+<td>Approval record</td>
+</tr>
+<tr>
+<td>Push to a public MPEG repository</td>
+<td>WG 3 leadership, or the BoG chair under a recorded delegation</td>
+<td>Approval record</td>
+</tr>
+<tr>
+<td>Send coordinator or liaison communications</td>
+<td>BoG chair (coordinators); WG 3 convenor (liaison and Khronos naming exceptions)</td>
+<td>Approval record, with the final text</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-evidence-required-before-approval">2 Evidence required before approval</h2>
+<ol>
+<li><strong>Validation.</strong> A report from <code>tools/mpeg_ext_validate.py</code> for the exact commit to be submitted, run with <code>--base &lt;upstream base&gt;</code>, <code>--registry</code>, <code>--source-manifest</code>, <code>--changes</code>, <code>--run-precommit</code> and <code>--run-reuse</code>. Record the validator commit, the registry hash and the counts. Every FAIL needs a recorded decision.</li>
+<li><strong>Independent review.</strong> A review of the package by someone other than its preparer, recorded with name, role and date. A tool-based review counts as preparation, not as this review.</li>
+<li><strong>Normative traceability.</strong> The registry entry links identifier → ISO clause/table → source commit → staged commit → validation report. No <code>decisions_pending</code> may remain open.</li>
+<li><strong>Licensing.</strong> The ISO/IEC notice, licence identifiers and any added text (licence, IP status and trademark sections) must be approved by WG 3. N1891 approves retaining the applicable ISO/IEC notice; any new notice text needs its own approval.</li>
+<li><strong>AI assistance.</strong> Where AI tools were used, the PR description carries the AI-assistance statement and the commits carry <code>Co-Authored-By</code> / <code>AI-Model</code> / <code>AI-Session</code> trailers (glTF-Community PROVENANCE.md). The submitter gives the CONTRIBUTING "AI-Assisted Contributions" representation personally; it is never delegated to a tool.</li>
+<li><strong>Publication check.</strong> Every item in section 3 is checked.</li>
+</ol>
+<h2 id="3-publication-check-public-history-not-only-the-final-tree">3 Publication check (public history, not only the final tree)</h2>
+<p>The check covers <strong>every commit that would become public</strong>, not only the final tree. Local preparation branches may contain material that must not be published (members-only document text, withdrawn proposals, internal identifiers, personal addresses). They are therefore never pushed. Instead, a <strong>submission branch</strong> is built:</p>
+<pre><code class="language-sh">git switch -c &lt;submission-branch&gt; &lt;upstream base&gt;
+git restore --source=&lt;prepared commit&gt; --staged --worktree -- .
+git -c user.name=&quot;&lt;submitting identity&gt;&quot; -c user.email=&quot;&lt;id&gt;+&lt;account&gt;@users.noreply.github.com&quot; commit -F &lt;public message&gt;
+test &quot;$(git rev-parse HEAD^{tree})&quot; = &quot;$(git rev-parse &lt;prepared commit&gt;^{tree})&quot;
+</code></pre>
+<p>Tree identity carries all validation evidence over to the submission commit. The preparation branch is kept unchanged as the record; history is never rewritten or force-pushed.</p>
+<p>Check before pushing:</p>
+<ul>
+<li>[ ] No ISO/IEC text beyond what is already public (published standards, legacy KhronosGroup/glTF pull requests); no FDAM/DAM/WD text; no members-only MPEG documents quoted (cite them by number only where the reference itself is acceptable)</li>
+<li>[ ] No non-public identifiers or locations (private spreadsheet IDs, archive names, local paths, campaign folders)</li>
+<li>[ ] No personal e-mail addresses other than contact lines already public in the legacy sources; author identity is the organisational noreply address</li>
+<li>[ ] Named persons: publishing a coordinator name or a per-person action list requires that person's agreement; until then the register leaves <code>coordinator</code> empty and the generated <code>docs/status/coordinator-actions.md</code> and <code>missing-evidence.md</code> show "UNASSIGNED"</li>
+<li>[ ] Details of unpublished amendments (scope, discrepancies, identifiers introduced only by an FDAM or WD) only with a WG 3 decision</li>
+<li>[ ] Public commit message: describes the change and links public sources; no internal finding IDs, no withdrawn proposals, no unverified claims</li>
+<li>[ ] Publication eligibility (<a href="../docs/publication.html">publication</a>): <code>python -I tools/publication_check.py --restricted &lt;restricted record&gt; --commits &lt;upstream base&gt;..HEAD</code> reports 0 findings for the tree, the commit messages and the branch name to be published; the restricted record is kept outside the repository</li>
+<li>[ ] Format: <code>python -I tools/check_format.py --base &lt;upstream base&gt;</code> reports 0 findings (LF line endings, no trailing whitespace)</li>
+<li>[ ] REUSE: <code>python -I tools/check_reuse.py --base &lt;upstream base&gt;</code> reports 0 findings; pre-existing upstream files without licence information are listed as an open WG 3 decision, not relabelled</li>
+<li>[ ] REUSE ignore regions: a person has read the lines that <code>check_reuse.py</code> lists as not read by REUSE, and found no third-party or unpublished material</li>
+<li>[ ] Licensing clearance: the approver records the licensing decision (decision identifiers) in the approval record. A passing metadata check is not a licensing or legal clearance (<a href="../docs/licensing.html">licensing</a> §5.3)</li>
+<li>[ ] Only the submission branch is pushed (never <code>--all</code> or <code>--mirror</code>); preparation branches and superseded candidates stay local</li>
+</ul>
+<h2 id="4-approval-record">4 Approval record</h2>
+<p>Keep a record per action. Store it in a WG 3-controlled location and reference it, by identifier only, in the pull request or commit message. Fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Action</td>
+<td>e.g. "glTF-Community PR: Edition 1 migration"</td>
+</tr>
+<tr>
+<td>Prepared commit / submission commit</td>
+<td>SHA of each; tree identity confirmed (yes/no)</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>validation report (validator commit, registry hash, counts); review record; publication check</td>
+</tr>
+<tr>
+<td>Decisions</td>
+<td>the decision IDs closed for this action</td>
+</tr>
+<tr>
+<td>Approver</td>
+<td>name, role, date</td>
+</tr>
+<tr>
+<td>Submitter identity</td>
+<td>account and Submitter entity under the CLA</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-order-and-dependencies">5 Order and dependencies</h2>
+<ol>
+<li>CLA accepted for the Submitter entity (<code>mpeg-systems</code>).</li>
+<li>Prefix registration PR merged.</li>
+<li>Edition 1 PR merged.</li>
+<li>Edition 2 packages, each once its decisions are closed. The preparation branches are stacked on the Edition 1 commit. After each upstream merge, build the next submission branch afresh from the then-current upstream <code>main</code> plus the package tree (section 3). Never rebase or force-push.</li>
+<li>Update PRs (one extension each).</li>
+</ol>
+<p>If a Khronos migration deadline (none is in force at present; see registry/khronos.yaml) cannot be met because a gate item is open, the WG 3 convenor asks the glTF-Community maintainers for an extension. The request names the prepared packages and the reason, and it is itself an external communication under this gate.</p>
+</main><script src="../assets/preview.js"></script></body></html>

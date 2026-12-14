@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>MPEG_material_haptics</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / MPEG_haptic_material/README.md</div>
+<h1 id="mpeg_material_haptics">MPEG_material_haptics</h1>
+<h2 id="contributors">Contributors</h2>
+<ul>
+<li>ISO/IEC SC29 WG3 (MPEG Systems) - Scene Description Breakout Group</li>
+<li>Contacts</li>
+<li>Thomas Stockhammer (MPEG-I Scene Description BoG Chair, tsto@qti.qualcomm.com)</li>
+</ul>
+<h2 id="status">Status</h2>
+<p>Based on <a href="https://www.iso.org/standard/86439.html">ISO/IEC FDIS 23090-14/CD Amd.2</a>, available as <a href="https://mpeg.expert/live/nextcloud/index.php/s/rdzb5GDTRxqdE6d">WG03_N01025</a></p>
+<h2 id="dependencies">Dependencies</h2>
+<p>Written against the glTF 2.0 spec.</p>
+<h2 id="overview">Overview</h2>
+<p>The MPEG_haptic and MPEG_haptic material extensions provide the ability to define the integration of haptics in a glTF scene .</p>
+<p>At the <a href="#mpeg_haptic_material-gltf-extension">glTF file level</a>: The MPEG_haptic material extension contains an array defining all texture-based haptic data.</p>
+<p>At the <a href="#mpeg_haptic_material-mesh-extension">mesh level</a>: The MPEG_haptic material extension contains a single reference to the array of the same extension at the glTF file level</p>
+<hr />
+<p><a name="reference-mpeg_haptic_material"></a></p>
+<h2 id="mpeg_haptic_material-gltf-extension">MPEG_haptic_material glTF extension</h2>
+<p>glTF extension to specify haptic materials</p>
+<p><strong><code>MPEG_haptic_material glTF level extension</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>materials</strong></td>
+<td><a href="#mpeg_haptic_materialmaterial"><code>MPEG_haptic_material.material</code></a> <code>[1-*]</code></td>
+<td>Provides a list of haptic materials at the glTF file level to enable haptic support.</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>any</code></td>
+<td></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><code>any</code></td>
+<td></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="../MPEG_haptic_material/schema/glTF.MPEG_haptic_material.schema.json">glTF.MPEG_haptic_material.schema.json</a></li>
+</ul>
+<h3 id="mpeg_haptic_materialmaterials">MPEG_haptic_material.materials</h3>
+<p>Provides a list of haptic materials at the glTF file level to enable haptic support.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#mpeg_haptic_materialmaterial"><code>MPEG_haptic_material.material</code></a> <code>[1-*]</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_haptic_materialextensions">MPEG_haptic_material.extensions</h3>
+<ul>
+<li><strong>Type</strong>: <code>any</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_materialextras">MPEG_haptic_material.extras</h3>
+<ul>
+<li><strong>Type</strong>: <code>any</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_haptic_material-node-extension"></a></p>
+<h2 id="mpeg_haptic_material-mesh-extension">MPEG_haptic_material mesh extension</h2>
+<p>mesh extension to specify an haptic material</p>
+<p><strong><code>MPEG_haptic_material mesh level extension</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>hapticMaterialIndex</strong></td>
+<td><code>glTFid</code></td>
+<td>Reference to an item in the materials array of the MPEG_haptic_material extension defined at glTF file level</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>any</code></td>
+<td></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><code>any</code></td>
+<td></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<h3 id="mpeg_haptic_material-mesh-extensionhapticmaterialindex">MPEG_haptic_material mesh extension.hapticMaterialIndex</h3>
+<p>Reference to an item in the materials array of the MPEG_haptic_material extension defined at glTF file level</p>
+<ul>
+<li><strong>Type</strong>: <code>glTFid</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+<li><strong>Minimum</strong>: <code>&gt;= 0</code></li>
+</ul>
+<h3 id="mpeg_haptic_material-mesh-extensionextensions">MPEG_haptic_material mesh extension.extensions</h3>
+<ul>
+<li><strong>Type</strong>: <code>any</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-mesh-extensionextras">MPEG_haptic_material mesh extension.extras</h3>
+<ul>
+<li><strong>Type</strong>: <code>any</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_haptic_material-material"></a></p>
+<h2 id="mpeg_haptic_materialmaterial">MPEG_haptic_material.material</h2>
+<p>A haptic material.</p>
+<p><strong><code>MPEG_haptic_material.material</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>haptic</strong></td>
+<td><code>integer</code></td>
+<td>Index to an element of the hapticObjects array of the MPEG_haptic extension. This is used for ???Reference??? textures to access the haptic information.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>stiffness</strong></td>
+<td><a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></td>
+<td>An array of items describing the textures that store the stifness coefficients. Each texture determines the perceived stiffness of a surface. Which means the force perceived by the user opposed to the normal penetration of a material by a body part.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>friction</strong></td>
+<td><a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></td>
+<td>An array of items describing the textures that store the coefficients of friction. Each texture indicates the perceived friction, which is a force opposing the movement of a body part sliding on a surface.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>vibrotactileTexture</strong></td>
+<td><a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></td>
+<td>An array of items describing the textures that indicates the perceived texture by a body part while sliding on a surface.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>temperature</strong></td>
+<td><a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></td>
+<td>An array of items describing the textures that stores the temperature distribution. It indicates the perceived temperature of an object.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>vibration</strong></td>
+<td><a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></td>
+<td>An array of items describing the textures that stores the amplitude and / or frequency of the vibration signal.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>custom</strong></td>
+<td><a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></td>
+<td>An array of items describing the textures that stores custom haptic data.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>name</strong></td>
+<td><code>string</code></td>
+<td></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>any</code></td>
+<td></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><code>any</code></td>
+<td></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<h3 id="mpeg_haptic_material-materialhaptic">MPEG_haptic_material material.haptic</h3>
+<p>Index to an element of the hapticObjects array of the MPEG_haptic extension. This is used for ???Reference??? textures to access the haptic information.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-materialstiffness">MPEG_haptic_material material.stiffness</h3>
+<p>An array of items describing the textures that store the stifness coefficients. Each texture determines the perceived stiffness of a surface. Which means the force perceived by the user opposed to the normal penetration of a material by a body part.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-materialfriction">MPEG_haptic_material material.friction</h3>
+<p>An array of items describing the textures that store the coefficients of friction. Each texture indicates the perceived friction, which is a force opposing the movement of a body part sliding on a surface.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-materialvibrotactiletexture">MPEG_haptic_material material.vibrotactileTexture</h3>
+<p>An array of items describing the textures that indicates the perceived texture by a body part while sliding on a surface. </p>
+<ul>
+<li><strong>Type</strong>: <a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-materialtemperature">MPEG_haptic_material material.temperature</h3>
+<p>An array of items describing the textures that stores the temperature distribution. It indicates the perceived temperature of an object.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-materialvibration">MPEG_haptic_material material.vibration</h3>
+<p>An array of items describing the textures that stores the amplitude and / or frequency of the vibration signal.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-materialcustom">MPEG_haptic_material material.custom</h3>
+<p>An array of items describing the textures that stores custom haptic data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#mpeg_haptic_materialmaterialtexture"><code>MPEG_haptic_material.material.texture</code></a> <code>[]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-materialname">MPEG_haptic_material material.name</h3>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-materialextensions">MPEG_haptic_material material.extensions</h3>
+<ul>
+<li><strong>Type</strong>: <code>any</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_haptic_material-materialextras">MPEG_haptic_material material.extras</h3>
+<ul>
+<li><strong>Type</strong>: <code>any</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_haptic_material-material-texture"></a></p>
+<h2 id="mpeg_haptic_materialmaterialtexture">MPEG_haptic_material.material.texture</h2>
+<p>Texture for haptic material.</p>
+<p><strong><code>## MPEG_haptic_material.material.texture</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>texture</strong></td>
+<td><code>textureInfo</code></td>
+<td>A texture information.</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>type</strong></td>
+<td><code>string</code></td>
+<td>Indicates the type of texture</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>extension</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><code>extras</code></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<h3 id="mpeg_haptic_materialmaterialtexturetexture">MPEG_haptic_material.material.texture.texture</h3>
+<p>Haptic texture described with a 2D texture.</p>
+<ul>
+<li><strong>Type</strong>: <code>textureInfo</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_haptic_materialmaterialtexturetype">MPEG_haptic_material.material.texture.type</h3>
+<p>Indicates the type of texture</p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+<li><strong>Allowed values</strong>:<ul>
+<li><code>"High_Resolution"</code></li>
+<li><code>"Low_Resolution"</code></li>
+<li><code>"Reference"</code></li>
+<li><code>"Other"</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="mpeg_haptic_materialmaterialtextureextensions">MPEG_haptic_material.material.texture.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>extension</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_haptic_materialmaterialtextureextras">MPEG_haptic_material.material.texture.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <code>extras</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h2 id="known-implementations">Known Implementations</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a></li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/86439.html">ISO/IEC 23090-14/CD Amd 2</a>, Information technology — Coded representation of immersive media — Part 14: Scene description — Amendment 2: Support for haptics, augmented reality, avatars, Interactivity, MPEG-I audio, and lighting </li>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a>, Information technology — Coded representation of immersive media — Part 24: Conformance and Reference Software for Scene Description for MPEG Media</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Copyright ISO/IEC 2023</p>
+<p>The use of the "MPEG scene description extensions" is subject to the license as accessible here: https://standards.iso.org/ and is subject to the IPR policy as accessible here: https://www.iso.org/iso-standards-and-patents.html.</p>
+</main><script src="../assets/preview.js"></script></body></html>

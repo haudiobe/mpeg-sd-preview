@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Contributing to MPEGGroup/Scene-Description</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="index.html">Home</a><a href="index.html#1-introduction">Learn</a><a href="docs/extensions/index.html">Extensions</a><a href="docs/implementations.html">Implementations</a><a href="docs/gaps.html">Missing deliverables</a><a href="docs/khronos-status.html">Khronos</a><a href="docs/contributor-workflow.html">Contribute</a><a href="docs/part24.html">Part 24</a><a href="docs/repositories.html">Repositories</a><a href="site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="index.html">MPEGGroup/Scene-Description</a> / CONTRIBUTING.md</div>
+<h1 id="contributing-to-mpeggroupscene-description">Contributing to MPEGGroup/Scene-Description</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>This repository holds public information on the MPEG glTF 2.0 extensions of
+ISO/IEC 23090-14 (MPEG-I Scene Description) and the proposed procedures in
+<a href="PROCEDURES.html">PROCEDURES.md</a>.</p>
+<h2 id="what-this-repository-can-and-cannot-do">What this repository can and cannot do</h2>
+<ul>
+<li>Public comments, questions and corrections are welcome as issues.</li>
+<li>Changes to ISO/IEC 23090-14 or 23090-24 are decided only by WG 3, on the
+  basis of MPEG input contributions. An issue or pull request here is not an
+  MPEG contribution; a member who wishes to pursue it brings it to an MPEG
+  meeting.</li>
+<li>Normative identifiers (extension names, clause numbers, document numbers)
+  shall not be changed here except to match the ISO/IEC text.</li>
+<li>Do not post members-only documents, personal e-mail addresses or private
+  correspondence.</li>
+</ul>
+<h2 id="issues">Issues</h2>
+<p>Choose the matching form under "New issue":</p>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New MPEG extension</td>
+<td>Proposing or tracking a new extension (TuC → WD)</td>
+</tr>
+<tr>
+<td>Extension update</td>
+<td>Changes to an existing extension</td>
+</tr>
+<tr>
+<td>Khronos migration</td>
+<td>Moving an Edition 1 extension from KhronosGroup/glTF to KhronosGroup/glTF-Community</td>
+</tr>
+<tr>
+<td>Khronos registration</td>
+<td>Prefix registration or a glTF-Community submission</td>
+</tr>
+<tr>
+<td>Validator contribution</td>
+<td>glTF Validator rules and test cases</td>
+</tr>
+<tr>
+<td>Conformance and test assets</td>
+<td>ISO/IEC 23090-24 material, scenarios, assets</td>
+</tr>
+<tr>
+<td>Normative maintenance</td>
+<td>Defects in the ISO/IEC text or schemas</td>
+</tr>
+<tr>
+<td>Licensing and provenance</td>
+<td>Copyright, licence, CLA, contributor questions</td>
+</tr>
+<tr>
+<td>External review comments</td>
+<td>Comments from Khronos reviewers or the public</td>
+</tr>
+</tbody>
+</table>
+<p>Blank issues are disabled so that the register fields are always collected.</p>
+<h2 id="pull-requests">Pull requests</h2>
+<ol>
+<li>Work on a branch; one topic per pull request.</li>
+<li>Complete the pull request template. For extension packages use
+   <code>?template=extension-package.md</code>; for procedure pages use
+   <code>?template=procedures.md</code>.</li>
+<li>Do not rewrite published history (no force-push to shared branches).</li>
+<li>Every new Markdown file starts with the SPDX header used in this repository
+   (see <a href="docs/licensing.html#5-machine-readable-representation-spdx--reuse">docs/licensing.md</a>).</li>
+<li>Relative links shall resolve.</li>
+<li>Changes to <code>docs/</code> keep the "Status: PROPOSED" line until WG 3 approval and
+   update <a href="docs/traceability.html">docs/traceability.md</a> if a mapped clause
+   moves.</li>
+</ol>
+<h2 id="review-and-merge">Review and merge</h2>
+<p>Pull requests are reviewed by the role holders in
+<a href="docs/governance.html#2-roles">docs/governance.md</a>. Procedure changes are merged
+only when consistent with the applicable MPEG output document; extension
+status changes only when supported by an MPEG output document or a
+verifiable pull-request state.</p>
+<h2 id="submissions-to-khronos">Submissions to Khronos</h2>
+<p>Pull requests to KhronosGroup/glTF-Community are opened only by the
+repository submitter from the WG 3 identity; see
+<a href="docs/khronos-submission.html">docs/khronos-submission.md</a>. Individual
+contributors shall not submit MPEG extensions to Khronos on their own account.</p>
+</main><script src="assets/preview.js"></script></body></html>

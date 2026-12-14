@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Avatar</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / MPEG_node_avatar/README.md</div>
+<h1 id="avatar">Avatar</h1>
+<h2 id="contributors">Contributors</h2>
+<ul>
+<li>ISO/IEC SC29 WG3 (MPEG Systems) - Scene Description Breakout Group</li>
+<li>Contacts</li>
+<li>Thomas Stockhammer (MPEG-I Scene Description BoG Chair, tsto@qti.qualcomm.com)</li>
+</ul>
+<h2 id="status">Status</h2>
+<p>Based on <a href="https://www.iso.org/standard/80900.html">ISO/IEC DIS 23090-14 2nd Edition</a></p>
+<h2 id="dependencies">Dependencies</h2>
+<p>Written against the glTF 2.0 spec.</p>
+<h2 id="overview">Overview</h2>
+<p>Signaling an avatar at a node level is achieved by the definition of the MPEG_node_avatar extension.
+Depending on the input components and the offline model, the proper avatar reconstruction and animation needs to be instantiated to generate the final dynamic/animated 3D mesh of the avatar. 
+When considering describing a user’s avatar in scene description, the following requirements are derived:
+* The avatar may be reconstructed/animated from a wide range of Avatar representations,
+* The reconstructed/animated avatar representation abides by the supported primitives in scene description,
+* It is possible to associate interactivity triggers with different parts/segments of the user avatar (e.g. hand or finger) using the node interactivity triggers.</p>
+<p>To address these requirements, the avatar reconstruction/animation is assumed to be independent of the avatar rendering. This design aligns with the principles and architecture of this specification. Irrespective of the chosen avatar representation format, the Presentation Engine is then only required to render the reconstructed avatar in one of the supported 3D formats, such as a dynamic mesh. The figure below depicts the pipeline that addresses the requirements of a user’s avatar in the scene description.</p>
+<figure>
+<img src="../MPEG_node_avatar/figures/pipeline.png" width=1000px/>
+<figcaption><em>Avatar media pipeline.</em></figcaption>
+</figure>
+
+<p>The MPEG_node_avatar extension shall be included as an extension to a node object. All referenced mesh elements by this node will be reconstructed from an avatar representation.</p>
+<h2 id="semantics">Semantics</h2>
+<p>The application identifies the avatar format and reconstruction method based on the type of the MPEG_node_avatar extension. The default type is defined in Annex H of this specification.</p>
+<p>Table 1: Description of MPEG_node_avatar extension 
+| Name | Type | Required | Default | Description |
+|--|--|--|--|--|
+| type | string | &#10003; Yes|  | The type of the avatar representation is provided as a URN that uniquely identified the avatar representation scheme. The avatar representation scheme defines the format of all components that are used to reconstruct and animate the avatar. The reference MPEG avatar URN is defined <a href="#mpeg-reference-avatar">here</a> |
+| mappings | array(Mapping) | &#10003; Yes|  | The mapping between child nodes and their associated avatar path. Note that the corresponding path for a parent node shall be a prefix of the path of its child nodes. |</p>
+<p>The Mapping object is defined as follows:</p>
+<p>Table 2: Description of Mapping object
+| Name | Type | Required | Default | Description |
+|--|--|--|--|--|
+| path | string | &#10003; Yes|  | Provides the Avatar path for this node as described <a href="#avatar-path-definition">here</a> |
+| node | integer | &#10003; Yes|  | The index of the child node of the mesh part that corresponds to the label in the path. |</p>
+<h2 id="mpeg-reference-avatar">MPEG reference avatar</h2>
+<p>The MPEG reference avatar is identified by “urn:mpeg:sd:2023:avatar” as avatar type. The reference avatar framework builds on the reference avatar as defined in Annex H.</p>
+<h2 id="avatar-path-definition">Avatar path definition</h2>
+<p>The avatar path allows the addressing of every segment in an avatar, which allows for associating them with interactivity triggers and skeleton animations. An example structure of the humanoid Avatar is depicted in Table 3 and the Avatar path is constructed by concatenating the Avatar parts hierarchically from root to the desired element using “/” as separator e.g.  “/full_body/upper_body/arm_right/hand_right”. </p>
+<p>Table 3: Avatar paths</p>
+<pre><code>&quot;full_body&quot;: {
+    &quot;upper_body&quot;:{
+        &quot;head&quot;:{
+            &quot;face&quot;:{
+                &quot;mouth&quot;,
+                &quot;lower_jaw&quot;,
+                &quot;upper_jaw&quot;,
+                &quot;eye_right&quot;,
+                &quot;eye_left&quot;
+            },
+            &quot;neck&quot;,
+            &quot;ear_right&quot;,
+            &quot;ear_left&quot;,
+            &quot;back&quot;
+        },
+        &quot;thorax&quot;:{
+            &quot;chest_front&quot;,
+            &quot;chest_back&quot;,
+            &quot;shoulder_front_right&quot;,
+            &quot;shoulder_front_left&quot;,
+            &quot;shoulder_back_right&quot;,
+            &quot;shoulder_back_left&quot;
+        },
+        &quot;arm_right&quot;:{
+            &quot;upper_arm_right&quot;,
+            &quot;lower_arm_right&quot;,
+            &quot;hand_right&quot;:{
+                &quot;thumb_proximal_right&quot;:{
+                    &quot;thumb_intermediate_right&quot;:{
+                        &quot;thumb_distal_right&quot;
+                    }
+                },
+                &quot;index_proximal_right&quot;:{
+                    &quot;index_intermediate_right&quot;:{
+                        &quot;index_distal_right&quot;:{
+                            &quot;index_top_right&quot;
+                        }
+                    }
+                },
+                &quot;middle_proximal_right&quot;:{
+                    &quot;middle_intermediate_right&quot;:{
+                        &quot;middle_distal_right&quot;:{
+                            &quot;middle_top_right&quot;
+                        }
+                    }
+                },
+                &quot;ring_proximal_right&quot;:{
+                    &quot;ring_intermediate_right&quot;:{
+                        &quot;ring_distal_right&quot;:{
+                            &quot;ring_top_right&quot;
+                        }
+                    }
+                },
+                &quot;little_proximal_right&quot;:{
+                    &quot;little_intermediate_right&quot;:{
+                        &quot;little_distal_right&quot;:{
+                            &quot;little_top_right&quot;
+                        }
+                    }
+                }
+            }
+        },
+        &quot;arm_left&quot;:{
+            &quot;upper_arm_left&quot;,
+            &quot;lower_arm_left&quot;,
+            &quot;hand_left&quot;:{
+            &quot;thumb_proximal_left&quot;:{
+                &quot;thumb_intermediate_left&quot;:{
+                    &quot;thumb_distal_left&quot;
+                }
+            },
+            &quot;index_proximal_left&quot;:{
+                &quot;index_intermediate_left&quot;:{
+                    &quot;index_distal_left&quot;:{
+                        &quot;index_top_left&quot;
+                    }
+                }
+            },
+            &quot;middle_proximal_left&quot;:{
+                &quot;middle_intermediate_left&quot;:{
+                    &quot;middle_distal_left&quot;:{
+                        &quot;middle_top_left&quot;
+                    }
+                }
+            },
+            &quot;ring_proximal_left&quot;:{
+                &quot;ring_intermediate_left&quot;:{
+                    &quot;ring_distal_left&quot;:{
+                        &quot;ring_top_left&quot;
+                    }
+                }
+            },
+            &quot;little_proximal_left&quot;:{
+                &quot;little_intermediate_left&quot;:{
+                    &quot;little_distal_left&quot;:{
+                        &quot;little_top_left&quot;
+                    }
+                }
+            }
+        }
+    },
+    &quot;lower_body&quot;:{
+        &quot;pelvis&quot;:{
+            &quot;pelvis_front&quot;:{
+                &quot;pelvis_front_right&quot;,
+                &quot;pelvis_front_left&quot;
+            },
+            &quot;pelvis_back&quot;:{
+                &quot;pelvis_back_right&quot;,
+                &quot;pelvis_back_left&quot;
+            }
+        },
+        &quot;leg_right&quot;:{
+            &quot;upper_leg_right&quot;,
+            &quot;lower_leg_right&quot;,
+            &quot;foot_right&quot;:{
+                &quot;toes_right&quot;
+            }
+        },
+        &quot;leg_left&quot;:{
+            &quot;upper_leg_left&quot;,
+            &quot;lower_leg_left&quot;,
+            &quot;foot_left&quot;:{
+                &quot;toes_left&quot;
+            }
+        }
+    }
+}
+</code></pre>
+<h2 id="processing-model">Processing model</h2>
+<p>Each avatar in a scene is represented by a node that contains the MPEG_node_avatar extension. When present in a node, it means that all referenced mesh elements by this node will be reconstructed from an avatar representation. </p>
+<h2 id="schema">Schema</h2>
+<ul>
+<li><strong>JSON schema</strong>: <a href="../MPEG_node_avatar/schema/MPEG_node_avatar.schema.json">MPEG_node_avatar.schema.json</a></li>
+</ul>
+<h2 id="known-implementations">Known Implementations</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a></li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/80900.html">ISO/IEC FDIS 23090-14</a>, Information technology — Coded representation of immersive media — Part 14: Scene Description </li>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a>, Information technology — Coded representation of immersive media — Part 24: Conformance and Reference Software for Scene Description for MPEG Media</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Copyright ISO/IEC 2022</p>
+<p>The use of the "MPEG scene description extensions" is subject to the license as accessible here: https://standards.iso.org/ and is subject to the IPR policy as accessible here: https://www.iso.org/iso-standards-and-patents.html.</p>
+</main><script src="../assets/preview.js"></script></body></html>

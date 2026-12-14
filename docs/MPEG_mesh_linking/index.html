@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>MPEG_mesh_linking</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / MPEG_mesh_linking/README.md</div>
+<h1 id="mpeg_mesh_linking">MPEG_mesh_linking</h1>
+<h2 id="contributors">Contributors</h2>
+<ul>
+<li>ISO/IEC SC29 WG3 (MPEG Systems) - Scene Description Breakout Group</li>
+<li>Contacts</li>
+<li>Thomas Stockhammer (MPEG-I Scene Description BoG Chair, tsto@qti.qualcomm.com)</li>
+</ul>
+<h2 id="status">Status</h2>
+<p>Based on <a href="https://www.iso.org/standard/80900.html">ISO/IEC FDIS 23090-14</a></p>
+<h2 id="dependencies">Dependencies</h2>
+<p>Written against the glTF 2.0 spec.</p>
+<h2 id="overview">Overview</h2>
+<p><code>MPEG_mesh_linking</code> extension provides the possibility to link a mesh to another 
+mesh in a glTF asset. The shadow mesh corresponds to regular mesh data as 
+defined by glTF 2.0 without the MPEG_mesh_linking extension. The dependent 
+mesh can be transformed/animated by relying on the shadow mesh. The 
+<code>MPEG_mesh_linking</code> extension included into the dependent mesh links the 
+dependent mesh and the shadow mesh and provides with the data and 
+information which is used to achieve the ability to animate the dependent 
+mesh. Hence, the shadow mesh is present in the glTF assets to assist in 
+achieving the ability to apply transformation onto the dependent mesh.</p>
+<p><strong><code>MPEG_mesh_linking</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>correspondence</strong></td>
+<td><code>integer</code></td>
+<td>Provides a reference to the <code>accessor</code></td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>mesh</strong></td>
+<td><code>integer</code></td>
+<td>Provides a reference to the shadow <code>mesh</code></td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>pose</strong></td>
+<td><code>integer</code></td>
+<td>Provides a reference to the <code>accessor</code></td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>weights</strong></td>
+<td><code>integer</code></td>
+<td>Provides a reference to the <code>accessor</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="/Extensions/MPEG_mesh_linking/schema/MPEG_mesh_linking.schema.json">MPEG_mesh_linking.schema.json</a></li>
+</ul>
+<h3 id="mpeg_mesh_linkingcorrespondence">MPEG_mesh_linking.correspondence</h3>
+<p>Provides a reference to the <code>accessor</code>, by specifying the accessor's index in accessors array, that describe the buffer where the correspondence values between the dependent mesh and its associated shadow mesh  will be made available. The componentType of the referenced accessor shall be as indicated in ISO/IEC 23090-14:7.4 and the type shall be <code>SCALAR</code>.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+<li><strong>Minimum</strong>: <code>&gt;= 0</code></li>
+</ul>
+<h3 id="mpeg_mesh_linkingmesh">MPEG_mesh_linking.mesh</h3>
+<p>Provides a reference to the shadow <code>mesh</code>, by specifying the mesh index in meshes array, associated to the dependent mesh for which the correspondence values are established.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+<li><strong>Minimum</strong>: <code>&gt;= 0</code></li>
+</ul>
+<h3 id="mpeg_mesh_linkingpose">MPEG_mesh_linking.pose</h3>
+<p>Provides a reference to the <code>accessor</code>, by specifying the accessor's index in accessors array, that describe the buffer where the transformation of the nodes associated to the dependent mesh will be made available. The componentType of the referenced accessor shall be <code>FLOAT</code> and the type shall be <code>MAT4</code>.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+<li><strong>Minimum</strong>: <code>&gt;= 0</code></li>
+</ul>
+<h3 id="mpeg_mesh_linkingweights">MPEG_mesh_linking.weights</h3>
+<p>Provides a reference to the <code>accessor</code>, by specifying the accessor's index in accessors array, that describe the buffer where the “weights” to be applied to the morph targets of the shadow mesh associated to the dependent mesh will be made available. The componentType of the referenced accessor shall be <code>FLOAT</code> and the type shall be <code>SCALAR</code>.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Minimum</strong>: <code>&gt;= 0</code></li>
+</ul>
+<h3 id="mpeg_mesh_linkingextensions">MPEG_mesh_linking.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_mesh_linkingextras">MPEG_mesh_linking.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h2 id="known-implementations">Known Implementations</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a></li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/80900.html">ISO/IEC FDIS 23090-14</a>, Information technology — Coded representation of immersive media — Part 14: Scene Description </li>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a>, Information technology — Coded representation of immersive media — Part 24: Conformance and Reference Software for Scene Description for MPEG Media</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Copyright ISO/IEC 2022</p>
+<p>The use of the "MPEG scene description extensions" is subject to the license as accessible here: https://standards.iso.org/ and is subject to the IPR policy as accessible here: https://www.iso.org/iso-standards-and-patents.html.</p>
+</main><script src="../assets/preview.js"></script></body></html>

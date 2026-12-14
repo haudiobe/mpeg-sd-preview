@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Publication eligibility and the restricted record</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/publication.md</div>
+<h1 id="publication-eligibility-and-the-restricted-record">Publication eligibility and the restricted record</h1>
+<p>Status: proposed, not yet approved by WG 3.</p>
+<p>This repository is public. It holds only information that is eligible for
+publication. MPEG work in progress (working drafts, amendments under ballot or
+under publication, internal tracking) is often more detailed than what may be
+published. This document defines how the two are kept apart.</p>
+<h2 id="1-principles">1 Principles</h2>
+<ol>
+<li>Nothing is published only because it is useful. Publication needs a basis
+   (§2).</li>
+<li>When in doubt, the item is restricted until the WG 3 convenor or the
+   delegated BoG chair records a decision.</li>
+<li>Restricted information is never "hidden" in a public repository: not in
+   comments, test fixtures, generated pages, commit messages or branch names.
+   Every published commit is part of the public history
+   (<a href="../docs/submission-approval-gate.html#3-publication-check-public-history-not-only-the-final-tree">submission-approval-gate</a>).</li>
+<li>Cite MPEG documents by number. Do not reproduce their content unless the
+   document is publicly available or WG 3 authorises it.</li>
+</ol>
+<h2 id="2-eligibility-rules">2 Eligibility rules</h2>
+<p>An extension identifier, or a fact about it, is eligible for publication when
+at least one of the following applies:</p>
+<table>
+<thead>
+<tr>
+<th>Basis (<code>identifier_basis</code>)</th>
+<th>Meaning</th>
+<th>Reference to record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iso-published</code></td>
+<td>Published ISO/IEC text (ISO stage 60.60)</td>
+<td>Edition and year, e.g. <code>ISO/IEC 23090-14:2025</code></td>
+</tr>
+<tr>
+<td><code>iso-electronic-insert</code></td>
+<td>ISO/IEC posted the identifier in an official public electronic insert on standards.iso.org (e.g. amendment schemas published before the amendment text)</td>
+<td>URL of the electronic insert folder</td>
+</tr>
+<tr>
+<td><code>public-repository</code></td>
+<td>MPEG already disclosed it in a public repository, e.g. a pull request to KhronosGroup/glTF</td>
+<td>Repository and pull-request number</td>
+</tr>
+<tr>
+<td><code>wg3-authorised</code></td>
+<td>WG 3 authorised publication before ISO publication</td>
+<td>WG 3 output document or meeting decision</td>
+</tr>
+</tbody>
+</table>
+<p>The following are <strong>not</strong> eligible until ISO publication or WG 3 authorisation:</p>
+<ul>
+<li>identifiers that appear only in an unpublished text (WD, CD, DAM, FDAM, or a
+  document at ISO stage 60.00 "under publication");</li>
+<li>clause, table and annex pointers into such a text, its normative wording, and
+  discrepancies found by comparing it with public schemas;</li>
+<li>the scope of working drafts (which extensions an amendment will change);</li>
+<li>personal data that is not already public (e.g. coordinator assignments before
+  WG 3 publishes them).</li>
+</ul>
+<p>The ISO stage of a project, as shown on the public ISO project page, may be
+published.</p>
+<h2 id="3-public-register-and-restricted-record">3 Public register and restricted record</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Public register</th>
+<th>Restricted record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Location</td>
+<td><code>registry/extensions.yaml</code> in this repository</td>
+<td>Kept by the WG 3 leadership outside every public repository (for example the WG 3 document system); never committed here (<code>.gitignore</code> blocks <code>restricted/</code> and <code>*.restricted.yaml</code>)</td>
+</tr>
+<tr>
+<td>Content</td>
+<td>Entries with <code>publication.eligibility: public</code></td>
+<td>Restricted entries (same schema, <code>eligibility: restricted</code>), original values of withheld fields, identifiers declared as normative but not yet public, and terms that must not appear in public files</td>
+</tr>
+<tr>
+<td>Used by</td>
+<td>everyone; CI</td>
+<td>WG 3 leadership, editors and coordinators, for internal checks and views</td>
+</tr>
+</tbody>
+</table>
+<p>Every register entry has a <code>publication</code> object:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eligibility</code></td>
+<td><code>public</code> in the public register</td>
+</tr>
+<tr>
+<td><code>identifier_basis</code>, <code>reference</code></td>
+<td>§2</td>
+</tr>
+<tr>
+<td><code>unpublished_source</code></td>
+<td>an unpublished normative source the entry also depends on (e.g. an amendment under publication), else null</td>
+</tr>
+<tr>
+<td><code>withheld</code></td>
+<td>dotted field paths (e.g. <code>iso.clauses</code>) whose public value is a neutral summary; the full value is in the restricted record</td>
+</tr>
+<tr>
+<td><code>release_condition</code></td>
+<td>the event after which withheld values may be published, e.g. ISO publication of the amendment</td>
+</tr>
+</tbody>
+</table>
+<p>Entry ids are never reused, including ids of retired entries and ids used in
+the restricted record.</p>
+<h3 id="31-restricted-record-format">3.1 Restricted record format</h3>
+<p>A YAML document with these keys:</p>
+<ul>
+<li><code>restricted_record_version</code>: integer (currently 1)</li>
+<li><code>classification</code>: a restriction statement</li>
+<li><code>normative_identifiers</code>: identifiers that are normative but not yet eligible
+  for publication</li>
+<li><code>restricted_terms</code>: phrases that must not occur in public files</li>
+<li><code>entries</code>: complete register entries with <code>eligibility: restricted</code></li>
+<li><code>withheld_fields</code>: per public entry id, the original values of its withheld
+  fields (<code>fields</code>) and the approved public values (<code>public_values</code>); a public
+  value that differs from the approved one is a finding</li>
+<li><code>public_terms</code>: parts of withheld values that are public on another basis
+  (each with its basis, e.g. a property name in a public pull request); they
+  are not scanned for</li>
+</ul>
+<h2 id="4-tools">4 Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -I tools/registry_report.py --check</code></td>
+<td>schema, model and public eligibility rules</td>
+<td>CI and locally</td>
+</tr>
+<tr>
+<td><code>python -I tools/publication_check.py</code></td>
+<td>the public rules, plus no tracked restricted record and no internal-view marker</td>
+<td>CI and locally</td>
+</tr>
+<tr>
+<td><code>python -I tools/registry_report.py --check --restricted FILE</code></td>
+<td>consistency of the public register with the restricted record; the expected identifier set includes the restricted identifiers</td>
+<td>locally, WG 3 leadership</td>
+</tr>
+<tr>
+<td><code>python -I tools/registry_report.py --restricted FILE --out DIR</code></td>
+<td>internal status views (marked RESTRICTED); refuses to write inside the repository</td>
+<td>locally</td>
+</tr>
+<tr>
+<td><code>python -I tools/publication_check.py --restricted FILE --commits BASE..HEAD</code></td>
+<td>pins the public values of withheld fields; scans every tracked file name and text, the commit messages and the branch name for restricted identifiers, terms and withheld values (after normalising case, whitespace, escapes and Markdown); findings name the file and the rule, never the restricted text</td>
+<td>locally, before each push to a public repository</td>
+</tr>
+<tr>
+<td><code>python -I tools/check_format.py --base BASE</code>, <code>python -I tools/check_reuse.py --base BASE</code></td>
+<td>text format and licence references of the files of the change</td>
+<td>CI and locally</td>
+</tr>
+</tbody>
+</table>
+<p>The scan supplements the human publication review of the approval gate. It
+does not replace it: a term list cannot recognise paraphrases.</p>
+<h2 id="5-changing-eligibility">5 Changing eligibility</h2>
+<ol>
+<li>Trigger: ISO publishes the amendment (stage 60.60), MPEG discloses an item in
+   a public repository, or WG 3 authorises publication.</li>
+<li>The register maintainer moves the entry or the withheld values from the
+   restricted record into the public register, sets <code>identifier_basis</code> and
+   <code>reference</code>, clears <code>withheld</code>, <code>unpublished_source</code> and
+   <code>release_condition</code>, and removes released terms from the restricted record.</li>
+<li>Run the commands of §4 with and without the restricted record. Regenerate
+   <code>docs/status/</code>.</li>
+<li>Open a pull request with the <a href="../.github/PULL_REQUEST_TEMPLATE/procedures.html">procedures template</a>
+   that cites the trigger.</li>
+</ol>
+<p>Approval: the WG 3 convenor or the delegated BoG chair
+(<a href="../docs/governance.html">governance</a>).</p>
+<h2 id="6-operational-channels">6 Operational channels</h2>
+<p>Every operational channel of this repository is public. The rules of §1 and §2
+apply to each of them:</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Public content</th>
+<th>Never</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Branches and commit history</td>
+<td>public register, procedures, generated views</td>
+<td>restricted record, internal views, restricted identifiers or terms (also in commit messages and branch names)</td>
+</tr>
+<tr>
+<td>Issues and pull requests</td>
+<td>forms with the publication confirmation; the completeness check warns about e-mail addresses and members-only links</td>
+<td>members-only documents, personal data, unpublished clause text</td>
+</tr>
+<tr>
+<td>Labels and milestones</td>
+<td>from <code>.github/labels.yml</code>, the public register and <code>registry/milestones.yaml</code></td>
+<td>names of restricted items</td>
+</tr>
+<tr>
+<td>Project board fields</td>
+<td>mirror of public register fields</td>
+<td>restricted values, coordinator names not published by WG 3</td>
+</tr>
+<tr>
+<td>Workflow logs, job summaries and artifacts</td>
+<td>results of checks on public files; reports from the public register; public pull-request states</td>
+<td>anything from the restricted record (never available to CI)</td>
+</tr>
+<tr>
+<td>Generated pages (<code>docs/status/</code>, README dashboard, <code>site/</code>)</td>
+<td>allow-listed fields of public entries (the generator refuses non-public entries)</td>
+<td>internal views (marked RESTRICTED; never written inside the repository)</td>
+</tr>
+</tbody>
+</table>
+<p>Internal operational views (status with the restricted record, internal
+evidence, internal issues and decisions) are kept in controlled WG 3 storage,
+generated locally with <code>--restricted</code> outside every repository. Before seed
+issues or labels are created, <code>tools/bootstrap_github.py --restricted</code> scans the
+plan; before a push, <code>tools/publication_check.py --restricted ... --commits</code>
+scans the history.</p>
+</main><script src="../assets/preview.js"></script></body></html>

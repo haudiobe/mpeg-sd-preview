@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Maintenance of published extensions and Khronos migration tracking</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/maintenance.md</div>
+<h1 id="maintenance-of-published-extensions-and-khronos-migration-tracking">Maintenance of published extensions and Khronos migration tracking</h1>
+<p>Status: proposed, not yet approved by WG 3.</p>
+<p>This page covers extensions after they leave MPEG development: extensions in
+published ISO/IEC text, extensions hosted by Khronos (legacy
+KhronosGroup/glTF <code>extensions/2.0/Vendor/</code> or glTF-Community
+<code>extensions/MPEG/</code>), and legacy KhronosGroup/glTF pull requests. New
+extensions follow <a href="../docs/extension-development.html">extension-development</a>.</p>
+<h2 id="1-migration-tracking-in-the-register">1 Migration tracking in the register</h2>
+<p>The register (<code>registry/extensions.yaml</code>) is the single tracking record. The
+status pages in <code>docs/status/</code> are generated from it and are never edited by
+hand.</p>
+<table>
+<thead>
+<tr>
+<th><code>registration_status</code></th>
+<th>Meaning</th>
+<th>Evidence needed to enter the state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in-development</code></td>
+<td>MPEG development; no Khronos package</td>
+<td>WG 3 document that starts the work</td>
+</tr>
+<tr>
+<td><code>published-legacy</code></td>
+<td>Hosted in KhronosGroup/glTF <code>extensions/2.0/Vendor/</code></td>
+<td>merged legacy pull request</td>
+</tr>
+<tr>
+<td><code>staged-migration</code></td>
+<td>glTF-Community migration branch prepared and validated</td>
+<td>staging branch, commit and validation report</td>
+</tr>
+<tr>
+<td><code>staged-new</code></td>
+<td>glTF-Community package for a not-yet-hosted extension prepared</td>
+<td>staging branch, commit and validation report</td>
+</tr>
+<tr>
+<td><code>submitted</code></td>
+<td>glTF-Community pull request open</td>
+<td>pull-request number in <code>community.pr</code>; approval record (<a href="../docs/submission-approval-gate.html">gate</a>)</td>
+</tr>
+<tr>
+<td><code>merged</code></td>
+<td>merged in glTF-Community</td>
+<td>merge commit; <code>community.pr</code></td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td>waiting for an external dependency (prefix, CLA, Khronos decision)</td>
+<td>the dependency, in <code>open_issues</code></td>
+</tr>
+<tr>
+<td><code>superseded</code></td>
+<td>replaced by another entry or by a later hosted version</td>
+<td><code>superseded_by</code></td>
+</tr>
+<tr>
+<td><code>not-started</code></td>
+<td>no work yet</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p><code>khronos_legacy.disposition</code> records what happens to the legacy location
+(folder replaced by a link after the community merge; legacy pull request left
+open, commented or closed by decision of WG 3 leadership,
+<a href="../docs/khronos-submission.html#9-legacy-khronosgroupgltf-pull-requests">khronos-submission</a>).</p>
+<p>Each status change is a pull request to this repository that updates the
+register, regenerates <code>docs/status/</code> and names the evidence. The register
+maintainer reviews it; a status change to <code>submitted</code> or <code>merged</code> also needs
+the approval record of the gate.</p>
+<h2 id="2-kinds-of-maintenance-change">2 Kinds of maintenance change</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Change</th>
+<th>Examples</th>
+<th>Normative effect</th>
+<th>Process</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Mechanical correction with demonstrated equivalence</td>
+<td>invalid JSON syntax, <code>$ref</code> case, broken links, encoding</td>
+<td>none; validator before and after</td>
+<td>package fix, independent review</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Editorial correction</td>
+<td>README title not equal to the identifier, typo in a table caption</td>
+<td>none</td>
+<td>package fix, independent review; coordinator informed</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Change of schema constraints, names or semantics</td>
+<td>new or removed property, renamed file referenced by implementations</td>
+<td>yes</td>
+<td>ISO maintenance (erratum, corrigendum or amendment) first; then a single-extension update pull request</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Publication or licensing change</td>
+<td>licence text, IP status section, publication of withheld values</td>
+<td>none on the specification</td>
+<td>WG 3 decision (<a href="../docs/licensing.html">licensing</a>, <a href="../docs/publication.html">publication</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Rules:</p>
+<ol>
+<li>A hosted extension is never changed with a normative effect (class C)
+   before the corresponding ISO maintenance action is approved by WG 3.</li>
+<li>Every class A or B correction records the equivalence evidence (validator
+   reports before and after, or a field-by-field comparison) in
+   <code>migration/packages/&lt;package&gt;/</code>.</li>
+<li>A discrepancy between a package and the ISO/IEC text goes on the errata
+   list with the decision taken. The package and the text are never silently
+   aligned in either direction.</li>
+<li>An update to a hosted extension is a single-extension pull request to
+   glTF-Community.</li>
+</ol>
+<h2 id="3-responsibilities-and-approval">3 Responsibilities and approval</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Responsible</th>
+<th>Approves</th>
+<th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report a problem</td>
+<td>anyone (<a href="../.github/ISSUE_TEMPLATE/10-maintenance.yml">maintenance</a> or <a href="../.github/ISSUE_TEMPLATE/04-normative-discrepancy.yml">normative discrepancy</a> issue)</td>
+<td>—</td>
+<td>issue</td>
+</tr>
+<tr>
+<td>Classify (A/B/C/D)</td>
+<td>register maintainer</td>
+<td>coordinator of the extension</td>
+<td>issue label and comment</td>
+</tr>
+<tr>
+<td>Prepare the fix</td>
+<td>coordinator or a volunteer</td>
+<td>—</td>
+<td>branch, <code>migration/packages/&lt;package&gt;/</code></td>
+</tr>
+<tr>
+<td>Independent review</td>
+<td>someone other than the preparer</td>
+<td>—</td>
+<td>review comment with name, role and date</td>
+</tr>
+<tr>
+<td>Normative decision (class C)</td>
+<td>editors of ISO/IEC 23090-14</td>
+<td>WG 3</td>
+<td>WG 3 output document</td>
+</tr>
+<tr>
+<td>Publication or licensing (class D)</td>
+<td>BoG chair</td>
+<td>WG 3 convenor</td>
+<td>approval record</td>
+</tr>
+<tr>
+<td>Submit to Khronos</td>
+<td>authorised representative (official account)</td>
+<td>WG 3 leadership</td>
+<td>approval record (<a href="../docs/submission-approval-gate.html">gate</a>)</td>
+</tr>
+<tr>
+<td>Update the register</td>
+<td>register maintainer</td>
+<td>coordinator</td>
+<td>pull request to this repository</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-periodic-review">4 Periodic review</h2>
+<p>At every WG 3 meeting the BoG chair reports, from the register
+(<a href="../templates/meeting-report.html">meeting report template</a>):</p>
+<ul>
+<li>status changes since the last meeting, and open Khronos pull requests;</li>
+<li>extensions blocked by external dependencies;</li>
+<li>open decisions with their owners;</li>
+<li>missing conformance and implementation evidence
+  (<a href="../docs/status/missing-evidence.html">missing evidence</a>).</li>
+</ul>
+<p>Once a year, and after any change of the glTF-Community rules, all hosted
+extensions are re-validated with the current validator
+(<code>tools/mpeg_ext_validate.py</code>). The result is recorded in the register
+(<code>last_verified</code>).</p>
+<h2 id="5-conformance-and-implementation-evidence">5 Conformance and implementation evidence</h2>
+<p>An extension is complete only with conformance evidence, test assets,
+reference software and validator coverage (ISO/IEC 23090-24;
+<a href="../docs/conformance.html">conformance</a>). Schema validity is not conformance. The
+register field <code>conformance</code> records each item with a public link; a missing
+item is reported, not assumed.</p>
+</main><script src="../assets/preview.js"></script></body></html>

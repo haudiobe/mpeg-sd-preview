@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Conformance, reference software, test scenarios and validator</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/conformance.md</div>
+<h1 id="conformance-reference-software-test-scenarios-and-validator">Conformance, reference software, test scenarios and validator</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>Back to <a href="../PROCEDURES.html">PROCEDURES.md</a>. The approved procedures for test
+scenarios and reference software are WG 3 N1771 / MDS 26163 (2026-06-08),
+summarised with the contributor workflow in <a href="../docs/part24.html">part24.md</a>. The MPEG 156
+output list names a successor, WG 3 N1897 / MDS 26788; this page shall be
+reconciled with it and with N1896 when they are issued.</p>
+<h2 id="1-isoiec-23090-24">1 ISO/IEC 23090-24</h2>
+<p>Conformance and reference software for scene description are specified in
+ISO/IEC 23090-24 (project status in <a href="../docs/projects.html#2-projects">projects.md</a>).</p>
+<h2 id="2-reference-software">2 Reference software</h2>
+<ol>
+<li>Reference implementations of extensions shall be provided in the
+   reference software of ISO/IEC 23090-24 (MPEG GitLab <code>software/reference</code>,
+   Python package <code>pympegsd</code>; WG 3 N1771 clause 4.1) and, where applicable,
+   in the conformance software and the carriage library (clause 6).</li>
+<li>Delivery periods are defined in
+   <a href="../docs/extension-development.html#5-delivery-obligations">extension-development.md</a>.</li>
+<li>To fulfil the reference software obligation, it is sufficient to
+   demonstrate that the reference software properly processes the agreed test
+   scenario (clause 4).</li>
+</ol>
+<h2 id="3-conformance">3 Conformance</h2>
+<p>Each extension shall have conformance requirements for a Presentation Engine
+supporting it, in ISO/IEC 23090-14, and conformance material in
+ISO/IEC 23090-24.</p>
+<h2 id="4-test-scenarios">4 Test scenarios</h2>
+<ol>
+<li>A test scenario shall contain at least one scene description file in glTF
+   textual format that uses the extension.</li>
+<li>It should use one of the available test assets.</li>
+<li>It shall indicate dependencies on other extensions.</li>
+<li>The expected behaviour shall be described so that a run of the reference
+   software can be checked against it.</li>
+</ol>
+<p>Example (from N1835, name corrected to the normative <code>MPEG_texture_video</code>):
+a scenario for video textures extends the "conferenceroom" glTF asset with
+<code>MPEG_texture_video</code>, using the <code>bbb.mp4</code> asset as a video texture on a
+rectangular mesh; the reference software is run with the modified scene
+description and shows the video texture.</p>
+<p>N1835 marked this procedure as "recommended, but needs final verification".
+Its status shall be confirmed from N1897 / MDS 26788.</p>
+<h2 id="5-validator">5 Validator</h2>
+<ol>
+<li>A validator tracking issue shall exist within one meeting of the extension
+   entering a WD; positive and negative cases within two meetings
+   (<a href="../docs/extension-development.html#5-delivery-obligations">extension-development.md</a>).</li>
+<li>Use the <a href="../.github/ISSUE_TEMPLATE/07-implementation.yml">implementation form</a>.</li>
+<li>Upstream submission to the Khronos glTF Validator depends on an agreed
+   contribution and licensing model, which is an open liaison item (see
+   <a href="../docs/liaison-history.html">liaison-history.md</a>). It shall be recorded as an
+   external dependency, not as technical incompleteness.</li>
+<li>Validator progress shall be reported at each MPEG meeting.</li>
+</ol>
+<h2 id="6-repositories-and-assets">6 Repositories and assets</h2>
+<p>The repositories are listed in WG 3 N1771 clause 5.5 and, with
+responsibilities and audit status, in <a href="../docs/repositories.html">repositories.md</a>. The
+development repositories are in MPEG GitLab under
+<code>https://git.mpeg.expert/MPEG/Systems/SceneDescription/</code> (MPEG account
+required): test-assets (scenarios), software/assets (test assets, Git LFS),
+software/reference, software/23090-24-gltf-validator,
+software/23090-24-carriage, software/pipelines and
+software/gltfconversiontool. Public snapshots are published with ISO/IEC
+23090-24 on the <a href="https://standards.iso.org/iso-iec/23090/-24/">ISO site</a>.</p>
+<p>The gitlab.com <code>mpeg-i/scene-description</code> projects listed in N1835 clause 7
+(including the earlier "MPEG Trimesh" reference software) are superseded by
+the N1771 locations (<a href="../docs/known-discrepancies.html">known-discrepancies.md</a>, KD-08).</p>
+<ul>
+<li>Access to the MPEG GitLab projects is requested from the GitLab managers
+  (see <a href="../docs/governance.html#2-roles">governance.md</a>) by providing the MPEG GitLab
+  username. Personal data shall not be posted in public issues.</li>
+<li>New test assets are uploaded on a new branch of software/assets with a
+  README and Git LFS (<a href="../docs/part24.html#3-test-assets">part24.md</a>).</li>
+<li>Sample models and assets shall not be included in Khronos submissions; the
+  extension README shall link to the hosted asset and a viewer
+  (<a href="../docs/khronos-submission.html#5-edition-1-migration">khronos-submission.md</a>).</li>
+</ul>
+</main><script src="../assets/preview.js"></script></body></html>

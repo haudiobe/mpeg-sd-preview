@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Extension development</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/extension-development.md</div>
+<h1 id="extension-development">Extension development</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>Back to <a href="../PROCEDURES.html">PROCEDURES.md</a>. Content to be reconciled with
+WG 3 N1896 / MDS 26787 when available.</p>
+<h2 id="1-framework">1 Framework</h2>
+<ol>
+<li>MPEG-I Scene Description is developed as a set of extensions to Khronos
+   glTF 2.0 (agreement of MPEG#128), using the glTF extension mechanism
+   (<a href="https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/README.md#specifying-extensions">glTF 2.0 specification, "Specifying Extensions"</a>).</li>
+<li>MPEG extensions are vendor extensions under the <code>MPEG</code> prefix. Hosting of
+   vendor extensions is in
+   <a href="https://github.com/KhronosGroup/glTF-Community">KhronosGroup/glTF-Community</a>;
+   see <a href="../docs/khronos-submission.html">khronos-submission.md</a>.</li>
+<li>Unless a contribution states otherwise, its proponents are taken to agree
+   that the technology is developed as an MPEG vendor extension.</li>
+<li>A contribution may state that its proponents are interested in the
+   technology being considered as a Khronos (<code>KHR</code>) extension, without binding
+   commitment. Such a statement, or its absence, shall not affect the
+   processing of the contribution in WG 3.</li>
+<li>Normative changes to ISO/IEC 23090-14 are made only through MPEG input
+   contributions and WG 3 decisions. Issues and pull requests in this
+   repository support that process; they do not replace it.</li>
+</ol>
+<h2 id="2-extension-principles">2 Extension principles</h2>
+<h3 id="21-schema-principles">2.1 Schema principles</h3>
+<ul>
+<li>If an extension adds a new top-level array (by extending the root glTF
+  object), its elements should inherit all properties of
+  <code>glTFChildOfRootProperty.schema.json</code>.</li>
+<li>Other objects introduced by an extension should inherit all properties of
+  <code>glTFProperty.schema.json</code>.</li>
+<li>By glTF 2.0 conventions, schemas should allow additional properties.</li>
+</ul>
+<h3 id="22-naming-rules">2.2 Naming rules</h3>
+<ul>
+<li>Names shall begin with the prefix <code>MPEG</code> followed by an underscore.</li>
+<li>Names shall use lowercase snake case after the prefix, e.g.
+  <code>MPEG_materials_sand</code>.</li>
+<li>Names should be structured as <code>MPEG_&lt;scope&gt;_&lt;feature&gt;</code>, where scope is an
+  existing glTF concept (e.g. mesh, texture, image) and feature describes the
+  functionality added within that scope. This structure is recommended, not
+  required.</li>
+<li>Scope should be singular (e.g. mesh, texture), except where this would be
+  inconsistent with an existing Khronos extension (e.g. materials, lights).</li>
+<li>Before a name enters a WD, the coordinator shall check it against the
+  KhronosGroup/glTF-Community folder rule <code>extensions/MPEG/MPEG_lowercase_name/</code>.</li>
+</ul>
+<h3 id="23-existing-names-that-do-not-follow-the-lowercase-rule">2.3 Existing names that do not follow the lowercase rule</h3>
+<p>Some names used for adopted or submitted MPEG extensions contain uppercase
+letters after the prefix, for example <code>MPEG_primitive_V3C</code> and
+<code>MPEG_sampler_YCbCr</code> (also written <code>MPEG_sampler_ycbcr</code> in N1835; see
+<a href="../docs/issues-found.html#e-extension-names">issues-found</a>). Such names conflict with
+the KhronosGroup/glTF-Community naming convention.</p>
+<ul>
+<li>The normative name in the ISO/IEC text is authoritative. It shall not be
+  renamed silently in any repository, schema, folder or pull request.</li>
+<li>The case shall be resolved by exactly one of:
+  1. a documented exception agreed with Khronos and recorded in the register
+     and in the pull request description; or
+  2. a WG 3 decision to change the normative name, processed as an amendment
+     or other maintenance action of ISO/IEC 23090-14, followed by
+     synchronization of all repositories.</li>
+<li>Until resolved, the register shall flag the extension as "naming conflict —
+  external dependency" (see <a href="../docs/khronos-submission.html#7-external-dependencies">khronos-submission.md</a>).</li>
+</ul>
+<h2 id="3-workflow-stages">3 Workflow stages</h2>
+<p>Each extension shall be managed as a versioned package comprising normative
+text, schemas, examples, test material, validator rules and implementation
+references. A feature may comprise several technically inseparable extensions;
+such a feature is handled as one package.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Name</th>
+<th>Exit condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Technology under Consideration (TuC)</td>
+<td>Information required by <a href="#4-required-content-of-extension-contributions">clause 4</a> sufficiently complete; WG 3 decision to move into a WD</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MPEG development</td>
+<td>Schema and draft text synchronized; examples and expected behaviour present</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MPEG approval and ISO snapshot</td>
+<td>Immutable tag created for the ISO stage</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Public MPEG publication</td>
+<td>Package published in the MPEG public repository</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Khronos submission</td>
+<td>glTF-Community pull request recorded in the register</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Validation and implementation</td>
+<td>Validator rules and test cases recorded</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Adoption and maintenance</td>
+<td>Hosted location recorded; superseded material marked</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stage-1--technology-under-consideration">Stage 1 — Technology under Consideration</h3>
+<ol>
+<li>Open an issue (<a href="../.github/ISSUE_TEMPLATE/01-technology-proposal.yml">technology proposal form</a>; later the <a href="../.github/ISSUE_TEMPLATE/02-extension-development.yml">extension development form</a>)
+   and the corresponding MPEG GitLab issue.</li>
+<li>WG 3 assigns an extension coordinator.</li>
+<li>The proponent defines use case, scope, dependencies and relationship to
+   existing Khronos and MPEG extensions, and performs the
+   <a href="#6-overlap-analysis">overlap analysis</a>.</li>
+<li>The proposal remains in the TuC document (for MPEG#156: N1895 /
+   MDS 26786) until the information in clause 4 is sufficiently complete. The
+   TuC shall record which information is complete and which is missing.</li>
+</ol>
+<h3 id="stage-2--mpeg-development">Stage 2 — MPEG development</h3>
+<ol>
+<li>One development branch per feature shall be created.</li>
+<li>The extension schema and normative draft shall be kept synchronized.</li>
+<li>Example content and expected processing behaviour shall be added.</li>
+<li>Missing software, validator or test-asset deliverables shall be recorded in
+   the register.</li>
+</ol>
+<h3 id="stage-3--mpeg-approval-and-iso-snapshot">Stage 3 — MPEG approval and ISO snapshot</h3>
+<ol>
+<li>At each approved ISO stage (WD, CD, DIS/DAM, FDIS/FDAM, IS), an immutable
+   tag shall be created in the MPEG repository holding the package.</li>
+<li>The tag shall identify the edition or amendment, the ISO stage, and the
+   exact normative text and schemas represented.</li>
+<li>Proposed tag pattern (subject to WG 3 approval):
+   <code>23090-14_&lt;edition&gt;[_amd&lt;n&gt;]_&lt;stage&gt;</code>, e.g. <code>23090-14_ed2_amd1_FDAM</code>.</li>
+<li>Changes following a ballot shall be developed on a new branch and shall not
+   alter the tagged snapshot.</li>
+</ol>
+<h3 id="stage-4--public-mpeg-publication">Stage 4 — Public MPEG publication</h3>
+<ol>
+<li>The approved package shall be published in the MPEG public repository
+   (<a href="https://github.com/MPEGGroup/glTF">MPEGGroup/glTF</a> for draft extension
+   packages; this repository for procedures and register).</li>
+<li>It shall include the normative-reference metadata (clause 7),
+   implementation status, test-asset references and known limitations.</li>
+<li>The package shall clearly distinguish MPEG-approved content from
+   exploratory material.</li>
+<li>Publication shall not contradict ISO rules and policies (see
+   <a href="../docs/licensing.html">licensing.md</a>).</li>
+</ol>
+<h3 id="stage-5--khronos-submission">Stage 5 — Khronos submission</h3>
+<p>Specified in <a href="../docs/khronos-submission.html">khronos-submission.md</a>. In summary: MPEG
+prefix registered; WG 3 basis recorded (N1891); ISO-tagged package prepared
+with notices; pull request to KhronosGroup/glTF-Community opened by the
+repository submitter; pull request recorded; legacy pull request disposition
+maintained. Review comments are answered through the MPEG issue; where a
+requested change affects normative behaviour, the MPEG draft is updated first.
+The Khronos-hosted version and the ISO/IEC version shall not diverge without a
+recorded disposition.</p>
+<h3 id="stage-6--validation-and-implementation">Stage 6 — Validation and implementation</h3>
+<ol>
+<li>Validator rules with positive and negative test cases shall be added.</li>
+<li>Validator support shall be submitted upstream only when the contribution
+   and licensing model is agreed (see <a href="../docs/conformance.html#5-validator">conformance.md</a>).</li>
+<li>Implementation and conformance status shall be recorded in the register and
+   reported at subsequent MPEG meetings.</li>
+</ol>
+<h3 id="stage-7--adoption-and-maintenance">Stage 7 — Adoption and maintenance</h3>
+<ol>
+<li>After a Khronos-hosted pull request is merged, the register and the MPEG
+   public repository shall record the hosted location.</li>
+<li>Replaced MPEG submissions shall be marked as superseded with a link to the
+   successor.</li>
+<li>Any post-publication normative change shall be processed as an MPEG
+   amendment or maintenance action before synchronization with Khronos. An
+   update to a hosted extension is submitted as a single-extension pull
+   request.</li>
+</ol>
+<h2 id="4-required-content-of-extension-contributions">4 Required content of extension contributions</h2>
+<p>A contribution proposing an extension under this framework shall provide:</p>
+<ol>
+<li>the scenarios the extension addresses;</li>
+<li>the schema, both in the standard text and as a JSON document;</li>
+<li>the semantics;</li>
+<li>the processing model of the Presentation Engine;</li>
+<li>the conformance requirements for a Presentation Engine supporting the
+   extension;</li>
+<li>dependencies on glTF 2.0 and on other extensions;</li>
+<li>a commitment to the deliverables in <a href="#5-delivery-obligations">clause 5</a>.</li>
+</ol>
+<p>As long as items 1–7 are incomplete, the extension shall remain in the TuC.</p>
+<h2 id="5-delivery-obligations">5 Delivery obligations</h2>
+<p>The period starts at the MPEG meeting at which the technology is first
+incorporated into the applicable WD or amendment text.</p>
+<p><strong>Within one MPEG meeting</strong>, the proponent shall provide:</p>
+<ul>
+<li>at least one valid example using the extension;</li>
+<li>expected rendering or processing behaviour;</li>
+<li>extension dependency information; and</li>
+<li>a tracking issue for validator coverage.</li>
+</ul>
+<p><strong>Within two MPEG meetings</strong>, the proponent shall provide:</p>
+<ul>
+<li>a reference implementation in one of the reference software libraries of
+  ISO/IEC 23090-24, or an implementation path agreed by WG 3;</li>
+<li>positive and negative validation cases;</li>
+<li>evidence that the reference software processes the agreed test scenario
+  (see <a href="../docs/conformance.html#4-test-scenarios">conformance.md</a>); and</li>
+<li>an implementation-status update.</li>
+</ul>
+<p><strong>If a deliverable is missing:</strong></p>
+<ol>
+<li>the editor shall add an explicit note to the draft text;</li>
+<li>the register shall show the missing item; and</li>
+<li>WG 3 shall decide whether to retain the feature, return it to the TuC,
+   defer it to a later amendment, or remove it.</li>
+</ol>
+<p>There is no automatic removal. A feature shall not be removed from a draft
+without a recorded WG 3 decision.</p>
+<p>Note: N1835 clause 5.1 also contains the earlier wording "the feature is
+expected to be removed". The wording above follows the later N1835 text that
+requires a recorded decision; see
+<a href="../docs/issues-found.html#d-deadlines-and-obligations">issues-found</a>. To be confirmed
+against N1896.</p>
+<h2 id="6-overlap-analysis">6 Overlap analysis</h2>
+<p>Before a new extension enters an ISO/IEC WD, the proponent shall review:
+ratified Khronos extensions; Khronos extensions under development; existing
+MPEG extensions; relevant 3GPP or other externally referenced extension
+profiles.</p>
+<p>The contribution shall state whether the proposed functionality:</p>
+<ul>
+<li>has no identified overlap;</li>
+<li>extends an existing Khronos extension;</li>
+<li>profiles or constrains an existing extension;</li>
+<li>temporarily duplicates functionality pending external alignment; or</li>
+<li>is intended as input toward a future Khronos extension.</li>
+</ul>
+<p>Where overlap exists, the contribution shall document why a distinct MPEG
+extension is needed and the intended convergence or coexistence path.</p>
+<h2 id="7-required-consistency-checks">7 Required consistency checks</h2>
+<p>Before each MPEG output containing an extension is approved, and before each
+Khronos submission, the coordinator shall verify that:</p>
+<ol>
+<li>the extension name and its case are identical in the standard, schema,
+   repositories, folder names and tests (any deviation is handled per
+   <a href="#23-existing-names-that-do-not-follow-the-lowercase-rule">clause 2.3</a>);</li>
+<li>edition and amendment references are correct;</li>
+<li>Khronos dependencies are identified;</li>
+<li>required and optional extension semantics agree with the normative text;</li>
+<li>examples validate against the current schema;</li>
+<li>reference-software and validator states are recorded;</li>
+<li>superseded branches and pull requests are clearly marked;</li>
+<li>the ISO/IEC copyright notice and licence information are present
+   (<a href="../docs/licensing.html">licensing.md</a>).</li>
+</ol>
+<h2 id="8-metadata-template">8 Metadata template</h2>
+<p>Each extension package shall carry the following metadata, in the package
+README (see <a href="../templates/extension-README.html">templates/extension-README.md</a>)
+and in the register. Field names are to be aligned with the register schema
+in <code>registry/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td>Extension name</td>
+<td>Exactly as in the ISO/IEC text</td>
+</tr>
+<tr>
+<td></td>
+<td>Edition / amendment</td>
+<td>e.g. 23090-14 2nd ed. Amd 1</td>
+</tr>
+<tr>
+<td></td>
+<td>ISO stage</td>
+<td>TuC, WD, CD, DIS/DAM, FDIS/FDAM, IS</td>
+</tr>
+<tr>
+<td></td>
+<td>Normative clause and table references</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Extension coordinator</td>
+<td>Role holder; no personal e-mail</td>
+</tr>
+<tr>
+<td>Technical</td>
+<td>Overview and use case</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Dependencies</td>
+<td>glTF 2.0 and other extensions</td>
+</tr>
+<tr>
+<td></td>
+<td>JSON schema</td>
+<td>Path</td>
+</tr>
+<tr>
+<td></td>
+<td>Normative semantics, processing model, fallback behaviour</td>
+<td>Reference to clauses</td>
+</tr>
+<tr>
+<td></td>
+<td>Conformance requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>Example content and expected behaviour</td>
+<td>Hosted outside glTF-Community</td>
+</tr>
+<tr>
+<td></td>
+<td>Test assets</td>
+<td>Location</td>
+</tr>
+<tr>
+<td></td>
+<td>Reference software</td>
+<td>23090-24 library, status</td>
+</tr>
+<tr>
+<td></td>
+<td>Validator status</td>
+<td>Tracking issue, positive/negative cases</td>
+</tr>
+<tr>
+<td></td>
+<td>Known limitations</td>
+<td></td>
+</tr>
+<tr>
+<td>Traceability</td>
+<td>Source branch / tag / commit</td>
+<td>MPEG repository</td>
+</tr>
+<tr>
+<td></td>
+<td>MPEG public repository link</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Legacy KhronosGroup/glTF pull request</td>
+<td>Number and disposition</td>
+</tr>
+<tr>
+<td></td>
+<td>glTF-Community pull request</td>
+<td>Number and state</td>
+</tr>
+<tr>
+<td>Legal</td>
+<td>ISO/IEC copyright notice</td>
+<td>Present / absent</td>
+</tr>
+<tr>
+<td></td>
+<td>Licence status</td>
+<td>See <a href="../docs/licensing.html">licensing.md</a></td>
+</tr>
+<tr>
+<td></td>
+<td>CLA dependency</td>
+<td>Not required / pending / accepted (account)</td>
+</tr>
+<tr>
+<td></td>
+<td>Contributor and provenance information</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Khronos requirement needing liaison-level resolution</td>
+<td>e.g. naming exception</td>
+</tr>
+</tbody>
+</table>
+</main><script src="../assets/preview.js"></script></body></html>

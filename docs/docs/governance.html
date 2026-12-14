@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Governance</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/governance.md</div>
+<h1 id="governance">Governance</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>Back to <a href="../PROCEDURES.html">PROCEDURES.md</a>. Role holders are designated by
+WG 3 and recorded in MPEG output documents; this page names roles only. Role
+holders as of MPEG#156 are to be confirmed from N1896 / MDS 26787.</p>
+<h2 id="1-authority">1 Authority</h2>
+<p>WG 3 decides on the content of ISO/IEC 23090-14 and 23090-24, on submission to
+Khronos (MPEG#156: WG 3 N1891 / MDS 26781, 2026-10-23, Approved) and on this procedure. GitHub repository settings
+and permissions implement those decisions; they confer no decision authority.</p>
+<h2 id="2-roles">2 Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibilities</th>
+<th>Designated by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene Description BoG chair</td>
+<td>Runs the BoG; maintains this procedure as its editor unless another editor is designated; approves meeting reports; requests liaison actions</td>
+<td>WG 3</td>
+</tr>
+<tr>
+<td>AHG chairs</td>
+<td>Run intersessional work under the AHG mandates</td>
+<td>WG 3</td>
+</tr>
+<tr>
+<td>Extension coordinator (per extension or feature)</td>
+<td>Owns the package; consistency checks; responds to Khronos review via MPEG issues; tracks delivery obligations</td>
+<td>WG 3 / BoG</td>
+</tr>
+<tr>
+<td>Register maintainer</td>
+<td>Keeps <code>registry/</code> consistent with MPEG output documents and pull-request states; prepares status for each meeting</td>
+<td>BoG chair</td>
+</tr>
+<tr>
+<td>Authorized CLA signatory</td>
+<td>Accepts the Khronos Community Hosting CLA through <code>mpeg-systems</code>, after confirming the Submitter entity</td>
+<td>WG 3 leadership under N1891</td>
+</tr>
+<tr>
+<td>Repository submitter</td>
+<td>Operates <code>mpeg-systems</code>; opens and maintains glTF-Community pull requests; posts approved comments on legacy pull requests</td>
+<td>WG 3 leadership</td>
+</tr>
+<tr>
+<td>GitLab managers</td>
+<td>Manage access to the MPEG GitLab projects (WG 3 N1771; <a href="../docs/repositories.html">repositories.md</a>)</td>
+<td>BoG</td>
+</tr>
+<tr>
+<td>GitHub managers</td>
+<td>Manage MPEGGroup repositories (permissions, branch protection, templates) and the <code>mpeg-systems</code> account security</td>
+<td>WG 3 leadership</td>
+</tr>
+<tr>
+<td>Editors of output documents</td>
+<td>Keep TuC, WD/CD/DIS and registration documents consistent with the register</td>
+<td>WG 3</td>
+</tr>
+</tbody>
+</table>
+<p>The authorized CLA signatory and the repository submitter may be the same
+person. The <code>mpeg-systems</code> account credentials (second factors, recovery codes)
+shall be held by at least two officers (see
+<a href="../docs/account-transition.html#3-account-security">account-transition.md</a>).</p>
+<h2 id="3-repository-responsibilities">3 Repository responsibilities</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Purpose</th>
+<th>Authoritative for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MPEG GitLab (members only)</td>
+<td>Contributions, MPEG issues; two internal repositories (extension packages and a glTF fork) with development branches and ISO snapshot tags</td>
+<td>Draft text and internal history</td>
+</tr>
+<tr>
+<td>MPEG GitLab <code>MPEG/Systems/SceneDescription</code> (members only; WG 3 N1771)</td>
+<td>Reference software, conformance software, carriage library, test scenarios and assets; the gitlab.com group named in N1835 is superseded</td>
+<td>23090-24 software and test material (<a href="../docs/repositories.html">repositories.md</a>)</td>
+</tr>
+<tr>
+<td>GitHub <code>MPEGGroup/glTF</code></td>
+<td>Public draft extension packages; submission branches (public counterpart of the internal glTF fork)</td>
+<td>Public drafts</td>
+</tr>
+<tr>
+<td>GitHub <code>MPEGGroup/extensions</code></td>
+<td>Public counterpart of the internal extension-package repository (N1835 Figure 1); content now carried by this repository</td>
+<td>Historical</td>
+</tr>
+<tr>
+<td>GitHub <code>MPEGGroup/Scene-Description</code> (this repository)</td>
+<td>Procedures, register, public comments</td>
+<td>Operational procedure and status (once approved)</td>
+</tr>
+<tr>
+<td>GitHub <code>KhronosGroup/glTF-Community</code></td>
+<td>Khronos-hosted MPEG vendor extensions</td>
+<td>Hosted copy only; ISO/IEC text remains normative</td>
+</tr>
+<tr>
+<td>GitHub <code>KhronosGroup/glTF</code></td>
+<td>Historical vendor extensions and legacy pull requests</td>
+<td>Historical only</td>
+</tr>
+</tbody>
+</table>
+<p>Public comments are welcome in this repository. Personal data shall not be
+posted; members-only content shall not be copied into public repositories.</p>
+<h2 id="4-continuity-on-leadership-change">4 Continuity on leadership change</h2>
+<ol>
+<li>Role changes shall be recorded at the MPEG meeting at which they take
+   effect and reflected in this page's source (N1896 successor).</li>
+<li>Repository permissions shall be granted to roles, not retained by former
+   holders: on change, the outgoing holder transfers access and the GitHub
+   managers remove superseded permissions.</li>
+<li>The <code>mpeg-systems</code> identity persists across leadership changes. Its credentials
+   shall be rotated and the recovery material re-issued to the incoming
+   officers (see <a href="../docs/account-transition.html#9-continuity">account-transition.md</a>).</li>
+<li>A signed CLA is tied to the GitHub account; a change of officer does not
+   require re-signing, but the register shall record who accepted it and on
+   whose behalf.</li>
+<li>No operational information shall depend solely on a personal repository,
+   personal mailbox or personal spreadsheet.</li>
+</ol>
+</main><script src="../assets/preview.js"></script></body></html>

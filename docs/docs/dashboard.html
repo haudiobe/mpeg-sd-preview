@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Extension lifecycle dashboard</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/dashboard.md</div>
+<h1 id="extension-lifecycle-dashboard">Extension lifecycle dashboard</h1>
+<p>Back to the <a href="../index.html#3-mpeg-extension-register">README</a>. The README carries the compact register with the
+required MPEG deliverables; this page carries the full lifecycle view (stage, readiness, approvals, next step).</p>
+<h2 id="extension-dashboard">Extension dashboard</h2>
+<p>Generated 2026-12-13 from the public register (proposed; not yet approved by WG 3). Interactive view with filters: <a href="../site/index.html">site/index.html</a> (GitHub Pages). Stages and readiness: <a href="../docs/lifecycle.html">docs/lifecycle.md</a>.</p>
+<h3 id="overview-by-edition-and-lifecycle-stage">Overview by edition and lifecycle stage</h3>
+<table>
+<thead>
+<tr>
+<th>Edition</th>
+<th>mpeg-approved</th>
+<th>published</th>
+<th>khronos-submitted</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1st edition</td>
+<td>0</td>
+<td>0</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2nd edition</td>
+<td>4</td>
+<td>5</td>
+<td>0</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2nd edition + Amd 1</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="extensions">Extensions</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Identifier</th>
+<th>Edition</th>
+<th>Stage</th>
+<th>Readiness</th>
+<th>MPEG approval</th>
+<th>Khronos</th>
+<th>Implementation</th>
+<th>Conformance</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><a href="../MPEG_accessor_timed/index.html">MPEG_accessor_timed</a></td>
+<td>1st edition</td>
+<td>khronos-submitted</td>
+<td>in-progress</td>
+<td>published</td>
+<td>submitted</td>
+<td>available</td>
+<td>published</td>
+<td>khronos-hosted: 2 open item(s)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="../MPEG_animation_timing/index.html">MPEG_animation_timing</a></td>
+<td>1st edition</td>
+<td>khronos-submitted</td>
+<td>in-progress</td>
+<td>published</td>
+<td>submitted</td>
+<td>available</td>
+<td>published</td>
+<td>khronos-hosted: 2 open item(s)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="../MPEG_audio_spatial/index.html">MPEG_audio_spatial</a></td>
+<td>1st edition</td>
+<td>khronos-submitted</td>
+<td>in-progress</td>
+<td>published</td>
+<td>submitted</td>
+<td>available</td>
+<td>published</td>
+<td>khronos-hosted: 2 open item(s)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="../MPEG_buffer_circular/index.html">MPEG_buffer_circular</a></td>
+<td>1st edition</td>
+<td>khronos-submitted</td>
+<td>in-progress</td>
+<td>published</td>
+<td>submitted</td>
+<td>available</td>
+<td>published</td>
+<td>khronos-hosted: 2 open item(s)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="../MPEG_media/index.html">MPEG_media</a></td>
+<td>1st edition</td>
+<td>khronos-submitted</td>
+<td>in-progress</td>
+<td>published</td>
+<td>submitted</td>
+<td>available</td>
+<td>published</td>
+<td>khronos-hosted: 2 open item(s)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="../MPEG_mesh_linking/index.html">MPEG_mesh_linking</a></td>
+<td>1st edition</td>
+<td>khronos-submitted</td>
+<td>in-progress</td>
+<td>published</td>
+<td>submitted</td>
+<td>available</td>
+<td>published</td>
+<td>khronos-hosted: 2 open item(s)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="../MPEG_scene_dynamic/index.html">MPEG_scene_dynamic</a></td>
+<td>1st edition</td>
+<td>khronos-submitted</td>
+<td>in-progress</td>
+<td>published</td>
+<td>submitted</td>
+<td>available</td>
+<td>published</td>
+<td>khronos-hosted: 2 open item(s)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="../MPEG_texture_video/index.html">MPEG_texture_video</a></td>
+<td>1st edition</td>
+<td>khronos-submitted</td>
+<td>in-progress</td>
+<td>published</td>
+<td>submitted</td>
+<td>available</td>
+<td>published</td>
+<td>khronos-hosted: 2 open item(s)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="../MPEG_viewport_recommended/index.html">MPEG_viewport_recommended</a></td>
+<td>1st edition</td>
+<td>khronos-submitted</td>
+<td>in-progress</td>
+<td>published</td>
+<td>submitted</td>
+<td>available</td>
+<td>published</td>
+<td>khronos-hosted: 2 open item(s)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="../MPEG_anchor/index.html">MPEG_anchor</a></td>
+<td>2nd edition + Amd 1</td>
+<td>published</td>
+<td>blocked</td>
+<td>fdis</td>
+<td>legacy-open</td>
+<td>not evidenced</td>
+<td>not evidenced</td>
+<td>blocked: decision-pending</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="../MPEG_haptic/index.html">MPEG_haptic</a></td>
+<td>2nd edition</td>
+<td>published</td>
+<td>blocked</td>
+<td>published</td>
+<td>legacy-open</td>
+<td>tracking</td>
+<td>in-progress</td>
+<td>blocked: decision-pending</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="../MPEG_haptic_material/index.html">MPEG_haptic_material</a></td>
+<td>2nd edition</td>
+<td>published</td>
+<td>blocked</td>
+<td>published</td>
+<td>legacy-open</td>
+<td>tracking</td>
+<td>in-progress</td>
+<td>blocked: normative-discrepancy</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="../MPEG_interactivity/index.html">MPEG_scene_interactivity</a></td>
+<td>2nd edition + Amd 1</td>
+<td>published</td>
+<td>blocked</td>
+<td>fdis</td>
+<td>legacy-open</td>
+<td>tracking</td>
+<td>in-progress</td>
+<td>blocked: decision-pending</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="../MPEG_lighting/index.html">MPEG_lights_texture_based</a></td>
+<td>2nd edition</td>
+<td>published</td>
+<td>blocked</td>
+<td>published</td>
+<td>legacy-open</td>
+<td>tracking</td>
+<td>in-progress</td>
+<td>blocked: decision-pending</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="../MPEG_node_avatar/index.html">MPEG_node_avatar</a></td>
+<td>2nd edition</td>
+<td>published</td>
+<td>blocked</td>
+<td>published</td>
+<td>legacy-open</td>
+<td>tracking</td>
+<td>in-progress</td>
+<td>blocked: external-dependency</td>
+</tr>
+<tr>
+<td>15</td>
+<td>MPEG_primitive_V3C</td>
+<td>2nd edition</td>
+<td>mpeg-approved</td>
+<td>blocked</td>
+<td>published</td>
+<td>legacy-open</td>
+<td>not evidenced</td>
+<td>not evidenced</td>
+<td>blocked: decision-pending</td>
+</tr>
+<tr>
+<td>16</td>
+<td>MPEG_sampler_YCbCr</td>
+<td>2nd edition</td>
+<td>mpeg-approved</td>
+<td>blocked</td>
+<td>published</td>
+<td>legacy-open</td>
+<td>not evidenced</td>
+<td>not evidenced</td>
+<td>blocked: decision-pending</td>
+</tr>
+<tr>
+<td>17</td>
+<td>MPEG_gaussian_splatting_transport</td>
+<td>2nd edition + Amd 1</td>
+<td>mpeg-approved</td>
+<td>blocked</td>
+<td>fdis</td>
+<td>legacy-open</td>
+<td>not evidenced</td>
+<td>not evidenced</td>
+<td>blocked: decision-pending</td>
+</tr>
+<tr>
+<td>18</td>
+<td>MPEG_material_stereo</td>
+<td>2nd edition + Amd 1</td>
+<td>mpeg-approved</td>
+<td>blocked</td>
+<td>fdis</td>
+<td>legacy-open</td>
+<td>not evidenced</td>
+<td>not evidenced</td>
+<td>blocked: decision-pending</td>
+</tr>
+<tr>
+<td>21</td>
+<td>MPEG_node_mapping</td>
+<td>2nd edition + Amd 1</td>
+<td>mpeg-approved</td>
+<td>blocked</td>
+<td>fdis</td>
+<td>none</td>
+<td>not evidenced</td>
+<td>not evidenced</td>
+<td>blocked: missing-deliverable</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="../MPEG_audio_spatial/index.html">Update to MPEG_audio_spatial (2nd edition)</a></td>
+<td>2nd edition</td>
+<td>mpeg-approved</td>
+<td>blocked</td>
+<td>published</td>
+<td>none</td>
+<td>not evidenced</td>
+<td>not evidenced</td>
+<td>blocked: missing-deliverable</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="../MPEG_media/index.html">Update to MPEG_media (2nd edition)</a></td>
+<td>2nd edition</td>
+<td>mpeg-approved</td>
+<td>blocked</td>
+<td>published</td>
+<td>none</td>
+<td>not evidenced</td>
+<td>not evidenced</td>
+<td>blocked: missing-deliverable</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="../MPEG_interactivity/index.html">MPEG_node_interactivity</a></td>
+<td>2nd edition + Amd 1</td>
+<td>published</td>
+<td>blocked</td>
+<td>fdis</td>
+<td>legacy-open</td>
+<td>tracking</td>
+<td>in-progress</td>
+<td>blocked: decision-pending</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="../MPEG_lighting/index.html">MPEG_lights_punctual</a></td>
+<td>2nd edition</td>
+<td>published</td>
+<td>blocked</td>
+<td>fdis</td>
+<td>legacy-open</td>
+<td>tracking</td>
+<td>in-progress</td>
+<td>blocked: decision-pending</td>
+</tr>
+</tbody>
+</table>
+</main><script src="../assets/preview.js"></script></body></html>

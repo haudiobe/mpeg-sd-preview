@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Extension catalogue</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../../index.html">Home</a><a href="../../index.html#1-introduction">Learn</a><a href="../../docs/extensions/index.html" class="here">Extensions</a><a href="../../docs/implementations.html">Implementations</a><a href="../../docs/gaps.html">Missing deliverables</a><a href="../../docs/khronos-status.html">Khronos</a><a href="../../docs/contributor-workflow.html">Contribute</a><a href="../../docs/part24.html">Part 24</a><a href="../../docs/repositories.html">Repositories</a><a href="../../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../../index.html">MPEGGroup/Scene-Description</a> / docs/extensions/README.md</div>
+<h1 id="extension-catalogue">Extension catalogue</h1>
+<p>Generated 2026-12-13 by <code>tools/environment.py</code> from the public register. Each name opens the extension page: specification, schema, Khronos registration, ISO/IEC 23090-24 deliverables, implementations and known gaps.</p>
+<p>Related views: <a href="../../docs/gaps.html">missing deliverables</a> · <a href="../../docs/khronos-status.html">Khronos registration and discussions</a> · <a href="../../docs/implementations.html">implementations, tools and demonstrations</a></p>
+<h2 id="what-each-extension-does">What each extension does</h2>
+<h3 id="1st-edition">1st edition</h3>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>What it does</th>
+<th>Specification</th>
+<th>Published schema</th>
+<th>Khronos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td>Marks an accessor as timed: the data it reads from a circular buffer can change over time.</td>
+<td>ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_accessor_timed/">ISO/IEC ed-2</a></td>
+<td>submitted, in review (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14">glTF-Community #14</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_animation_timing.html">MPEG_animation_timing</a></td>
+<td>Aligns glTF animations with media timelines so that animations and media can be controlled together.</td>
+<td>ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_animation_timing/">ISO/IEC ed-2</a></td>
+<td>submitted, in review (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14">glTF-Community #14</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_audio_spatial.html">MPEG_audio_spatial</a></td>
+<td>Adds spatial audio (audio sources, reverb and listener) to the scene or to nodes.</td>
+<td>ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_audio_spatial/">ISO/IEC ed-2</a></td>
+<td>submitted, in review (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14">glTF-Community #14</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td>Describes a buffer as a circular buffer that is filled with timed data at run time.</td>
+<td>ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_buffer_circular/">ISO/IEC ed-2</a></td>
+<td>submitted, in review (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14">glTF-Community #14</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td>Lists the media items, alternatives and tracks that other MPEG extensions reference.</td>
+<td>ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_media/">ISO/IEC ed-2</a></td>
+<td>submitted, in review (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14">glTF-Community #14</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_mesh_linking.html">MPEG_mesh_linking</a></td>
+<td>Links a dependent mesh to a shadow mesh so that it can be transformed and animated through it.</td>
+<td>ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_mesh_linking/">ISO/IEC ed-2</a></td>
+<td>submitted, in review (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14">glTF-Community #14</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_scene_dynamic.html">MPEG_scene_dynamic</a></td>
+<td>Signals that the scene description is dynamic and can be updated during presentation.</td>
+<td>ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_scene_dynamic/">ISO/IEC ed-2</a></td>
+<td>submitted, in review (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14">glTF-Community #14</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td>Links a texture to a media track listed in MPEG_media through a timed accessor (video texture).</td>
+<td>ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_texture_video/">ISO/IEC ed-2</a></td>
+<td>submitted, in review (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14">glTF-Community #14</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_viewport_recommended.html">MPEG_viewport_recommended</a></td>
+<td>Links a camera to timed recommended-viewport information.</td>
+<td>ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_viewport_recommended/">ISO/IEC ed-2</a></td>
+<td>submitted, in review (<a href="https://github.com/KhronosGroup/glTF-Community/pull/14">glTF-Community #14</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2nd-edition">2nd edition</h3>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>What it does</th>
+<th>Specification</th>
+<th>Published schema</th>
+<th>Khronos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../docs/extensions/MPEG_haptic.html">MPEG_haptic</a></td>
+<td>Adds haptic media and haptic objects to the scene.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_haptic/">ISO/IEC ed-2</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2502">#2502</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_haptic_material.html">MPEG_haptic_material</a></td>
+<td>Adds haptic properties to materials.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_haptic_material/">ISO/IEC ed-2</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2502">#2502</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_lights_texture_based.html">MPEG_lights_texture_based</a></td>
+<td>Adds texture-based lights.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_lighting/">ISO/IEC ed-2</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2576">#2576</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_node_avatar.html">MPEG_node_avatar</a></td>
+<td>Identifies a node hierarchy as an avatar and maps it to a reference avatar model.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_node_avatar/">ISO/IEC ed-2</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2574">#2574</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_primitive_V3C.html">MPEG_primitive_V3C</a></td>
+<td>Carries V3C (visual volumetric video-based coding) content as mesh primitives.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_primitive_V3C/">ISO/IEC ed-2</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2535">#2535</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td>Adds YCbCr sampler conversion information for textures.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_sampler_YCbCr/">ISO/IEC ed-2</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2536">#2536</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/update-23-MPEG_audio_spatial.html">Update to MPEG_audio_spatial (2nd edition)</a></td>
+<td>Second-edition revision of MPEG_audio_spatial, to be submitted as a single-extension update.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_audio_spatial/">ISO/IEC ed-2</a></td>
+<td>not registered</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/update-24-MPEG_media.html">Update to MPEG_media (2nd edition)</a></td>
+<td>Second-edition revision of MPEG_media, to be submitted as a single-extension update.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_media/">ISO/IEC ed-2</a></td>
+<td>not registered</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_lights_punctual.html">MPEG_lights_punctual</a></td>
+<td>Extends KHR_lights_punctual for MPEG scene lighting.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_lighting/">ISO/IEC ed-2</a>; <a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/">ISO/IEC amd/1</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2576">#2576</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2nd-edition--amd-1">2nd edition + Amd 1</h3>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>What it does</th>
+<th>Specification</th>
+<th>Published schema</th>
+<th>Khronos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../docs/extensions/MPEG_anchor.html">MPEG_anchor</a></td>
+<td>Anchors nodes or the scene to trackables in the real world for augmented reality.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_anchor/">ISO/IEC ed-2</a>; <a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/">ISO/IEC amd/1</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2575">#2575</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_scene_interactivity.html">MPEG_scene_interactivity</a></td>
+<td>Defines scene-level interactivity: behaviours composed of triggers and actions.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_interactivity/">ISO/IEC ed-2</a>; <a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/">ISO/IEC amd/1</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2503">#2503</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_gaussian_splatting_transport.html">MPEG_gaussian_splatting_transport</a></td>
+<td>Adds transport and streaming capabilities to KHR_gaussian_splatting.</td>
+<td>ISO/IEC 23090-14:2025/Amd 1 (FDAM)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/">ISO/IEC amd/1</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2573">#2573</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_material_stereo.html">MPEG_material_stereo</a></td>
+<td>Adds stereoscopic material support.</td>
+<td>ISO/IEC 23090-14:2025/Amd 1 (FDAM)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/">ISO/IEC amd/1</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2554">#2554</a>)</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_node_mapping.html">MPEG_node_mapping</a></td>
+<td>Maps glTF nodes for the integration of MPEG-I audio.</td>
+<td>ISO/IEC 23090-14:2025/Amd 1 (FDAM)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/">ISO/IEC amd/1</a></td>
+<td>not registered</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_node_interactivity.html">MPEG_node_interactivity</a></td>
+<td>Defines node-level interactivity that complements MPEG_scene_interactivity.</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_interactivity/">ISO/IEC ed-2</a>; <a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/">ISO/IEC amd/1</a></td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2503">#2503</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="deliverable-status">Deliverable status</h2>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Edition</th>
+<th>ISO stage</th>
+<th>Khronos</th>
+<th>Example</th>
+<th>Reference SW</th>
+<th>Validator</th>
+<th>Test assets</th>
+<th>External impl.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../docs/extensions/MPEG_accessor_timed.html">MPEG_accessor_timed</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_animation_timing.html">MPEG_animation_timing</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_audio_spatial.html">MPEG_audio_spatial</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_buffer_circular.html">MPEG_buffer_circular</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_media.html">MPEG_media</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_mesh_linking.html">MPEG_mesh_linking</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>claimed, not verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_scene_dynamic.html">MPEG_scene_dynamic</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_texture_video.html">MPEG_texture_video</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_viewport_recommended.html">MPEG_viewport_recommended</a></td>
+<td>1st edition</td>
+<td>published</td>
+<td>submitted</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_anchor.html">MPEG_anchor</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_haptic.html">MPEG_haptic</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_haptic_material.html">MPEG_haptic_material</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_scene_interactivity.html">MPEG_scene_interactivity</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_lights_texture_based.html">MPEG_lights_texture_based</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_node_avatar.html">MPEG_node_avatar</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>claimed, not verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_primitive_V3C.html">MPEG_primitive_V3C</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_sampler_YCbCr.html">MPEG_sampler_YCbCr</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>legacy-open</td>
+<td>verified</td>
+<td>verified</td>
+<td>in review</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_gaussian_splatting_transport.html">MPEG_gaussian_splatting_transport</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_material_stereo.html">MPEG_material_stereo</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_node_mapping.html">MPEG_node_mapping</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>none</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/update-23-MPEG_audio_spatial.html">Update to MPEG_audio_spatial (2nd edition)</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>none</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/update-24-MPEG_media.html">Update to MPEG_media (2nd edition)</a></td>
+<td>2nd edition</td>
+<td>published 2025-11-07</td>
+<td>none</td>
+<td>verified</td>
+<td>verified</td>
+<td>verified</td>
+<td>not found</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_node_interactivity.html">MPEG_node_interactivity</a></td>
+<td>2nd edition + Amd 1</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+<td>verified</td>
+</tr>
+<tr>
+<td><a href="../../docs/extensions/MPEG_lights_punctual.html">MPEG_lights_punctual</a></td>
+<td>2nd edition</td>
+<td>60.00 under publication since 2026-11-18</td>
+<td>legacy-open</td>
+<td>not found</td>
+<td>not found</td>
+<td>verified</td>
+<td>not found</td>
+<td>verified</td>
+</tr>
+</tbody>
+</table>
+</main><script src="../../assets/preview.js"></script></body></html>

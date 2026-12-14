@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>MPEG_sampler_YCbCr</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../../index.html">Home</a><a href="../../index.html#1-introduction">Learn</a><a href="../../docs/extensions/index.html">Extensions</a><a href="../../docs/implementations.html">Implementations</a><a href="../../docs/gaps.html">Missing deliverables</a><a href="../../docs/khronos-status.html">Khronos</a><a href="../../docs/contributor-workflow.html">Contribute</a><a href="../../docs/part24.html">Part 24</a><a href="../../docs/repositories.html">Repositories</a><a href="../../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../../index.html">MPEGGroup/Scene-Description</a> / docs/extensions/MPEG_sampler_YCbCr.md</div>
+<h1 id="mpeg_sampler_ycbcr">MPEG_sampler_YCbCr</h1>
+<p>Generated 2026-12-13 by <code>tools/environment.py</code> from the public register (proposed; not yet approved by WG 3). The ISO/IEC text is authoritative for normative content.</p>
+<p>Adds YCbCr sampler conversion information for textures.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Register entry</td>
+<td>16 (extension)</td>
+</tr>
+<tr>
+<td>Edition</td>
+<td>2nd edition</td>
+</tr>
+<tr>
+<td>ISO/IEC document</td>
+<td>ISO/IEC 23090-14:2025 (2nd edition)</td>
+</tr>
+<tr>
+<td>ISO stage</td>
+<td>published 2025-11-07</td>
+</tr>
+<tr>
+<td>Clauses</td>
+<td>G.2, Table 70</td>
+</tr>
+<tr>
+<td>Khronos</td>
+<td>earlier PR open (<a href="https://github.com/KhronosGroup/glTF/pull/2536">#2536</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="specification-and-schema">Specification and schema</h2>
+<ul>
+<li>Schema: <a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_sampler_YCbCr/">ISO/IEC 23090-14:2025 electronic insert</a> (ed-2; ISO Standards Maintenance Portal directory listing)</li>
+<li>Example: <a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/">Example in the ISO/IEC 23090-14:2025 electronic insert</a> (ed-2; file example_MPEG_sampler_YCbCr*.json in the directory listing)</li>
+</ul>
+<h2 id="khronos-registration">Khronos registration</h2>
+<ul>
+<li>Earlier pull request: <a href="https://github.com/KhronosGroup/glTF/pull/2536">KhronosGroup/glTF#2536</a> — open (no Khronos review; CLA unsigned by most contributors)</li>
+<li>Disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)</li>
+<li>Planned glTF-Community location: <code>extensions/MPEG/MPEG_sampler_YCbCr</code> (not yet submitted)</li>
+<li>Blocker: package schema lacks the glTFProperty base of the published ISO/IEC schema</li>
+<li>Procedure: <a href="../../docs/khronos-submission.html">docs/khronos-submission.md</a></li>
+</ul>
+<h2 id="required-mpeg-deliverables">Required MPEG deliverables</h2>
+<p>Required by WG 3 N1771 (clauses 3.1 and 2.8). Only ISO/IEC deliverables and MPEG repositories count; external implementations are listed separately below. If a deliverable is missing, WG 3 N1771 clause 3.1 says the feature is expected to be removed, documented as a note in the draft standard. The N1896 draft proposes a recorded WG 3 decision instead (<a href="../../docs/part24.html">docs/part24.md</a>).</p>
+<p>For reference software and validator, <em>verified</em> means that handling of the identifier was seen in the code of the public snapshot (read, not executed). Validator unit tests and the processing of the agreed test scenario are not assessed; the public validator snapshot 1.1.1 contains no unit tests.</p>
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Due</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Example content</td>
+<td>within one MPEG meeting (N1771 3.1)</td>
+<td>verified</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/ed-2/en/">Example in the ISO/IEC 23090-14:2025 electronic insert ed-2</a></td>
+</tr>
+<tr>
+<td>Reference software</td>
+<td>within two MPEG meetings (N1771 3.1)</td>
+<td>verified</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/">ISO/IEC 23090-24 Amd 1 reference software (pympegsd) reference-v3.0</a></td>
+</tr>
+<tr>
+<td>Validator rules</td>
+<td>within two MPEG meetings (conformance software, N1771 3.1)</td>
+<td>in review</td>
+<td><a href="https://github.com/MPEGGroup/glTF-Validator/pull/1">MPEGGroup/glTF-Validator pull request 1 e779804</a></td>
+</tr>
+<tr>
+<td>Test assets / conformance content</td>
+<td>with the validator unit tests (N1771 2.8)</td>
+<td>not found</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mpeg-reference-software-and-conformance-evidence">MPEG reference software and conformance evidence</h3>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Provider</th>
+<th>Evidence</th>
+<th>Version</th>
+<th>Status</th>
+<th>Specification basis</th>
+<th>Source and notes</th>
+<th>Checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference software</td>
+<td>ISO/IEC</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/">ISO/IEC 23090-24 Amd 1 reference software (pympegsd)</a></td>
+<td>reference-v3.0</td>
+<td>verified</td>
+<td>ISO/IEC 23090-14 as implemented in reference-v3.0</td>
+<td>identifier handled in pympegsd/exchange/gltf/ycbcr_sampler.py — Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>Validator</td>
+<td>ISO/IEC</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/">ISO/IEC 23090-24 Amd 1 glTF validator</a></td>
+<td>1.1.1</td>
+<td>not found</td>
+<td>ISO/IEC 23090-14 as implemented in validator 1.1.1</td>
+<td>rules present but registered under a misspelt identifier; mpeg_extensions/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart — Extension registered under the misspelt name 'MPEG_sampler_YCbrCr'; documents using MPEG_sampler_YCbCr are not matched (see docs/known-discrepancies.md).</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>Validator</td>
+<td>MPEGGroup GitHub</td>
+<td><a href="https://github.com/MPEGGroup/glTF-Validator/pull/1">MPEGGroup/glTF-Validator pull request 1</a></td>
+<td>e779804</td>
+<td>in review</td>
+<td>ISO/IEC 23090-14 (not stated)</td>
+<td>PR files: implementation and unit test for the identifier — Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>Test assets</td>
+<td>ISO/IEC</td>
+<td><a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/">ISO/IEC 23090-24 test assets (public snapshots)</a></td>
+<td>assets-main (ed-1); assets-1.0 (Amd 1)</td>
+<td>not found</td>
+<td>n/a</td>
+<td>no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0 — The live MPEG GitLab asset repositories were not audited and may contain later work.</td>
+<td>2026-12-11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="external-implementation-experience">External implementation experience</h2>
+<p>Independent implementations, content, authoring tools and demonstrations. They are useful implementation experience; they are <strong>not</strong> MPEG reference software and <strong>not</strong> proof of conformance.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Provider</th>
+<th>Evidence</th>
+<th>Version</th>
+<th>Status</th>
+<th>Specification basis</th>
+<th>Source and notes</th>
+<th>Checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implementation</td>
+<td>5G-MAG</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Mpeg/MPEGGltfImport.cs#L193-L213">rt-xr-gITFast (glTFast fork)</a></td>
+<td>e96e675 (rt-xr/development)</td>
+<td>verified</td>
+<td>ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025</td>
+<td>Extensions.cs; Mpeg/MPEGGltfImport.cs; Mpeg/Media/VideoTexture.cs — ycbcrModel/ycbcrRange applied; swizzle/chroma offsets ignored.</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>5G-MAG</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md">rt-xr-unity-player</a></td>
+<td>v1.2.0-rc1</td>
+<td>claimed, not verified</td>
+<td>ISO/IEC 23090-14:2025 (second edition)</td>
+<td>docs/mpeg-extensions-status.md — Parsing yes, runtime partial (planar 4:2:0). Runtime code lives in rt-xr-gITFast; device behaviour not verified by this audit.</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>Reference scenes / content</td>
+<td>5G-MAG</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene_ycbcr.gltf">rt-xr-content</a></td>
+<td>6c04a78 (main)</td>
+<td>verified</td>
+<td>ISO/IEC 23090-14:2024(E) (PRs #41, #47)</td>
+<td>TV/scene_ycbcr.gltf, TV/scene_ycbcr_44k.gltf — 2 scene(s) on main list it in extensionsUsed. Added by PR #47.</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>5G-MAG</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/subprojects/avpipeline/src/Decoder.cpp">rt-xr-maf-native</a></td>
+<td>e21d046 (main; release tag '7' = 28c0125)</td>
+<td>verified</td>
+<td>ISO/IEC 23090-14:2024 (code comments); README links edition 1</td>
+<td>subprojects/avpipeline/src/Decoder.cpp — Decoder keeps YCbCr planes; conversion left to renderer per MPEG_sampler_YCbCr.</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>Validator (external)</td>
+<td>5G-MAG</td>
+<td><a href="https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py">mpegi-sd-validator (closed PR rt-xr-content#45)</a></td>
+<td>ad15edb (PR #45 head; closed unmerged)</td>
+<td>not found</td>
+<td>undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2); schemas MPEGGroup/Scene-Description@5e39101</td>
+<td>tools/mpegi-sd-validator: known name only (no schema in MPEG repo) — Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged on 2026-10-24 with changes requested.</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>Validator (external)</td>
+<td>5G-MAG</td>
+<td><a href="https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart">5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)</a></td>
+<td>c7a14ca</td>
+<td>in review</td>
+<td>undated ISO/IEC 23090-14 (clause numbers per commit)</td>
+<td>lib/src/ext/MPEG_sampler_ycbcr/ — Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Directory lower-case; identifier 'MPEG_sampler_YCbCr'.</td>
+<td>2026-12-11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="known-gaps-and-issues">Known gaps and issues</h2>
+<ul>
+<li>ISO/IEC 23090-24 Amd 1 validator 1.1.1 registers 'MPEG_sampler_YCbrCr' instead of MPEG_sampler_YCbCr.</li>
+<li>README says MPEG_MPEG_sampler_YCbCr 9 times (corrected on the fix branch, class B); schema title empty</li>
+<li>License section missing in source; added with the standard MPEG notice (confirm)</li>
+<li>no conformance/reference-software reference in README</li>
+<li>
+<h1 id="2282-2023-draft-open-and-superseded">2282 (2023 draft) open and superseded</h1>
+</li>
+<li>package schema lacks the glTFProperty base (allOf) of the published ISO/IEC 23090-14:2025 schema (electronic insert ed-2/en/MPEG_sampler_YCbCr/); otherwise identical. Align the package with the ISO schema (WG 3 to confirm)</li>
+</ul>
+<h2 id="process-status">Process status</h2>
+<p>How far the extension has progressed through the proposed procedure (<a href="../../docs/lifecycle.html">lifecycle</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lifecycle stage</td>
+<td>mpeg-approved</td>
+</tr>
+<tr>
+<td>Khronos state</td>
+<td>legacy-open</td>
+</tr>
+<tr>
+<td>Blocked by</td>
+<td>decision-pending</td>
+</tr>
+</tbody>
+</table>
+<h2 id="help-close-the-gaps">Help close the gaps</h2>
+<ul>
+<li>Report implementation or conformance evidence: <a href="https://github.com/MPEGGroup/Scene-Description/issues/new?template=12-implementation-evidence.yml">implementation evidence form</a></li>
+<li>Propose a test scenario: <a href="https://github.com/MPEGGroup/Scene-Description/issues/new?template=11-test-scenario.yml">test scenario form</a></li>
+<li>Report a discrepancy between the standard, a schema and this repository: <a href="https://github.com/MPEGGroup/Scene-Description/issues/new?template=04-normative-discrepancy.yml">normative discrepancy form</a></li>
+<li>Contribution workflow: <a href="../../docs/contributor-workflow.html">docs/contributor-workflow.md</a></li>
+</ul>
+</main><script src="../../assets/preview.js"></script></body></html>

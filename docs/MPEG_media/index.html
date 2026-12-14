@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>MPEG_media</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / MPEG_media/README.md</div>
+<h1 id="mpeg_media">MPEG_media</h1>
+<h2 id="contributors">Contributors</h2>
+<ul>
+<li>ISO/IEC SC29 WG3 (MPEG Systems) - Scene Description Breakout Group</li>
+<li>Contacts</li>
+<li>Thomas Stockhammer (MPEG-I Scene Description BoG Chair, tsto@qti.qualcomm.com)</li>
+</ul>
+<h2 id="status">Status</h2>
+<p>Based on <a href="https://www.iso.org/standard/80900.html">ISO/IEC FDIS 23090-14</a></p>
+<h2 id="dependencies">Dependencies</h2>
+<p>Written against the glTF 2.0 spec.</p>
+<h2 id="overview">Overview</h2>
+<p>MPEG_media provides an array of MPEG media items referenced by other 
+extensions in glTF document. </p>
+<p><strong><code>MPEG_media</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>media</strong></td>
+<td><a href="#reference-mpeg_media-media"><code>MPEG_media.media</code></a> <code>[1-*]</code></td>
+<td>An array of media. A media contains data referred by other object in a scene</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>name</strong></td>
+<td><code>string</code></td>
+<td>The user-defined name of this object.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="/Extensions/MPEG_media/schema/MPEG_media.schema.json">MPEG_media.schema.json</a></li>
+</ul>
+<h3 id="mpeg_mediamedia">MPEG_media.media</h3>
+<p>An array of media. A media contains data referred by other object in a scene</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-mpeg_media-media"><code>MPEG_media.media</code></a> <code>[1-*]</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_medianame">MPEG_media.name</h3>
+<p>The user-defined name of this object.  This is not necessarily unique, e.g., an accessor and a buffer could have the same name, or two accessors could even have the same name.</p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_mediaextensions">MPEG_media.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_mediaextras">MPEG_media.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_media-media"></a></p>
+<h2 id="mpeg_mediamedia_1">MPEG_media.media.</h2>
+<p>Media used to create a texture, audio source, or any other media type.</p>
+<p><strong><code>MPEG_media.media.</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>name</strong></td>
+<td><code>string</code></td>
+<td>User-defined name of the media.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>startTime</strong></td>
+<td><code>number</code></td>
+<td>The startTime gives the time at which the rendering of the timed media will be in seconds.</td>
+<td>No, default: <code>0</code></td>
+</tr>
+<tr>
+<td><strong>startTimeOffset</strong></td>
+<td><code>number</code></td>
+<td>The startTimeOffset indicates the time offset into the source, starting from which the timed media is generated.</td>
+<td>No, default: <code>0</code></td>
+</tr>
+<tr>
+<td><strong>endTimeOffset</strong></td>
+<td><code>number</code></td>
+<td>The endTimeOffset indicates the time offset into the source, up to which the timed media is generated.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>autoplay</strong></td>
+<td><code>boolean</code></td>
+<td>Specifies that the media start playing as soon as it is ready.</td>
+<td>No, default: <code>true</code></td>
+</tr>
+<tr>
+<td><strong>autoplayGroup</strong></td>
+<td><code>integer</code></td>
+<td>Specifies that playback starts simultaneously for all media sources with the autoplay flag set to true.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>loop</strong></td>
+<td><code>boolean</code></td>
+<td>Specifies that the media start over again, every time it is finished.</td>
+<td>No, default: <code>false</code></td>
+</tr>
+<tr>
+<td><strong>controls</strong></td>
+<td><code>boolean</code></td>
+<td>Specifies that media controls should be exposed to end user</td>
+<td>No, default: <code>false</code></td>
+</tr>
+<tr>
+<td><strong>alternatives</strong></td>
+<td><a href="#reference-mpeg_media-media-alternative"><code>MPEG_media.media.alternative</code></a> <code>[1-*]</code></td>
+<td>An array of alternatives of the same media (e.g. different codecs used)</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="/Extensions/MPEG_media/schema/MPEG_media.media.schema.json">MPEG_media.media.schema.json</a></li>
+</ul>
+<h3 id="mpeg_mediamedianame">MPEG_media.media.name</h3>
+<p>User-defined name of the media. </p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_mediamediastarttime">MPEG_media.media.startTime</h3>
+<p>The startTime gives the time at which the rendering of the timed media will begin. The value is provided in seconds. In the case of timed textures, the static image should be rendered as a texture until the startTime is reached. A startTime of 0 means the presentation time of the current scene. Either startTime or autoplay shall be present in glTF description.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>: No, default: <code>0</code></li>
+<li><strong>Minimum</strong>: <code>&gt;= 0</code></li>
+</ul>
+<h3 id="mpeg_mediamediastarttimeoffset">MPEG_media.media.startTimeOffset</h3>
+<p>The startTimeOffset indicates the time offset into the source, starting from which the timed media shall be generated. The value is provided in seconds, where 0 corresponds to the start of the source.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>: No, default: <code>0</code></li>
+<li><strong>Minimum</strong>: <code>&gt;= 0</code></li>
+</ul>
+<h3 id="mpeg_mediamediaendtimeoffset">MPEG_media.media.endTimeOffset</h3>
+<p>The endTimeOffset indicates the end time offset into the source, up to which the timed media shall be generated. The value is provided in seconds. If not present, the endTimeOffset corresponds to the end of the source media.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Minimum</strong>: <code>&gt;= 0</code></li>
+</ul>
+<h3 id="mpeg_mediamediaautoplay">MPEG_media.media.autoplay</h3>
+<p>Specifies that the media will start playing as soon as it is ready. Either startTime or autoplay shall be present for a media item description. Rendering of all media for which the autoplay flag is set to true should happen simultaneously.</p>
+<ul>
+<li><strong>Type</strong>: <code>boolean</code></li>
+<li><strong>Required</strong>: No, default: <code>true</code></li>
+</ul>
+<h3 id="mpeg_mediamediaautoplaygroup">MPEG_media.media.autoplayGroup</h3>
+<p>All media that have the same autoplayGroup identifier shall start playing synchronously as soon as all autoplayGroup media are ready. autoplayGroup is only allowed if autoplay is set to true.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_mediamedialoop">MPEG_media.media.loop</h3>
+<p>Specifies that the media will start over again, every time it is finished. The timestamp in the buffer shall be continuously increasing when the media source loops, i.e. the playback duration prior to looping shall be added to the media time after looping.</p>
+<ul>
+<li><strong>Type</strong>: <code>boolean</code></li>
+<li><strong>Required</strong>: No, default: <code>false</code></li>
+</ul>
+<h3 id="mpeg_mediamediacontrols">MPEG_media.media.controls</h3>
+<p>Specifies that media controls should be exposed to end user (such as a play/pause button etc).</p>
+<ul>
+<li><strong>Type</strong>: <code>boolean</code></li>
+<li><strong>Required</strong>: No, default: <code>false</code></li>
+</ul>
+<h3 id="mpeg_mediamediaalternatives">MPEG_media.media.alternatives</h3>
+<p>An array of items that indicate alternatives of the same media (e.g. different video codecs used). The client could select items (i.e. uri and track) included in alternatives depending on the client’s capability.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-mpeg_media-media-alternative"><code>MPEG_media.media.alternative</code></a> <code>[1-*]</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_mediamediaextensions">MPEG_media.media.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_mediamediaextras">MPEG_media.media.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_media-media-alternative"></a></p>
+<h2 id="mpeg_mediamediaalternative">MPEG_media.media.alternative</h2>
+<p><strong><code>MPEG_media.media.alternative</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>uri</strong></td>
+<td><code>string</code></td>
+<td>The uri of the media.</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>mimeType</strong></td>
+<td><code>string</code></td>
+<td>The media's MIME type.</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>tracks</strong></td>
+<td><a href="#reference-mpeg_media-media-alternative-track"><code>MPEG_media.media.alternative.track</code></a> <code>[1-*]</code></td>
+<td>An array of items that lists the components of the referenced media source that are to be used.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extraParams</strong></td>
+<td><code>object</code></td>
+<td>An object that may contain any additional media-specific parameters.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="../MPEG_media/schema/MPEG_media.media.alternative.schema.json">MPEG_media.media.alternative.schema.json</a></li>
+</ul>
+<h3 id="mpeg_mediamediaalternativeuri">MPEG_media.media.alternative.uri</h3>
+<p>The uri of the media. Relative paths are relative to the .gltf file. If the reference media is a real-time media stream, then the uri may follow the referencing scheme defined in ISO/IEC 23090-14:Annex C. If the tracks element is present, the last part of the URI (i.e. the stream identifier such as the mid) is provided by the tracks information.</p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+<li><strong>Format</strong>: iri-reference</li>
+</ul>
+<h3 id="mpeg_mediamediaalternativemimetype">MPEG_media.media.alternative.mimeType</h3>
+<p>The media's MIME type. The profiles parameter, as defined in IETF RFC6381, may be included as a part of the mimeType to specify the profile of the media container. (e.g. the profiles parameter indicates the DASH profile when the uri specifies a DASH manifest)</p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+<li><strong>Allowed values</strong>:<ul>
+<li><code>"video/mp4"</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="mpeg_mediamediaalternativetracks">MPEG_media.media.alternative.tracks</h3>
+<p>An array of items that lists the components of the referenced media source that are to be used. These can e.g. be a track number of an ISOBMFF, a DASH/CMAF SwitchingSet identifier, or a media id of an RTP stream.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-mpeg_media-media-alternative-track"><code>MPEG_media.media.alternative.track</code></a> <code>[1-*]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_mediamediaalternativeextraparams">MPEG_media.media.alternative.extraParams</h3>
+<p>An object that may contain any additional media-specific parameters.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_mediamediaalternativeextensions">MPEG_media.media.alternative.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_mediamediaalternativeextras">MPEG_media.media.alternative.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_media-media-alternative-track"></a></p>
+<h2 id="mpeg_mediamediaalternativetrack">MPEG_media.media.alternative.track</h2>
+<p><strong><code>MPEG_media.media.alternative.track</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>track</strong></td>
+<td><code>string</code></td>
+<td>URL fragment to access the track within the media alternative.</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>codecs</strong></td>
+<td><code>string</code></td>
+<td>The codecs parameter, as defined in IETF RFC 6381, of the media included in the track.</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="/Extensions/MPEG_media/schema/MPEG_media.media.alternative.track.schema.json">MPEG_media.media.alternative.track.schema.json</a></li>
+</ul>
+<h3 id="mpeg_mediamediaalternativetracktrack">MPEG_media.media.alternative.track.track</h3>
+<p>URL fragment to access the track within the media alternative.  The URL structure is defined for the following formats: DASH: Using MPD Anchors (URL fragments) as defined in ISO/IEC 23009-1:2019:Annex C (Table C.1); ISOBMFF: URL fragments as specified in ISO/IEC 14496-12:2020:Annex C. SDP: stream identifier of the media stream as defined in ISO/IEC 20390-14:Annex C. When V3C data is referenced in the scene description document as in item in MPEG_media.alternative.tracks and the referenced item corresponds to an ISBOBMFF track, the following applies: for single-track encapsulated V3C data, the referenced track in MPEG_media shall be the V3C bitstream track. for multi-track encapsulated V3C data, the referenced track in MPEG_media shall be the V3C atlas track.</p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_mediamediaalternativetrackcodecs">MPEG_media.media.alternative.track.codecs</h3>
+<p>The codecs parameter, as defined in IETF RFC 6381, of the media included in the track.  When the track includes different types of codecs (e.g. the AdaptationSet includes Representations with different codecs), the codecs parameter may be signaled by comma-separated list of values of the codecs.</p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_mediamediaalternativetrackextensions">MPEG_media.media.alternative.track.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_mediamediaalternativetrackextras">MPEG_media.media.alternative.track.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h2 id="known-implementations">Known Implementations</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a></li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/80900.html">ISO/IEC FDIS 23090-14</a>, Information technology — Coded representation of immersive media — Part 14: Scene Description </li>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a>, Information technology — Coded representation of immersive media — Part 24: Conformance and Reference Software for Scene Description for MPEG Media</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Copyright ISO/IEC 2022</p>
+<p>The use of the "MPEG scene description extensions" is subject to the license as accessible here: https://standards.iso.org/ and is subject to the IPR policy as accessible here: https://www.iso.org/iso-standards-and-patents.html.</p>
+</main><script src="../assets/preview.js"></script></body></html>

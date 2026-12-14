@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Submission to KhronosGroup/glTF-Community</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/khronos-submission.md</div>
+<h1 id="submission-to-khronosgroupgltf-community">Submission to KhronosGroup/glTF-Community</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>Back to <a href="../PROCEDURES.html">PROCEDURES.md</a>. Implements stage 5 of
+<a href="../docs/extension-development.html#stage-5--khronos-submission">extension-development.md</a>.
+To be reconciled with WG 3 N1896 / MDS 26787.</p>
+<h2 id="1-basis">1 Basis</h2>
+<ul>
+<li>Khronos hosts vendor extensions in
+  <a href="https://github.com/KhronosGroup/glTF-Community">KhronosGroup/glTF-Community</a>,
+  outside the Khronos IP Framework. The rules are in that repository's
+  <a href="https://github.com/KhronosGroup/glTF-Community/blob/main/vendors/README.md">vendors/README.md</a>,
+  <a href="https://github.com/KhronosGroup/glTF-Community/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+  and <a href="https://github.com/KhronosGroup/glTF-Community/blob/main/CLA.md">CLA.md</a>.
+  Where this page and those files differ, the Khronos files prevail for
+  repository mechanics.</li>
+<li>WG 3 decision at MPEG#156 (WG 3 N1891, Part 14):</li>
+</ul>
+<blockquote>
+<p>The WG 03 approves submission of the MPEG Scene description glTF extension
+packages to KhronosGroup/glTF-Community under the Khronos Community Hosting
+CLA while retaining the applicable ISO/IEC copyright notice and licensing
+information. The WG 03 recommends the leadership of WG 03 take reasonable
+actions for submission.</p>
+</blockquote>
+<p>The adopted text does not name an individual signatory. (m78838 had proposed
+  naming the Scene Description BoG chair; that wording was not adopted.) The
+  authorized CLA signatory is therefore designated by WG 3 leadership under
+  this recommendation and recorded per <a href="../docs/governance.html#2-roles">governance.md</a>.
+- Khronos transition deadline for vendor extensions in KhronosGroup/glTF:
+  the 31 December 2026 date of glTF-Community <code>vendors/README.md</code> is no longer
+  enforced, and no replacement deadline has been set (Khronos coordination,
+  December 2026). Unmigrated vendor extensions will still be archived later.
+  The current state, including the guidance that applies to all MPEG
+  extensions, is in <a href="../registry/khronos.yaml">registry/khronos.yaml</a> and
+  <a href="../docs/khronos-status.html">khronos-status.md</a>.</p>
+<h2 id="2-identities">2 Identities</h2>
+<ul>
+<li>Submissions shall be made from the official WG 3 GitHub identity
+  <code>mpeg-systems</code> (see <a href="../docs/account-transition.html">account-transition.md</a>).</li>
+<li>The temporary technical-preparation identity <code>haudiobe</code> shall not accept
+  the Community Hosting CLA and shall not open pull requests in
+  KhronosGroup/glTF-Community.</li>
+<li>The CLA shall be accepted through <code>mpeg-systems</code> by the authorized
+  representative.</li>
+</ul>
+<h2 id="3-order-of-submissions">3 Order of submissions</h2>
+<ol>
+<li>Prefix registration pull request.</li>
+<li>Edition 1 migration pull request.</li>
+<li>New-extension pull requests (second edition, Amd 1, later), batched.</li>
+<li>Single-extension update pull requests.</li>
+</ol>
+<h2 id="4-prefix-registration">4 Prefix registration</h2>
+<ol>
+<li><code>MPEG</code> is listed in glTF-Community <code>vendors/LEGACY_PREFIXES.md</code> as a
+   reserved legacy prefix (original request KhronosGroup/glTF #1754). It can
+   only be registered by the organization that controls it.</li>
+<li>The pull request shall contain only <code>vendors/MPEG.txt</code> with the fields
+   <code>SPDX-FileCopyrightText</code>, <code>Prefix: MPEG</code>, <code>Owner</code>, <code>Contact</code>. The values
+   shall be decided by WG 3 leadership; a role-based URL or mailbox shall be
+   used for <code>Contact</code>, not a personal address.</li>
+<li>The pull request description shall link KhronosGroup/glTF #1754 and, if the
+   owner name differs from the legacy list, explain the relationship.</li>
+<li>This is the first pull request of <code>mpeg-systems</code> and triggers the CLA request
+   (clause 6).</li>
+</ol>
+<h2 id="5-edition-1-migration">5 Edition 1 migration</h2>
+<ol>
+<li>The nine first-edition extensions in KhronosGroup/glTF
+   <code>extensions/2.0/Vendor/</code> (listed in <a href="../docs/projects.html#31-isoiec-23090-14-first-edition">projects.md</a>)
+   shall be migrated in <strong>one</strong> pull request.</li>
+<li>Each folder is copied to <code>extensions/MPEG/MPEG_&lt;name&gt;/</code>. Git history may be
+   preserved; it is not required.</li>
+<li>Sample models and assets (<code>.gltf</code>, <code>.glb</code>, <code>.bin</code>, textures) shall be left
+   out and hosted by MPEG; the specification links to them and to a viewer.
+   Khronos confirmed (December 2026) that vendors may host example assets and
+   viewers externally. Figures and screenshots illustrating the specification
+   may go in <code>figures/</code>.</li>
+<li>Every file shall carry copyright and licence information (in-file SPDX
+   header, or a <code>REUSE.toml</code> annotation for JSON schemas and images); the
+   values follow <a href="../docs/licensing.html">licensing.md</a>. The annotations go in one
+   <code>REUSE.toml</code> <strong>per extension directory</strong>, with paths relative to that
+   directory (<code>path = "**"</code>); the repository-level <code>REUSE.toml</code> of
+   glTF-Community is not changed. This follows the review of
+   <a href="https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693">glTF-Community pull request 14</a>
+   and is still under discussion there. <code>tools/reuse_local.py --write</code>
+   generates the files from each README's SPDX header and <code>--check</code> verifies
+   them; <code>tools/mpeg_ext_validate.py --run-reuse</code> runs the same check
+   (<code>reuse-layout</code>, <code>root-reuse-unchanged</code>). Removing a directory's
+   <code>REUSE.toml</code> would silently fall back to the repository default
+   (Khronos, CC-BY-4.0), which <code>reuse lint</code> does not report, so the
+   layout check is required.</li>
+<li>IP Status and Trademarks sections shall be added; links pointing into
+   KhronosGroup/glTF shall be fixed.</li>
+<li>A row per extension shall be added to glTF-Community <code>extensions/README.md</code>.</li>
+<li><code>pre-commit run --all-files</code> and <code>reuse lint</code> shall pass.</li>
+<li>After merge, KhronosGroup/glTF shall be notified (issue or pull request) so
+   the old folders are replaced with a link to the new location. The old
+   folders shall not be deleted by MPEG.</li>
+</ol>
+<h2 id="6-cla--external-dependency">6 CLA — external dependency</h2>
+<ul>
+<li>The Khronos Community Hosting CLA is requested automatically on the first
+  pull request of a GitHub account and must be completed before that pull
+  request can be merged. Later pull requests from the same account do not
+  require re-signing.</li>
+<li>CLA acceptance is a <strong>publication dependency</strong>, separate from technical
+  readiness. A package is technically ready when it passes the checks of
+  <a href="../docs/extension-development.html#7-required-consistency-checks">extension-development.md</a>;
+  a missing CLA shall not be reported as technical incompleteness.</li>
+<li>Before acceptance, the authorized representative shall confirm on whose
+  behalf the CLA is accepted (CLA §1.2 "Submitter", §3.1 "Authority") and that
+  this is consistent with the N1891 statement. Legal review shall be obtained
+  where WG 3 leadership requires it.</li>
+<li>The scope of the CLA is defined in <a href="../docs/licensing.html#4-scope-of-the-community-hosting-cla">licensing.md</a>.</li>
+<li>The register shall record: CLA status, accepting account, date, and the WG 3
+  basis (N1891).</li>
+</ul>
+<h2 id="7-external-dependencies">7 External dependencies</h2>
+<p>Repository, CLA, licensing, naming or infrastructure issues that block
+submission or review shall be recorded in the register as external
+dependencies and raised through the MPEG–Khronos liaison process. Known
+examples: CLA acceptance; normative names with uppercase letters
+(<a href="../docs/extension-development.html#23-existing-names-that-do-not-follow-the-lowercase-rule">extension-development.md</a>);
+validator contribution licensing.</p>
+<h2 id="8-pull-request-rules">8 Pull-request rules</h2>
+<table>
+<thead>
+<tr>
+<th>Pull request type</th>
+<th>Content</th>
+<th>Rule source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefix</td>
+<td><code>vendors/MPEG.txt</code> only</td>
+<td>vendors/README.md Step 1</td>
+</tr>
+<tr>
+<td>Migration</td>
+<td>All migrated Edition 1 extensions in one PR</td>
+<td>vendors/README.md "Migrating" step 6</td>
+</tr>
+<tr>
+<td>New extensions</td>
+<td>One or more new extensions; no updates mixed in</td>
+<td>vendors/README.md "PR rules"</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>Exactly one existing extension</td>
+<td>vendors/README.md "PR rules"</td>
+</tr>
+</tbody>
+</table>
+<p>MPEG batching for new extensions: one pull request per feature is the default;
+technically inseparable extensions (e.g. MPEG_haptic and MPEG_haptic_material)
+go together. Several features of the same edition or amendment may be batched
+when WG 3 leadership so decides. An extension shall not be submitted in a
+naming form that differs from the normative name (clause 7).</p>
+<p>Each pull request description shall state: extension name(s); edition,
+amendment and ISO stage; MPEG source tag and commit; legacy KhronosGroup/glTF
+pull request, if any; licence status; link to hosted sample assets and viewer.</p>
+<h2 id="9-legacy-khronosgroupgltf-pull-requests">9 Legacy KhronosGroup/glTF pull requests</h2>
+<p>Second-edition and Amd 1 extensions were submitted to KhronosGroup/glTF before
+glTF-Community existed. These pull requests:</p>
+<ul>
+<li>remain historical references until Khronos and MPEG decide otherwise; they
+  shall not be represented as glTF-Community submissions;</li>
+<li>shall not be closed by MPEG on its own initiative;</li>
+<li>receive a comment pointing to the successor glTF-Community pull request only
+  after that comment is approved by WG 3 leadership;</li>
+<li>are recorded in the register with their disposition (open / closed /
+  superseded by glTF-Community #n).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>KhronosGroup/glTF PR</th>
+<th>Title (as on GitHub)</th>
+<th>State observed 2026-12-10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#2501</td>
+<td>Add MPEG_anchor extension</td>
+<td>closed, not merged</td>
+</tr>
+<tr>
+<td>#2502</td>
+<td>Add MPEG_haptic and MPEG_haptic_material extensions</td>
+<td>open</td>
+</tr>
+<tr>
+<td>#2503</td>
+<td>Add MPEG_interactivity extension</td>
+<td>open</td>
+</tr>
+<tr>
+<td>#2535</td>
+<td>Add MPEG_primitive_V3C</td>
+<td>open</td>
+</tr>
+<tr>
+<td>#2536</td>
+<td>Add MPEG_sampler_ycbcr</td>
+<td>open</td>
+</tr>
+<tr>
+<td>#2554</td>
+<td>Add MPEG_material_stereo</td>
+<td>open</td>
+</tr>
+<tr>
+<td>#2573</td>
+<td>Add MPEG Gaussian Splats extension</td>
+<td>open</td>
+</tr>
+<tr>
+<td>#2574</td>
+<td>Add MPEG_node_avatar</td>
+<td>open</td>
+</tr>
+<tr>
+<td>#2575</td>
+<td>Add MPEG_anchor</td>
+<td>open</td>
+</tr>
+<tr>
+<td>#2576</td>
+<td>Add MPEG lighting extensions</td>
+<td>open</td>
+</tr>
+</tbody>
+</table>
+<p>The register is authoritative for current state.</p>
+<h2 id="10-after-merge">10 After merge</h2>
+<ol>
+<li>Record the glTF-Community pull request and merged location in the register.</li>
+<li>Mark superseded MPEG material and legacy pull requests per clause 9.</li>
+<li>For migrated extensions, notify KhronosGroup/glTF (clause 5 step 8).</li>
+<li>Report prefix registration, CLA status, pull requests and blockers at the
+   next WG 3 meeting (use <a href="../templates/meeting-report.html">templates/meeting-report.md</a>).</li>
+</ol>
+</main><script src="../assets/preview.js"></script></body></html>

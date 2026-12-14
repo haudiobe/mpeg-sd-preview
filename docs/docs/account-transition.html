@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Transition to the official WG 3 GitHub identity</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/account-transition.md</div>
+<h1 id="transition-to-the-official-wg-3-github-identity">Transition to the official WG 3 GitHub identity</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>Back to <a href="../PROCEDURES.html">PROCEDURES.md</a>.</p>
+<h2 id="1-purpose-and-identities">1 Purpose and identities</h2>
+<table>
+<thead>
+<tr>
+<th>Identity</th>
+<th>Role</th>
+<th>Constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>haudiobe</code></td>
+<td>Temporary technical-preparation identity. Opened the legacy KhronosGroup/glTF pull requests and prepares branches.</td>
+<td>Shall not accept the Khronos Community Hosting CLA. Shall not open pull requests in KhronosGroup/glTF-Community.</td>
+</tr>
+<tr>
+<td><code>mpeg-systems</code></td>
+<td>Official WG 3 GitHub identity (created), with the role mailbox <code>wg3@mpeg.expert</code>. Submission fork: <code>mpeg-systems/glTF-Community</code>.</td>
+<td>Operated by the repository submitter; CLA accepted through it by the authorized representative.</td>
+</tr>
+</tbody>
+</table>
+<p>The basis for submission is the WG 3 statement in N1891 (see
+<a href="../docs/khronos-submission.html#1-basis">khronos-submission.md</a>).</p>
+<h2 id="2-account-creation">2 Account creation</h2>
+<ol>
+<li>The account shall be created by an authorized MPEG representative
+   designated by WG 3 leadership.</li>
+<li>The account type shall be decided before creation (clause 4).</li>
+<li>The account e-mail shall be the role mailbox <code>wg3@mpeg.expert</code>. If the
+   mailbox is not yet available, WG 3 leadership shall decide whether to wait
+   or to use an interim role mailbox controlled by at least two officers and
+   switch once the role mailbox is verified. A personal mailbox shall not be
+   the only verified address.</li>
+<li>The mailbox shall be verified on GitHub when available; the interim address
+   is then removed.</li>
+<li>Profile: name "ISO/IEC JTC 1/SC 29/WG 3 (MPEG Systems)" or as decided; a
+   link to this repository; no personal data.</li>
+</ol>
+<h2 id="3-account-security">3 Account security</h2>
+<ol>
+<li>Two-factor authentication shall be enabled before any other action.</li>
+<li>At least two hardware security keys (passkeys/WebAuthn) shall be
+   registered and held by different officers.</li>
+<li>Recovery codes shall be stored offline by at least two officers, separately
+   from the keys.</li>
+<li>A record of who holds which key and recovery-code copy shall be kept by
+   WG 3 leadership, not in a public repository.</li>
+<li>Personal access tokens, if needed, shall be fine-grained, scoped to the
+   minimum repositories, time-limited and recorded.</li>
+<li>Credentials shall be rotated on any change of officers (clause 9).</li>
+</ol>
+<h2 id="4-organization-membership-versus-personal-account">4 Organization membership versus personal account</h2>
+<ul>
+<li>A GitHub organization cannot open pull requests or accept a CLA; a user
+  account is required for that. GitHub usernames and organization names share
+  one namespace, so <code>mpeg-systems</code> can be one or the other, not both.</li>
+<li>Recommended: <code>mpeg-systems</code> is a user account operated as a role ("machine")
+  account by the repository submitter, with the CLA accepted by the authorized
+  representative. Whether this is consistent with GitHub's terms for machine
+  accounts shall be confirmed before creation.</li>
+<li><code>mpeg-systems</code> may be added to the MPEGGroup organization with the minimum
+  permissions needed. Personal accounts of officers remain separate and shall
+  not accept the CLA on behalf of WG 3.</li>
+</ul>
+<h2 id="5-fork">5 Fork</h2>
+<ol>
+<li>Fork KhronosGroup/glTF-Community under <code>mpeg-systems</code>.</li>
+<li>Keep the fork's <code>main</code> equal to upstream; submission branches are created
+   from upstream <code>main</code> at the time of submission.</li>
+</ol>
+<h2 id="6-transferring-prepared-branches">6 Transferring prepared branches</h2>
+<ol>
+<li>What is pushed to the <code>mpeg-systems</code> fork is a <strong>submission branch</strong>: one new commit on the current upstream <code>main</code> whose tree is identical to the prepared and validated commit, authored by the organisational identity (see <a href="../docs/submission-approval-gate.html">submission-approval-gate.md</a> clause 3). Submission branches are transferred by <code>git push</code> or by a <code>git bundle</code> verified with <code>git bundle verify</code>.</li>
+<li>Prepared (development) branches are kept unchanged as the record. They are never rebased, squashed, amended, filtered or force-pushed, and they are not pushed to a public repository. If they are archived, it is as internal bundles.</li>
+<li>Commits carry <code>Co-Authored-By</code> trailers only for the persons or tools that actually co-authored them; AI assistance is recorded with <code>Co-Authored-By</code>, <code>AI-Model</code> and <code>AI-Session</code> trailers (glTF-Community PROVENANCE.md).</li>
+<li>Because every submission commit is authored by the organisational identity, the glTF-Community CLA check sees only that author. Before the first push, the submitter confirms that the author address is a verified address of <code>mpeg-systems</code>.</li>
+<li>Branch tips are recorded in the register (commit ID) before and after
+   transfer.</li>
+</ol>
+<h2 id="7-cla-acceptance-and-order-of-submissions">7 CLA acceptance and order of submissions</h2>
+<ol>
+<li>The first pull request of <code>mpeg-systems</code> is the prefix registration
+   (<a href="../docs/khronos-submission.html#4-prefix-registration">khronos-submission.md</a>).
+   The CLA request it triggers is completed by the authorized representative
+   after confirming the Submitter entity (CLA §1.2, §3.1).</li>
+<li>Then, in order: Edition 1 migration pull request; new-extension pull
+   requests (batched per <a href="../docs/khronos-submission.html#8-pull-request-rules">khronos-submission.md</a>);
+   single-extension update pull requests.</li>
+<li>CLA status, accepting account, date and WG 3 basis are recorded in the
+   register.</li>
+</ol>
+<h2 id="8-historical-khronosgroupgltf-pull-requests">8 Historical KhronosGroup/glTF pull requests</h2>
+<p>Pull requests opened by <code>haudiobe</code> in KhronosGroup/glTF remain open until
+Khronos and MPEG decide on their disposition. A comment pointing to the
+successor glTF-Community pull request is added only when approved by WG 3
+leadership. See <a href="../docs/khronos-submission.html#9-legacy-khronosgroupgltf-pull-requests">khronos-submission.md</a>.</p>
+<h2 id="9-continuity">9 Continuity</h2>
+<ol>
+<li>On a change of officers, recovery codes are regenerated and keys of
+   departing officers removed; the new holders are recorded.</li>
+<li>The account's e-mail remains the role mailbox; no personal address is
+   added as primary.</li>
+<li>A completed CLA stays with the account; the register records who accepted
+   it and on whose behalf.</li>
+<li>The <code>haudiobe</code> identity is retired from MPEG submission work once the
+   transition is complete; this is recorded in the register.</li>
+</ol>
+</main><script src="../assets/preview.js"></script></body></html>

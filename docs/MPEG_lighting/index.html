@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Lighting</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / MPEG_lighting/README.md</div>
+<h1 id="lighting">Lighting</h1>
+<h2 id="contributors">Contributors</h2>
+<ul>
+<li>ISO/IEC SC29 WG3 (MPEG Systems) - Scene Description Breakout Group</li>
+<li>Contacts</li>
+<li>Thomas Stockhammer (MPEG-I Scene Description BoG Chair, tsto@qti.qualcomm.com)</li>
+</ul>
+<h2 id="status">Status</h2>
+<p>Based on <a href="https://www.iso.org/standard/80900.html">ISO/IEC DIS 23090-14 2nd Edition</a></p>
+<h2 id="dependencies">Dependencies</h2>
+<p>Written against the glTF 2.0 spec.</p>
+<h2 id="overview">Overview</h2>
+<p>This document defines types of light sources with their corresponding extensions:
+* The image-based lights via the MPEG_lights_texture_based extension
+* The punctual lights via the MPEG_lights_punctual extension
+The MPEG_lights_texture_based extension defines image-based lights in a glTF scene. This extension expands the functionalities of the EXT_lights_image_based extension by enabling the lighting information to vary over time. The lighting information in the MPEG_lights_texture_based extension comprises two timed dependent sequences that are:
+* a video sequence wherein each frame represents the specular radiance information
+* a timed metadata sequence where each sample of the sequence represents irradiance information
+At each time instance of the glTF scene rendering, the corresponding specular radiance decoded frame and the irradiance sample provide the necessary information to apply image-based lighting rendering techniques.
+Regarding the punctual lights extension, identified by MPEG_lights_punctual, it provides the ability to differentiate between physical and virtual light sources present as KHR_lights_punctual elements as well as providing accessor to retrieve timed dependent information it.</p>
+<h2 id="semantics">Semantics</h2>
+<h3 id="semantics-of-the-mpeg_lights_texture_based-extension">Semantics of the MPEG_lights_texture_based extension</h3>
+<p>When present, the MPEG_lights_texture_based extension shall be included as a glTF file level extension and as a scene level extension.
+The definition of all objects within MPEG_lights_texture_based extension is provided in Table 1. </p>
+<p>Table 1: Definitions of glTF file level objects of MPEG_lights_texture_based extension
+| Name | Type | Usage | Default | Description |
+|--|--|--|--|--|
+| lights | array | M |  | An array of items that describe the texture-based light sources, referenced in this scene description document. |</p>
+<p>Table 2: Definitions of item in the lights array of MPEG_lights_texture_based extension
+| Name | Type | Usage | Default | Description |
+|--|--|--|--|--|
+| name | string | O | N/A | Name of the light |
+| nature | enumeration | O | PHYSICAL | Indicates whether the lighting information corresponds to </br>PHYSICAL = 0: a physical light,</br>VIRTUAL = 1: a virtual light, </br>PHYSICAL_VIRTUAL = 2:both physical and virtual,</br>UNSPECIFIED = 3: unknown. In case of a physical light source, an AR anchor that refers to this light source should be present. |
+| position | array | O | (0,0,0) | Position of both light and reflection probes associated with the lighting information.</br>In the absence of this position, the lighting information is assumed to be global (i.e. for the entire scene) for which the center is the scene origin.</br>When an anchor refers to a light source, the position of the anchor takes precedence over this position attribute. |
+| projection | enumeration | O | EQUIRECTANGULAR | Provides the projection typeof the specular images. The type may be either</br>EQUIRECTANGULAR = 0,</br>CUBEMAP = 1</br>In the latter case, the 6 faces of the radiance map should be packed according to the order described by Table 10 of the ISO/IEC 23090-7 specification. |
+| rotationAccessor | integer | O | N/A | Provides a reference to the accessor giving a sequence of quaternions as described in rotation of in EXT_lights_image_based.</br>When an anchor refers to a light source, the rotation of the anchor takes precedence over this rotation attribute.</br>In the absence this rotation_accessor, there is no rotation to apply to the irradiance map and specular images. |
+| intensityAccessor | integer | O | N/A | Provides a reference to the accessor giving a sequence of intensity values as described in intensity of in EXT_lights_image_based.</br>In the absence this intensity_accessor, the intensity of the light is 1.0. |
+| irradianceAccessor | integer | M | N/A | Provides a reference to the accessor giving a sequence of irradiance coefficient samples. Irradiance coefficients are defined as in irradianceCoefficients of  EXT_lights_image_based.</br>An irradiance coefficients sample is an array of 27 values of floating-point type corresponding to 9 vectors of 3 components, one per RGB channels. The coefficients are stored in the RGB order and from low to high order channel-major fashion i.e. [r0, g0, b0,r1, g1, b1, ... ].</br>See Khronos EXT_lights_image_based for the definition of the irradiance coefficient sample. |
+| specularImages | array | M | N/A | Provides a list of references to textures providing specular images (environment map).</br>The length of the array shall be equal to “1” or “6”.</br>When the length of the array is equal to “1”, the specular images are provided in a packed format as defined by the projection attribute.</br>When the length of the array is equal to “6”, the projection attribute shall be of type cubemap and the order of faces are TBD. |</p>
+<p>Table 3: Definitions of objects at the scene level of MPEG_lights_texture_based
+| Name | Type | Usage | Default | Description |
+|--|--|--|--|--|
+| light | array(integer) | M |  | Reference to an item in the lights array of the MPEG_lights_texture_based extension. |</p>
+<h3 id="semantics-of-the-mpeg_lights_punctual-extension">Semantics of the MPEG_lights_punctual extension</h3>
+<p>When present, the MPEG_lights_punctual extension shall be included as a glTF file level extension.
+The definition of all objects within MPEG_lights_punctual extension is provided in Table 4.</p>
+<p>Table 4 – Definition of glTF file objects of MPEG_lights_punctual extension
+| Name | Type | Usage | Default | Description |
+|--|--|--|--|--|
+| light | integer | M |  | Index of the item in the array of the lights parameter of the KHR_lights_punctual extension |
+| nature | enumeration | M |  | Indicates whether the lighting information corresponds to </br>PHYSICAL = 0: a physical light,</br>VIRTUAL = 1: a virtual light, </br>PHYSICAL_VIRTUAL = 2:both physical and virtual,</br>UNSPECIFIED = 3: unknown. </br>In case of a physical light source, an AR anchor that refers to this light source should be present |
+| color_accessor | integer | O | N/A | Provides a reference to the accessor giving a sequence of color value as described in color of in KHR_lights_punctual.</br>In the absence of the accessor, the value in the referenced light is considered as the constant value for the rendering duration. |
+| intensity_accessor | integer | O | N/A | Provides a reference to the accessor giving a sequence of intensity value as described in intensity of KHR_lights_punctual. </br>In the absence of the accessor, the value in the referenced light is considered as the constant value for the rendering duration. |
+| range_accessor | integer | O | N/A | Provides a reference to the accessor giving a sequence of range value as described in range of in KHR_lights_punctual.</br>In the absence of the accessor, the value in the referenced light is considered as the constant value for the rendering duration. |</p>
+<h2 id="processing-model">Processing model</h2>
+<p>When a scene description document contains light source defined in the MPEG_lights_texture_based extension or the MPEG_lights_punctual extension, the renderer should take into consideration this lighting information when rendering the view of the scene. The operations to be applied depends on the context of the application, e.g. if it is a virtual reality (VR) or an AR application. In addition, the renderer should also consider whether the lights are virtual or physical based on the value of the nature field.
+For instance, when the scene contains both physical and virtual lighting information, such as in AR applications, then the renderer should relight the virtual elements of the scene (e.g. virtual objects) present in the scene with both physical and virtual lighting information. In some cases, both the physical and the virtual lighting information can be combined into one light source signalled as being both physical and virtual. This can simplify the relighting of virtual elements but cannot be used to relight physical elements. Regarding the real elements of the scene, the renderer should only relight them using the virtual lighting information since, by definition, the real elements of the scene are already illuminated by the physical light sources in the scene.
+Regardless of the application type, when the lighting information is parsed, the Presentation Engine places the image-based light in the scene based on the rotation, intensity and irradiance values, as well as setting the specular images in the lighting model.
+Both extensions MPEG_lights_texture_based and MPEG_lights_punctual allow to signal UNSPECIFIED for the nature of the lighting information. In this case, the expected rendering is determined by the application.
+The Presentation Engine places the punctual lights using the same processing model as the KHR_lights_punctual elements and retrieves timed dependent information through the color, intensity and range accessors.
+Depending on the view pose, the render should illuminate each object of the scene by the lights surrounding the objects, possibly by interpolating the lighting contribution based on the relative distance.</p>
+<h2 id="schema">Schema</h2>
+<ul>
+<li><strong>JSON schema</strong>: <a href="../MPEG_lighting/schema/MPEG_lights_texture_based.schema.json">MPEG_lights_texture_based.schema.json</a></li>
+<li><strong>JSON schema</strong>: <a href="../MPEG_lighting/schema/MPEG_lights_punctual.schema.json">MPEG_lights_punctual.schema.json</a></li>
+</ul>
+<h2 id="known-implementations">Known Implementations</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a></li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/80900.html">ISO/IEC FDIS 23090-14</a>, Information technology — Coded representation of immersive media — Part 14: Scene Description </li>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a>, Information technology — Coded representation of immersive media — Part 24: Conformance and Reference Software for Scene Description for MPEG Media</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Copyright ISO/IEC 2022</p>
+<p>The use of the "MPEG scene description extensions" is subject to the license as accessible here: https://standards.iso.org/ and is subject to the IPR policy as accessible here: https://www.iso.org/iso-standards-and-patents.html.</p>
+</main><script src="../assets/preview.js"></script></body></html>

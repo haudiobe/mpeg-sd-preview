@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>MPEG_audio_spatial</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / MPEG_audio_spatial/README.md</div>
+<h1 id="mpeg_audio_spatial">MPEG_audio_spatial</h1>
+<h2 id="contributors">Contributors</h2>
+<ul>
+<li>ISO/IEC SC29 WG3 (MPEG Systems) - Scene Description Breakout Group</li>
+<li>Contacts</li>
+<li>Thomas Stockhammer (MPEG-I Scene Description BoG Chair, tsto@qti.qualcomm.com)</li>
+</ul>
+<h2 id="status">Status</h2>
+<p>Based on <a href="https://www.iso.org/standard/80900.html">ISO/IEC FDIS 23090-14</a></p>
+<h2 id="dependencies">Dependencies</h2>
+<p>Written against the glTF 2.0 spec.</p>
+<h2 id="overview">Overview</h2>
+<p>The <code>MPEG_audio_spatial</code> extension adds support for spatial audio and it may be included at top level or attached to any node in the scene. </p>
+<p>The <code>MPEG_audio_spatial</code> extension supports three different node types:
+* <code>source</code>: an audio source that provides input audio data into the scene. Mono object and HOA sources are supported in this version of the document.
+    * Type: <code>Object</code> or <code>HOA</code>
+    * <code>HOA</code> audio sources shall ignore the parent node's position and be rendered only in 3DoF.
+* <code>reverb</code>: A reverb effect can be attached to the output of an audio source. Several reverb units can exist and sound sources can feed into one or more of these reverb units. An audio renderer that does not support reverb shall ignore it if the bypass attribute is set to true. If the bypass attribute is set to false, the audio renderer shall return an error message
+* <code>listener</code>: An audio listener represents the output of audio in the scene. A listener should be attached to a camera node in the scene. By being a child node of the camera, additional transformations can be applied to the audio listener relative to the transformation applied to the parent camera.</p>
+<h2 id="gltf-schema-updates">glTF Schema Updates</h2>
+<p><strong><code>MPEG_audio_spatial</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>sources</strong></td>
+<td><a href="#reference-mpeg_audio_spatial-source"><code>MPEG_audio_spatial.source</code></a> <code>[1-*]</code></td>
+<td>An array of audio sources.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>listener</strong></td>
+<td><a href="#reference-mpeg_audio_spatial-listener"><code>MPEG_audio_spatial.listener</code></a></td>
+<td></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>reverbs</strong></td>
+<td><a href="#reference-mpeg_audio_spatial-reverb"><code>MPEG_audio_spatial.reverb</code></a> <code>[1-*]</code></td>
+<td>An array of reverb items</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="../MPEG_audio_spatial/schema/MPEG_audio_spatial.schema.json">MPEG_audio_spatial.schema.json</a></li>
+</ul>
+<h3 id="mpeg_audio_spatialsources">MPEG_audio_spatial.sources</h3>
+<p>An array of audio sources.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-mpeg_audio_spatial-source"><code>MPEG_audio_spatial.source</code></a> <code>[1-*]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_audio_spatiallistener">MPEG_audio_spatial.listener</h3>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-mpeg_audio_spatial-listener"><code>MPEG_audio_spatial.listener</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbs">MPEG_audio_spatial.reverbs</h3>
+<p>An array of reverb items</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-mpeg_audio_spatial-reverb"><code>MPEG_audio_spatial.reverb</code></a> <code>[1-*]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_audio_spatialextensions">MPEG_audio_spatial.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_audio_spatialextras">MPEG_audio_spatial.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_audio_spatial-listener"></a></p>
+<h2 id="mpeg_audio_spatiallistener_1">MPEG_audio_spatial.listener</h2>
+<p><strong><code>MPEG_audio_spatial.listener</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>id</strong></td>
+<td><code>integer</code></td>
+<td>A unique identifier</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="/schema/MPEG_audio_spatial.listener.schema.json">MPEG_audio_spatial.listener.schema.json</a></li>
+</ul>
+<h3 id="mpeg_audio_spatiallistenerid">MPEG_audio_spatial.listener.id</h3>
+<p>A unique identifier of the audio listener in the scene.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_audio_spatiallistenerextensions">MPEG_audio_spatial.listener.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_audio_spatiallistenerextras">MPEG_audio_spatial.listener.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_audio_spatial-reverb"></a></p>
+<h2 id="mpeg_audio_spatialreverb">MPEG_audio_spatial.reverb</h2>
+<p><strong><code>MPEG_audio_spatial.reverb</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>id</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>A unique identifier</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>bypass</strong></td>
+<td><code>boolean</code></td>
+<td>Indicates if the reverb unit can be bypassed if the audio renderer does not support it.</td>
+<td>No, default: <code>true</code></td>
+</tr>
+<tr>
+<td><strong>properties</strong></td>
+<td><a href="#reference-mpeg_audio_spatial-reverb-property"><code>MPEG_audio_spatial.reverb.property</code></a> <code>[1-*]</code></td>
+<td>An array of property items</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>predelay</strong></td>
+<td><code>number</code></td>
+<td>Delay of audio source.</td>
+<td>No, default: <code>0</code></td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="../MPEG_audio_spatial/schema/MPEG_audio_spatial.reverb.schema.json">MPEG_audio_spatial.reverb.schema.json</a></li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbid">MPEG_audio_spatial.reverb.id</h3>
+<p>A unique identifier of the audio reverb unit in the scene.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbbypass">MPEG_audio_spatial.reverb.bypass</h3>
+<p>Indicates if the reverb unit can be bypassed if the audio renderer does not support it.</p>
+<ul>
+<li><strong>Type</strong>: <code>boolean</code></li>
+<li><strong>Required</strong>: No, default: <code>true</code></li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbproperties">MPEG_audio_spatial.reverb.properties</h3>
+<p>Array of items that contains reverb property objects describing reverb unit specific parameters</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-mpeg_audio_spatial-reverb-property"><code>MPEG_audio_spatial.reverb.property</code></a> <code>[1-*]</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbpredelay">MPEG_audio_spatial.reverb.predelay</h3>
+<p>Delay in seconds from onset of source to onset of late reverberation for which DSR is provided.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>: No, default: <code>0</code></li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbextensions">MPEG_audio_spatial.reverb.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbextras">MPEG_audio_spatial.reverb.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_audio_spatial-reverb-property"></a></p>
+<h2 id="mpeg_audio_spatialreverbproperty">MPEG_audio_spatial.reverb.property</h2>
+<p><strong><code>MPEG_audio_spatial.reverb.property</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>frequency</strong></td>
+<td><code>number</code></td>
+<td>Frequency for RT60 and DSR values</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>RT60</strong></td>
+<td><code>number</code></td>
+<td>Specifies RT60 value in seconds for the frequency provided in the <code>frequency</code> field</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>DSR</strong></td>
+<td><code>number</code></td>
+<td>Specifies Diffuse-to-Source Ratio value in dB for the frequency provided in the <code>frequency</code> field.</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="../MPEG_audio_spatial/schema/MPEG_audio_spatial.reverb.property.schema.json">MPEG_audio_spatial.reverb.property.schema.json</a></li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbpropertyfrequency">MPEG_audio_spatial.reverb.property.frequency</h3>
+<p>Frequency for the provided RT60 and DSR values.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbpropertyrt60">MPEG_audio_spatial.reverb.property.RT60</h3>
+<p>Specifies RT60 value in seconds for the frequency provided in the <code>frequency</code> field</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbpropertydsr">MPEG_audio_spatial.reverb.property.DSR</h3>
+<p>Specifies Diffuse-to-Source Ratio value in dB for the frequency provided in the <code>frequency</code> field. For details see ISO/IEC 23090-14:5.4.1.4.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbpropertyextensions">MPEG_audio_spatial.reverb.property.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_audio_spatialreverbpropertyextras">MPEG_audio_spatial.reverb.property.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<hr />
+<p><a name="reference-mpeg_audio_spatial-source"></a></p>
+<h2 id="mpeg_audio_spatialsource">MPEG_audio_spatial.source</h2>
+<p><strong><code>MPEG_audio_spatial.source</code> Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Type</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>id</strong></td>
+<td><code>integer</code></td>
+<td>A unique identifier</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>type</strong></td>
+<td><code>string</code></td>
+<td>A type of the audio source</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>pregain</strong></td>
+<td><code>number</code></td>
+<td>A level-adjustment of the audio source</td>
+<td>No, default: <code>0</code></td>
+</tr>
+<tr>
+<td><strong>playbackSpeed</strong></td>
+<td><code>number</code></td>
+<td>Playback speed of the audio source</td>
+<td>No, default: <code>1</code></td>
+</tr>
+<tr>
+<td><strong>attenuation</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>A function used to calculate the attenuation of the audio source.</td>
+<td>No, default: <code>linearDistance</code></td>
+</tr>
+<tr>
+<td><strong>attenuationParameters</strong></td>
+<td><code>number</code> <code>[1-*]</code></td>
+<td>An array of attenuation parameters</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>referenceDistance</strong></td>
+<td><code>number</code></td>
+<td>A distance in meters.</td>
+<td>No, default: <code>1</code></td>
+</tr>
+<tr>
+<td><strong>accessors</strong></td>
+<td><code>integer</code> <code>[1-*]</code></td>
+<td>An array of <code>accessors</code> that describe the audio source</td>
+<td>&#10003; Yes</td>
+</tr>
+<tr>
+<td><strong>reverbFeed</strong></td>
+<td><code>integer</code> <code>[]</code></td>
+<td>An array of pointers to reverb units</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>reverbFeedGain</strong></td>
+<td><code>number</code> <code>[]</code></td>
+<td>An array of gain values</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extensions</strong></td>
+<td><code>object</code></td>
+<td>JSON object with extension-specific objects.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>extras</strong></td>
+<td><a href="#reference-any"><code>any</code></a></td>
+<td>Application-specific data.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Additional properties are allowed.</p>
+<ul>
+<li><strong>JSON schema</strong>: <a href="../MPEG_audio_spatial/schema/MPEG_audio_spatial.source.schema.json">MPEG_audio_spatial.source.schema.json</a></li>
+</ul>
+<h3 id="mpeg_audio_spatialsourceid">MPEG_audio_spatial.source.id</h3>
+<p>A unique identifier of the audio source in the scene.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_audio_spatialsourcetype">MPEG_audio_spatial.source.type</h3>
+<p>Indicates the type of the audio source. <code>type</code> value equal to <code>Object</code> indicates mono object. <code>type</code> value equal to <code>HOA</code> indicates HOA object</p>
+<ul>
+<li><strong>Type</strong>: <code>string</code></li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+<li><strong>Allowed values</strong>:<ul>
+<li><code>"Object"</code></li>
+<li><code>"HOA"</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="mpeg_audio_spatialsourcepregain">MPEG_audio_spatial.source.pregain</h3>
+<p>Provides a level-adjustment in dB for the signal associated with the source.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>: No, default: <code>0</code></li>
+<li><strong>Minimum</strong>: <code>&gt;= 0</code></li>
+</ul>
+<h3 id="mpeg_audio_spatialsourceplaybackspeed">MPEG_audio_spatial.source.playbackSpeed</h3>
+<p>Playback speed of the audio signal. A value of 1.0 corresponds to playback at normal speed. The value shall be between 0.5 and 2.0.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>: No, default: <code>1</code></li>
+<li><strong>Minimum</strong>: <code>&gt;= 0.5</code></li>
+<li><strong>Maximum</strong>: <code>&lt;= 2</code></li>
+</ul>
+<h3 id="mpeg_audio_spatialsourceattenuation">MPEG_audio_spatial.source.attenuation</h3>
+<p>Indicates the function used to calculate the attenuation of the audio signal based on the distance to the source. attenuation value equal to <code>noAttenuation</code> indicates no attenuation function should be used. attenuation value equal to <code>inverseDistance</code> indicates inverse distance function should be used. attenuation value equal to <code>linearDistance</code> indicates linear distance function should be used. attenuation value equal to <code>exponentialDistance</code> indicates exponential distance function should be used. attenuation value equal to <code>custom</code> indicates custom function should be used. The definition of <code>custom</code> function is outside of the scope of ISO/IEC 23090-14. The attenuation functions and their parameters are defined in ISO/IEC 23090-14:Annex D.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No, default: <code>linearDistance</code></li>
+<li><strong>Allowed values</strong>:<ul>
+<li><code>noAttenuation</code></li>
+<li><code>inverseDistance</code></li>
+<li><code>linearDistance</code></li>
+<li><code>exponentialDistance</code></li>
+<li><code>custom</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="mpeg_audio_spatialsourceattenuationparameters">MPEG_audio_spatial.source.attenuationParameters</h3>
+<p>An array of parameters that are input to the attenuation function. The semantics of these parameters depend on the attenuation function itself and are defined in ISO/IEC 23090-14</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code> <code>[1-*]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_audio_spatialsourcereferencedistance">MPEG_audio_spatial.source.referenceDistance</h3>
+<p>Provides the distance in meters for which the distance gain is implicitly included in the source signal after application of pregain. When type equals ‘HOA’ the element shall not be present.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code></li>
+<li><strong>Required</strong>: No, default: <code>1</code></li>
+<li><strong>Minimum</strong>: <code>&gt;= 1</code></li>
+</ul>
+<h3 id="mpeg_audio_spatialsourceaccessors">MPEG_audio_spatial.source.accessors</h3>
+<p>An array of <code>accessor</code> references, by specifying the <code>accessors</code> indices in `accessors array, that describe the buffers where the decoded audio will be made available.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code> <code>[1-*]</code><ul>
+<li>Each element in the array <strong>MUST</strong> be greater than or equal to <code>0</code>.</li>
+</ul>
+</li>
+<li><strong>Required</strong>:  &#10003; Yes</li>
+</ul>
+<h3 id="mpeg_audio_spatialsourcereverbfeed">MPEG_audio_spatial.source.reverbFeed</h3>
+<p>Provides one or more pointers to reverb units, optionally extended by a floating point scaling factor. A reverb unit represents a reverberation audio processor that is configured by the metadata from a single reverb object. Typically, a reverb object represents reverberation properties of a single room.</p>
+<ul>
+<li><strong>Type</strong>: <code>integer</code> <code>[]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_audio_spatialsourcereverbfeedgain">MPEG_audio_spatial.source.reverbFeedGain</h3>
+<p>Provides an array of gain [dB] values to be applied to the source’s signal(s) when feeding it to the corresponding reverbFeed. The array shall have the same  number of elements as the reverbFeed array field.</p>
+<ul>
+<li><strong>Type</strong>: <code>number</code> <code>[]</code></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h3 id="mpeg_audio_spatialsourceextensions">MPEG_audio_spatial.source.extensions</h3>
+<p>JSON object with extension-specific objects.</p>
+<ul>
+<li><strong>Type</strong>: <code>object</code></li>
+<li><strong>Required</strong>: No</li>
+<li><strong>Type of each property</strong>: Extension</li>
+</ul>
+<h3 id="mpeg_audio_spatialsourceextras">MPEG_audio_spatial.source.extras</h3>
+<p>Application-specific data.</p>
+<ul>
+<li><strong>Type</strong>: <a href="#reference-any"><code>any</code></a></li>
+<li><strong>Required</strong>: No</li>
+</ul>
+<h2 id="interaction-with-other-extensions">Interaction with other extensions</h2>
+<p>The <code>MPEG_audio_spatial</code> works with the <code>MPEG_accessor_timed</code> to reference audio sources.</p>
+<h2 id="known-implementations">Known Implementations</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a></li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/80900.html">ISO/IEC FDIS 23090-14</a>, Information technology — Coded representation of immersive media — Part 14: Scene Description </li>
+<li><a href="https://www.iso.org/standard/83696.html">ISO/IEC WD 23090-24</a>, Information technology — Coded representation of immersive media — Part 24: Conformance and Reference Software for Scene Description for MPEG Media</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Copyright ISO/IEC 2022</p>
+<p>The use of the "MPEG scene description extensions" is subject to the license as accessible here: https://standards.iso.org/ and is subject to the IPR policy as accessible here: https://www.iso.org/iso-standards-and-patents.html.</p>
+</main><script src="../assets/preview.js"></script></body></html>

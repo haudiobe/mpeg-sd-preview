@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Automation</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/automation.md</div>
+<h1 id="automation">Automation</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3. The workflows
+take effect only when this proposal is merged into the public repository; the
+repository settings below are made by administrators after WG 3 adoption.</p>
+<p>Back to <a href="../docs/operations.html">operations</a>.</p>
+<h2 id="workflows">Workflows</h2>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Trigger</th>
+<th>Permissions</th>
+<th>What it does</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ci.yml</code> → <code>reusable-checks.yml</code></td>
+<td>pull request, push to main, manual</td>
+<td><code>contents: read</code></td>
+<td>unit tests; registry validation; lifecycle consistency; dependency checks; schema and example validation; publication eligibility (public rules); licence metadata and format of the files of the change; freshness of status pages, dashboard and traceability</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td><code>pr-quality-gate.yml</code></td>
+<td>pull request (opened, edited, synchronised, reopened, labelled, unlabelled)</td>
+<td><code>contents: read</code></td>
+<td>description, lifecycle transitions, consequential changes, <code>human-approval:confirmed</code> label</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td><code>issue-completeness.yml</code></td>
+<td>issue opened, edited, reopened</td>
+<td>job 1 <code>contents: read</code>; job 2 <code>issues: write</code></td>
+<td>checks the issue against its form; adds or removes <code>needs-info</code></td>
+<td>one fixed label</td>
+</tr>
+<tr>
+<td><code>dashboard.yml</code></td>
+<td>push to main (register or generator), manual</td>
+<td>build <code>contents: read</code>; deploy <code>pages: write</code>, <code>id-token: write</code></td>
+<td>builds the dashboard artifact; deploys to GitHub Pages only on a manual run with <code>deploy: true</code> after environment approval</td>
+<td>Pages (gated)</td>
+</tr>
+<tr>
+<td><code>khronos-monitor.yml</code> → <code>reusable-report.yml</code></td>
+<td>weekdays, manual</td>
+<td><code>contents: read</code></td>
+<td>reads public pull-request states; reports drift from the register</td>
+<td>artifact</td>
+</tr>
+<tr>
+<td><code>milestones-deadlines.yml</code> → <code>reusable-report.yml</code></td>
+<td>weekly, manual</td>
+<td><code>contents: read</code></td>
+<td>meeting milestones, delivery and external deadlines</td>
+<td>artifact</td>
+</tr>
+<tr>
+<td><code>weekly-report.yml</code> → <code>reusable-report.yml</code></td>
+<td>weekly, manual</td>
+<td><code>contents: read</code></td>
+<td>weekly operational report</td>
+<td>artifact</td>
+</tr>
+<tr>
+<td><code>package-validation.yml</code></td>
+<td>manual</td>
+<td><code>contents: read</code></td>
+<td>validates a glTF-Community staging branch</td>
+<td>artifact</td>
+</tr>
+</tbody>
+</table>
+<p>No workflow publishes an extension, opens or comments on a Khronos pull
+request, changes the register, records an approval or merges anything.</p>
+<h2 id="human-gates">Human gates</h2>
+<table>
+<thead>
+<tr>
+<th>Consequential action</th>
+<th>Human gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stage change in the register</td>
+<td>Pull request; quality gate re-checks the transition; maintainer sets <code>human-approval:confirmed</code> after checking the approval records; CODEOWNERS review by register maintainers</td>
+</tr>
+<tr>
+<td>New approval record, changed grandfathering or checklist evidence</td>
+<td>Same. By procedure, the label is set only after the role named for the gate (<code>registry/lifecycle.yaml</code>) has confirmed the record; GitHub cannot enforce who sets a label, so the CODEOWNERS review is the enforced control</td>
+</tr>
+<tr>
+<td>Change of publication eligibility</td>
+<td>Same, plus the local publication check with the restricted record</td>
+</tr>
+<tr>
+<td>Procedure, lifecycle model, schema or form change</td>
+<td>WG 3 decision first; BoG chair sets the label</td>
+</tr>
+<tr>
+<td>External submission (Khronos)</td>
+<td><a href="../docs/submission-approval-gate.html">Submission gate</a>; performed by the official WG 3 identity, never by a workflow</td>
+</tr>
+<tr>
+<td>GitHub Pages deployment</td>
+<td>Manual run with <code>deploy: true</code> and approval of the <code>github-pages</code> environment</td>
+</tr>
+<tr>
+<td>Labels, milestones, seed issues, project board</td>
+<td><code>tools/bootstrap_github.py --apply --confirm &lt;repo&gt;</code> by an administrator; never a workflow</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repository-settings-proposed-for-after-adoption">Repository settings proposed for after adoption</h2>
+<p>These are not applied by this proposal. They are <strong>prerequisites for enabling
+the workflows</strong>: the assurance of the PR quality gate depends on them.</p>
+<ul>
+<li>before this proposal is merged: GitHub Pages source set to "GitHub Actions"
+  (a branch-based Pages build from <code>/docs</code> would publish <code>docs/</code> without
+  approval), and Actions disabled until the settings below are in place, or
+  the immediate start of the workflows accepted explicitly;</li>
+<li>trusted-base bootstrap of the PR quality gate: the gate runs its tools from
+  the base commit (see <a href="#security">Security</a>), so on the pull request that
+  introduces <code>tools/</code> it fails closed ("tools/requirements.txt not found").
+  This is expected and is not worked around. How that first pull request is
+  merged, and how the gate is then confirmed to run on the next pull request,
+  is part of the deployment decision and is recorded with it. The gate, its
+  base-commit checkout and its fail-closed behaviour are not changed for the
+  bootstrap;</li>
+<li>
+<p>default workflow token permission "read"; GitHub Actions not allowed to
+  create or approve pull requests;</p>
+</li>
+<li>
+<p>branch protection on <code>main</code>: pull request required, CI and PR quality gate
+  required, one approving review, CODEOWNERS review required; dismiss stale
+  approvals and require approval of the most recent push (the
+  <code>human-approval:confirmed</code> label stays on a pull request after new pushes, so
+  the review of the last push is what binds it);</p>
+</li>
+<li><code>CODEOWNERS</code>: <code>registry/</code> and <code>docs/</code> → register maintainers team;
+  <code>.github/</code> and <code>tools/</code> → maintainers team (team names to be created by the
+  MPEGGroup owners);</li>
+<li><code>github-pages</code> environment: required reviewers = gate approvers, deployment
+  branch <code>main</code> only;</li>
+<li>Actions: "Read repository contents" as default token permission; actions
+  restricted to GitHub-owned actions pinned by commit; fork pull request
+  workflows require approval for first-time contributors.</li>
+</ul>
+<h2 id="security">Security</h2>
+<ul>
+<li>Least privilege: every workflow starts from <code>permissions: {}</code>; each job asks
+  only for what it needs; only two jobs have any write permission (one fixed
+  label; Pages deployment behind an environment).</li>
+<li>Safe triggers: <code>pull_request</code> only, never <code>pull_request_target</code> or
+  <code>workflow_run</code>; no secrets are used.</li>
+<li>Untrusted input (issue and pull-request text) is read from the event file by
+  the Python tools and never interpolated into shell commands; outputs list
+  form labels and rule names, never the submitted text.</li>
+<li>Pinned dependencies: actions are pinned by commit SHA (with the version in a
+  comment); Python packages are pinned by version in <code>tools/requirements.txt</code>.
+  Hash pinning of Python packages is a recommended follow-up.</li>
+<li>The PR quality gate runs from a checkout of the base commit: the gate tool,
+  its Python dependencies and the lifecycle model come from there, and the pull
+  request is checked out into a subdirectory and read only as data. The
+  register is compared from the merge base. The gate fails closed when base or
+  head are unknown or git cannot compare them. Limits: GitHub runs the pull
+  request's own copy of the workflow file, and a branch from an old base is
+  compared from that base, so CODEOWNERS review of <code>.github/</code> and <code>tools/</code> and
+  "require branches to be up to date" are required for the gate's guarantee.</li>
+<li>Register text written into job summaries is reduced to one line with
+  Markdown characters escaped.</li>
+<li>Issue and pull-request text is length-capped and scanned with bounded
+  patterns; an internal error of the issue check exits with its own code and
+  never labels an issue.</li>
+<li><code>package-validation.yml</code> (manual) can run the pre-commit hooks of the
+  repository it validates; run it only against KhronosGroup/glTF-Community or
+  the official fork. It has a read-only token and no secrets.</li>
+<li><code>persist-credentials: false</code> on every checkout; timeouts and concurrency
+  limits on every job.</li>
+<li>The restricted record is never available to CI; the publication scan with the
+  restricted record runs locally.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<ul>
+<li>Unit tests (<code>tools/tests/</code>) cover the lifecycle engine, dashboard publication
+  safety, issue and pull-request checks, the bootstrap tool (with a fake GitHub
+  client), deadlines, dependencies, the Khronos monitor (with a snapshot) and the
+  workflow policy (pins, permissions, triggers, no expression injection).</li>
+<li>Static analysis: <code>actionlint</code> and <code>zizmor</code> (auditor persona).</li>
+<li>The workflow steps were executed locally in an isolated clone against the
+  committed tree, including the event-driven tools with sample event payloads.</li>
+</ul>
+</main><script src="../assets/preview.js"></script></body></html>

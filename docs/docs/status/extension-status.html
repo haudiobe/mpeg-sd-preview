@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>MPEG glTF extension status</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../../index.html">Home</a><a href="../../index.html#1-introduction">Learn</a><a href="../../docs/extensions/index.html">Extensions</a><a href="../../docs/implementations.html">Implementations</a><a href="../../docs/gaps.html">Missing deliverables</a><a href="../../docs/khronos-status.html">Khronos</a><a href="../../docs/contributor-workflow.html">Contribute</a><a href="../../docs/part24.html">Part 24</a><a href="../../docs/repositories.html">Repositories</a><a href="../../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../../index.html">MPEGGroup/Scene-Description</a> / docs/status/extension-status.md</div>
+<h1 id="mpeg-gltf-extension-status">MPEG glTF extension status</h1>
+<p>Generated 2026-12-13. Proposed register. One <code>extension</code> row per normative identifier, plus <code>update</code> rows for later normative revisions submitted as update pull requests. Feature groups are labels only; legacy pull requests may be shared between identifiers.</p>
+<p>Legend: (h) = reported by the historical spreadsheet only, (?) = unresolved; unmarked = verified against a primary source (see registry provenance).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Identifier</th>
+<th>Kind</th>
+<th>Feature group</th>
+<th>Edition/Amd</th>
+<th>ISO stage</th>
+<th>Coordinator</th>
+<th>Legacy Khronos PR</th>
+<th>Status</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>MPEG_accessor_timed</td>
+<td>extension</td>
+<td>—</td>
+<td>1</td>
+<td>published (in 2nd edition)</td>
+<td>(?)</td>
+<td>#2203</td>
+<td>submitted</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>1</td>
+<td>MPEG_animation_timing</td>
+<td>extension</td>
+<td>—</td>
+<td>1</td>
+<td>published (in 2nd edition)</td>
+<td>(?)</td>
+<td>#2203</td>
+<td>submitted</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MPEG_audio_spatial</td>
+<td>extension</td>
+<td>—</td>
+<td>1</td>
+<td>published (in 2nd edition)</td>
+<td>(h)</td>
+<td>#2203</td>
+<td>submitted</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MPEG_buffer_circular</td>
+<td>extension</td>
+<td>—</td>
+<td>1</td>
+<td>published (in 2nd edition)</td>
+<td>(h)</td>
+<td>#2203</td>
+<td>submitted</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MPEG_media</td>
+<td>extension</td>
+<td>—</td>
+<td>1</td>
+<td>published (in 2nd edition)</td>
+<td>(h)</td>
+<td>#2203</td>
+<td>submitted</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MPEG_mesh_linking</td>
+<td>extension</td>
+<td>—</td>
+<td>1</td>
+<td>published (in 2nd edition)</td>
+<td>(?)</td>
+<td>#2203</td>
+<td>submitted</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MPEG_scene_dynamic</td>
+<td>extension</td>
+<td>—</td>
+<td>1</td>
+<td>published (in 2nd edition)</td>
+<td>(?)</td>
+<td>#2203</td>
+<td>submitted</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MPEG_texture_video</td>
+<td>extension</td>
+<td>—</td>
+<td>1</td>
+<td>published (in 2nd edition)</td>
+<td>(h)</td>
+<td>#2203</td>
+<td>submitted</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MPEG_viewport_recommended</td>
+<td>extension</td>
+<td>—</td>
+<td>1</td>
+<td>published (in 2nd edition)</td>
+<td>(?)</td>
+<td>#2203</td>
+<td>submitted</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>9</td>
+<td>MPEG_anchor</td>
+<td>extension</td>
+<td>—</td>
+<td>2.1 / ed.2 + Amd 1 (consolidated)</td>
+<td>60.00 under publication since 2026-11-18 (ISO 90213)</td>
+<td>(h)</td>
+<td>#2575</td>
+<td>staged-new</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>10</td>
+<td>MPEG_haptic</td>
+<td>extension</td>
+<td>—</td>
+<td>2</td>
+<td>published 2025-11-07</td>
+<td>(h)</td>
+<td>#2502</td>
+<td>staged-new</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>11</td>
+<td>MPEG_haptic_material</td>
+<td>extension</td>
+<td>—</td>
+<td>2</td>
+<td>published 2025-11-07</td>
+<td>(h)</td>
+<td>#2502</td>
+<td>staged-new</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>12</td>
+<td>MPEG_scene_interactivity</td>
+<td>extension</td>
+<td>MPEG_interactivity</td>
+<td>2.1 / ed.2 + Amd 1 (consolidated)</td>
+<td>60.00 under publication since 2026-11-18 (ISO 90213)</td>
+<td>(h)</td>
+<td>#2503</td>
+<td>staged-new</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>13</td>
+<td>MPEG_lights_texture_based</td>
+<td>extension</td>
+<td>MPEG_lighting</td>
+<td>2</td>
+<td>published 2025-11-07</td>
+<td>(h)</td>
+<td>#2576</td>
+<td>staged-new</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>14</td>
+<td>MPEG_node_avatar</td>
+<td>extension</td>
+<td>—</td>
+<td>2</td>
+<td>published 2025-11-07</td>
+<td>(?)</td>
+<td>#2574</td>
+<td>staged-new</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>15</td>
+<td>MPEG_primitive_V3C</td>
+<td>extension</td>
+<td>—</td>
+<td>2</td>
+<td>published 2025-11-07</td>
+<td>(h)</td>
+<td>#2535</td>
+<td>staged-new</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>16</td>
+<td>MPEG_sampler_YCbCr</td>
+<td>extension</td>
+<td>—</td>
+<td>2</td>
+<td>published 2025-11-07</td>
+<td>(h)</td>
+<td>#2536</td>
+<td>staged-new</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>17</td>
+<td>MPEG_gaussian_splatting_transport</td>
+<td>extension</td>
+<td>—</td>
+<td>2.1 / Amd 1</td>
+<td>60.00 under publication since 2026-11-18 (ISO 90213)</td>
+<td>(h)</td>
+<td>#2573</td>
+<td>staged-new</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>18</td>
+<td>MPEG_material_stereo</td>
+<td>extension</td>
+<td>—</td>
+<td>2.1 / Amd 1</td>
+<td>60.00 under publication since 2026-11-18 (ISO 90213)</td>
+<td>(h)</td>
+<td>#2554</td>
+<td>staged-new</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>21</td>
+<td>MPEG_node_mapping</td>
+<td>extension</td>
+<td>—</td>
+<td>2.1 / Amd 1</td>
+<td>60.00 under publication since 2026-11-18 (ISO 90213)</td>
+<td>(?)</td>
+<td>—</td>
+<td>in-development</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>23</td>
+<td>MPEG_audio_spatial</td>
+<td>update</td>
+<td>—</td>
+<td>2</td>
+<td>published 2025-11-07</td>
+<td>(?)</td>
+<td>—</td>
+<td>not-started</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>24</td>
+<td>MPEG_media</td>
+<td>update</td>
+<td>—</td>
+<td>2</td>
+<td>published 2025-11-07</td>
+<td>(?)</td>
+<td>—</td>
+<td>not-started</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>25</td>
+<td>MPEG_node_interactivity</td>
+<td>extension</td>
+<td>MPEG_interactivity</td>
+<td>2.1 / ed.2 + Amd 1 (consolidated)</td>
+<td>60.00 under publication since 2026-11-18 (ISO 90213)</td>
+<td>(h)</td>
+<td>#2503</td>
+<td>staged-new</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>26</td>
+<td>MPEG_lights_punctual</td>
+<td>extension</td>
+<td>MPEG_lighting</td>
+<td>2 / ed.2 + Amd 1 (consolidated)</td>
+<td>60.00 under publication since 2026-11-18 (ISO 90213)</td>
+<td>(h)</td>
+<td>#2576</td>
+<td>staged-new</td>
+<td>2026-12-10</td>
+</tr>
+</tbody>
+</table>
+</main><script src="../../assets/preview.js"></script></body></html>

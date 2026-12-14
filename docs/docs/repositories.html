@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Repository locations and responsibilities</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html" class="here">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/repositories.md</div>
+<h1 id="repository-locations-and-responsibilities">Repository locations and responsibilities</h1>
+<p>Generated 2026-12-13 by <code>tools/environment.py</code> from <a href="../registry/repositories.yaml">registry/repositories.yaml</a>.</p>
+<p>Each location keeps its own authoritative content; this page only says where things are and who is responsible. <em>not-audited</em> means the location was not accessible to the maintainers of the inventory; <em>partial</em> means facts were verified from a public ISO/IEC snapshot, not from the live repository.</p>
+<p><strong>MPEGGroup on GitHub (public)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Part</th>
+<th>Role</th>
+<th>Responsible</th>
+<th>Audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/MPEGGroup/Scene-Description">MPEGGroup/Scene-Description</a></td>
+<td>23090-14, 23090-24</td>
+<td>Public entry point; extension packages, register, contributor workflow and navigation (this repository).</td>
+<td>Scene Description BoG chair; register maintainers (docs/governance.md)</td>
+<td>verified (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MPEGGroup/glTF">MPEGGroup/glTF</a></td>
+<td>23090-14</td>
+<td>Fork of KhronosGroup/glTF holding draft extension packages on dev/<em> and rel/</em> branches.</td>
+<td>Extension coordinators</td>
+<td>verified (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MPEGGroup/glTF-Validator">MPEGGroup/glTF-Validator</a></td>
+<td>23090-24</td>
+<td>Public fork of KhronosGroup/glTF-Validator for an upstream validator contribution (WG 3 N1771 clause 6.1.2).</td>
+<td>Validator contributors; Part 24 editors</td>
+<td>verified (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/MPEGGroup/AhG-Scene-Description">MPEGGroup/AhG-Scene-Description</a></td>
+<td>23090-14</td>
+<td>Legacy AHG repository (last activity 2020); two open example requests.</td>
+<td>Scene Description BoG chair</td>
+<td>verified (2026-12-11)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MPEG GitLab (MPEG account required)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Part</th>
+<th>Role</th>
+<th>Responsible</th>
+<th>Audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/">MPEG Systems Scene Description group</a></td>
+<td>23090-14, 23090-24</td>
+<td>Internal development group for ISO/IEC 23090-14 and ISO/IEC 23090-24 (MPEG members).</td>
+<td>GitLab managers named in WG 3 N1771 clause 5.6</td>
+<td>not-audited (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/MPEG-Contributions">MPEG-Contributions issue tracker</a></td>
+<td>23090-14, 23090-24</td>
+<td>One issue per input contribution; dispositions recorded per meeting.</td>
+<td>Scene Description BoG and AHG chairs</td>
+<td>not-audited (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/test-assets">Test scenarios</a></td>
+<td>23090-24</td>
+<td>Agreed test scenarios (template of WG 3 N1771 clause 2.3).</td>
+<td>Test asset coordinators (WG 3 N1771 clause 2.2 note)</td>
+<td>not-audited (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/assets">Test assets (Git LFS)</a></td>
+<td>23090-24</td>
+<td>Test assets and test vectors; new assets on a new branch with a README and Git LFS. Public snapshot: <a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/">assets-main</a>, <a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/">assets-1.0</a>.</td>
+<td>Test asset coordinators</td>
+<td>partial (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/reference">Reference software (pympegsd)</a></td>
+<td>23090-24</td>
+<td>Python reference software (Presentation Engine, MAF pipelines, renderer) of ISO/IEC 23090-24. Public snapshot: <a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/">reference-v3.0</a>.</td>
+<td>Part 24 editors; GitLab managers</td>
+<td>partial (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/23090-24-gltf-validator">MPEG glTF-validator (conformance software)</a></td>
+<td>23090-24</td>
+<td>Khronos glTF-Validator extended with MPEG extensions (Dart); unit tests per extension. Public snapshot: <a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/">1.1.1</a>.</td>
+<td>Part 24 editors; GitLab managers</td>
+<td>partial (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/23090-24-carriage">Carriage library (SDCarriageLibrary)</a></td>
+<td>23090-24</td>
+<td>C++ library for packaging MP4 files with the carriage formats of ISO/IEC 23090-14. Public snapshot: <a href="https://standards.iso.org/iso-iec/23090/-24/ed-1/en/">carriage-1.0</a>.</td>
+<td>Part 24 editors; GitLab managers</td>
+<td>partial (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/pipelines">Pipelines</a></td>
+<td>23090-24</td>
+<td>Media pipelines used with the reference software.</td>
+<td>GitLab managers</td>
+<td>not-audited (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/gltfconversiontool">3RScan and 3DSSG to glTF conversion tool</a></td>
+<td>23090-24</td>
+<td>Converts large 3D scan datasets (3RScan, 3DSSG) into glTF test content.</td>
+<td>GitLab managers</td>
+<td>not-audited (2026-12-11)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ISO/IEC (public electronic inserts)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Part</th>
+<th>Role</th>
+<th>Responsible</th>
+<th>Audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://standards.iso.org/iso-iec/23090/-14/">ISO/IEC 23090-14 electronic inserts</a></td>
+<td>23090-14</td>
+<td>Public schemas and examples of the published edition and amendments.</td>
+<td>ISO/IEC (published with the standard)</td>
+<td>verified (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://standards.iso.org/iso-iec/23090/-24/">ISO/IEC 23090-24 electronic inserts</a></td>
+<td>23090-24</td>
+<td>Public snapshots of the reference software, conformance software, carriage library and assets.</td>
+<td>ISO/IEC (published with the standard)</td>
+<td>verified (2026-12-11)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Khronos (public)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Part</th>
+<th>Role</th>
+<th>Responsible</th>
+<th>Audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/KhronosGroup/glTF">KhronosGroup/glTF</a></td>
+<td>23090-14</td>
+<td>glTF 2.0 specification; legacy vendor extension folders and earlier MPEG pull requests.</td>
+<td>Khronos glTF working group</td>
+<td>verified (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KhronosGroup/glTF-Community">KhronosGroup/glTF-Community</a></td>
+<td>23090-14</td>
+<td>Target repository for vendor and community extension packages (Community Hosting CLA).</td>
+<td>Khronos community maintainers; MPEG designated representative (WG 3 N1891)</td>
+<td>verified (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KhronosGroup/glTF-Validator">KhronosGroup/glTF-Validator</a></td>
+<td>23090-24</td>
+<td>Upstream glTF validator (Apache-2.0); possible destination of MPEG validator support.</td>
+<td>Khronos validator maintainers</td>
+<td>verified (2026-12-11)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>External sites and implementations (informative)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Part</th>
+<th>Role</th>
+<th>Responsible</th>
+<th>Audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://mpeg-sd.org/">mpeg-sd.org</a></td>
+<td>23090-14</td>
+<td>Informative introduction to MPEG-I Scene Description (architecture, dynamic scenes, extensions); not normative.</td>
+<td>Site maintainer (independent of this repository)</td>
+<td>verified (2026-12-11)</td>
+</tr>
+<tr>
+<td><a href="https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/">5G-MAG XR Media Integration (Reference Tools)</a></td>
+<td>23090-14</td>
+<td>Open-source authoring, content, media access, parsing and playback tools implementing MPEG-I Scene Description; external implementation experience, not MPEG reference or conformance software.</td>
+<td>5G-MAG Reference Tools project</td>
+<td>verified (2026-12-11)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="audit-details">Audit details</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MPEG Systems Scene Description group</td>
+<td>anonymous API request refused (HTTP 401); no MPEG GitLab credential available to the audit</td>
+</tr>
+<tr>
+<td>MPEG-Contributions issue tracker</td>
+<td>no MPEG GitLab credential available to the audit</td>
+</tr>
+<tr>
+<td>Test scenarios</td>
+<td>no MPEG GitLab credential available to the audit</td>
+</tr>
+<tr>
+<td>Test assets (Git LFS)</td>
+<td>live repository not accessible; ISO electronic insert assets-1.0 listed from its archive directory (folders MPEG_audio_spatial, anchor, interactivity, mesh_linking_dataset; avatar folder empty)</td>
+</tr>
+<tr>
+<td>Reference software (pympegsd)</td>
+<td>live repository not accessible; ISO electronic insert reference-v3.0 read (not executed)</td>
+</tr>
+<tr>
+<td>MPEG glTF-validator (conformance software)</td>
+<td>live repository not accessible; ISO electronic insert 23090-24-gltf-validator-1.1.1 read (not executed)</td>
+</tr>
+<tr>
+<td>Carriage library (SDCarriageLibrary)</td>
+<td>live repository not accessible; ISO electronic insert carriage-1.0 listed</td>
+</tr>
+<tr>
+<td>Pipelines</td>
+<td>no MPEG GitLab credential available to the audit</td>
+</tr>
+<tr>
+<td>3RScan and 3DSSG to glTF conversion tool</td>
+<td>no MPEG GitLab credential available to the audit</td>
+</tr>
+<tr>
+<td>MPEGGroup/Scene-Description</td>
+<td>GitHub API; default branch main; open PR 21 (light extensions), open issues 6, 12, 25; Pages legacy build from main:/docs</td>
+</tr>
+<tr>
+<td>MPEGGroup/glTF</td>
+<td>GitHub API; branches dev/ and rel/ for MPEG_GS, MPEG_anchor, MPEG_haptic, MPEG_interactivity, MPEG_lighting, MPEG_material_stereo, MPEG_node_avatar, MPEG_primitive_V3C, MPEG_sampler_ycbcr</td>
+</tr>
+<tr>
+<td>MPEGGroup/glTF-Validator</td>
+<td>GitHub API; PR 1 "First set of MPEG extensions integrated in gltf-validator tool" open, head e779804, six extensions (MPEG_media, MPEG_accessor_timed, MPEG_buffer_circular, MPEG_texture_video, MPEG_primitive_V3C, MPEG_sampler_YCbCr), no review</td>
+</tr>
+<tr>
+<td>MPEGGroup/AhG-Scene-Description</td>
+<td>GitHub API; last push 2020-01-23; open issues 1 and 2</td>
+</tr>
+<tr>
+<td>ISO/IEC 23090-14 electronic inserts</td>
+<td>directory listing of ed-2/en and ed-2/en/amd/1</td>
+</tr>
+<tr>
+<td>ISO/IEC 23090-24 electronic inserts</td>
+<td>directory listing of ed-1/en and ed-1/en/amd/1; archives read, not executed</td>
+</tr>
+<tr>
+<td>KhronosGroup/glTF</td>
+<td>GitHub API; PRs 2203 and 2267 merged; PRs 2502, 2503, 2535, 2536, 2554, 2573, 2574, 2575, 2576 open</td>
+</tr>
+<tr>
+<td>KhronosGroup/glTF-Community</td>
+<td>GitHub API; PR 11 (prefix registration) open; main at 98d8fc9</td>
+</tr>
+<tr>
+<td>KhronosGroup/glTF-Validator</td>
+<td>GitHub API (fork relationship of MPEGGroup/glTF-Validator)</td>
+</tr>
+<tr>
+<td>mpeg-sd.org</td>
+<td>three public pages read; no outgoing links</td>
+</tr>
+<tr>
+<td>5G-MAG XR Media Integration (Reference Tools)</td>
+<td>public documentation and GitHub API (see docs/implementations.md)</td>
+</tr>
+</tbody>
+</table>
+</main><script src="../assets/preview.js"></script></body></html>

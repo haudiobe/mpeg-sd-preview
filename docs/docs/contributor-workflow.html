@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Contributor workflow</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html" class="here">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/contributor-workflow.md</div>
+<h1 id="contributor-workflow">Contributor workflow</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>This is a one-page path from an idea to a registered, implemented and validated extension. It is a short
+guide; the detailed procedures are in <a href="../docs/extension-development.html">extension-development.md</a> and
+<a href="../docs/lifecycle.html">lifecycle.md</a> for Part 14, and in <a href="../docs/part24.html">part24.md</a> for Part 24. The MPEG output documents
+remain authoritative until WG 3 adopts this environment.</p>
+<pre><code class="language-text"> Part 14 (specification)                          Part 24 (software and tests)
+ ───────────────────────                          ────────────────────────────
+ 1 Proposal + overlap analysis ── test scenario ──► scenario agreed (GitLab test-assets)
+ 2 TuC → WD/CD (schema, semantics,
+   processing model, conformance)
+ 3 Technology added at meeting N ───────────────► example content    by N+1 (GitLab assets)
+                                                  reference impl.    by N+2 (GitLab reference)
+                                                  validator rules    by N+2 (GitLab validator)
+ 4 MPEG approval, ISO stage snapshot
+ 5 Public package in this repository ◄──────────── status shown in the register and extension pages
+ 6 Khronos glTF-Community submission
+ 7 Maintenance (defects, discrepancies, amendments)
+</code></pre>
+<h2 id="steps">Steps</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Where</th>
+<th>Evidence that shows up here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Propose</td>
+<td>Issue form <strong>Technology proposal</strong>; an MPEG input contribution with a use case, scope, dependencies and an overlap analysis against Khronos and MPEG extensions; issue form <strong>Test scenario</strong></td>
+<td>This repository (public summary); MPEG document system</td>
+<td>Proposal issue; scenario issue</td>
+</tr>
+<tr>
+<td>2 Develop</td>
+<td>Schema, semantics, processing model and conformance requirements in the TuC, then in the WD/CD. One development branch per feature</td>
+<td>MPEG GitLab; MPEG documents</td>
+<td>Register entry at stage <em>development</em></td>
+</tr>
+<tr>
+<td>3 Deliver for Part 24</td>
+<td>Example content within one meeting; reference implementation and validator rules (positive and negative cases) within two meetings; test assets with a README and Git LFS</td>
+<td>MPEG GitLab (<a href="../docs/part24.html">part24.md</a>)</td>
+<td>Deliverable status in the extension page (verified, in review, claimed, not found, unknown)</td>
+</tr>
+<tr>
+<td>4 Approve</td>
+<td>WG 3 approval; immutable tag of the ISO-stage snapshot</td>
+<td>MPEG GitLab; MPEG output documents</td>
+<td>Register: MPEG approval, ISO stage</td>
+</tr>
+<tr>
+<td>5 Publish</td>
+<td>Public package (README, schema) once eligible for publication</td>
+<td>This repository (pull request; <a href="../docs/publication.html">publication.md</a>)</td>
+<td>Extension folder; register stage <em>published</em></td>
+</tr>
+<tr>
+<td>6 Register with Khronos</td>
+<td>Package from the ISO-tagged source, submitted by the designated representative under WG 3 N1891</td>
+<td>KhronosGroup/glTF-Community (<a href="../docs/khronos-submission.html">khronos-submission.md</a>)</td>
+<td>Register: Khronos state, pull request</td>
+</tr>
+<tr>
+<td>7 Maintain</td>
+<td>Defects, normative discrepancies, implementation feedback; amendments for normative changes</td>
+<td>Issue forms; MPEG contributions</td>
+<td>Known gaps in the extension page; <a href="../docs/known-discrepancies.html">known-discrepancies.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="implementation-experience-from-outside-mpeg">Implementation experience from outside MPEG</h2>
+<p>Independent implementations, for example the 5G-MAG Reference Tools, are welcome evidence that an extension can be
+implemented. Report them with the <strong>Implementation evidence</strong> form. They are recorded as external implementation
+experience and do not replace the Part 24 deliverables. If external code or content is to become MPEG reference
+software or a test asset, it goes through an MPEG input contribution and the Part 24 procedures, including
+licensing (<a href="../docs/ecosystem.html">ecosystem.md</a>).</p>
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility in this workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proponent / extension coordinator</td>
+<td>Owns the proposal and the package; delivers or tracks the Part 24 deliverables</td>
+</tr>
+<tr>
+<td>Part 24 editors, GitLab managers</td>
+<td>Accept merge requests; manage access to MPEG GitLab</td>
+</tr>
+<tr>
+<td>Register maintainer</td>
+<td>Records status and evidence in <code>registry/</code>; keeps the views generated</td>
+</tr>
+<tr>
+<td>Scene Description BoG chair</td>
+<td>Reviews progress at each meeting; coordinates Khronos registration</td>
+</tr>
+<tr>
+<td>WG 3</td>
+<td>Decides on content and publication; under N1771 3.1 a feature without its deliverables is expected to be removed (the N1896 draft proposes a recorded WG 3 decision)</td>
+</tr>
+</tbody>
+</table>
+<p>Role definitions: <a href="../docs/governance.html">governance.md</a>.</p>
+</main><script src="../assets/preview.js"></script></body></html>

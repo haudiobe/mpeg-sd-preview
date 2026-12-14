@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Operating the platform</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/operations.md</div>
+<h1 id="operating-the-platform">Operating the platform</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.</p>
+<p>Back to <a href="../PROCEDURES.html">PROCEDURES.md</a>. For register maintainers, chairs,
+editors and extension coordinators. Contributors start at the
+<a href="../index.html#start-here">README</a>.</p>
+<h2 id="principles">Principles</h2>
+<ol>
+<li><strong>The ISO/IEC text and WG 3 decisions prevail.</strong> This repository records and
+   checks; it does not decide. Approvals are records of human decisions.</li>
+<li><strong>One source of truth per kind of information</strong> (register, lifecycle model,
+   milestones, requirements); every view is generated
+   (<a href="../index.html#sources-of-truth">README</a>).</li>
+<li><strong>Public by default, restricted by rule.</strong> Only information eligible for
+   publication is stored here; restricted information stays in controlled WG 3
+   storage (<a href="../docs/publication.html">publication</a>).</li>
+<li><strong>Timely visibility.</strong> Approved extensions are made visible to Khronos and the
+   public as soon as a publication basis exists; the dashboard and the weekly
+   report show what is waiting and for whom.</li>
+<li><strong>Automation reports, humans act.</strong> Workflows validate, report and label for
+   completeness; they never publish, submit, approve, merge or change a stage
+   (<a href="../docs/automation.html">automation</a>).</li>
+</ol>
+<h2 id="roles">Roles</h2>
+<p>The roles are defined in <a href="../docs/governance.html#2-roles">governance</a> and in
+<code>registry/lifecycle.yaml</code> (<code>roles</code>). Names of role holders are published only
+when WG 3 publishes them.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Operational duties here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Register maintainer</td>
+<td>Reviews register pull requests; runs the checks with the restricted record before publication-relevant merges; regenerates views; keeps labels and the project board aligned</td>
+</tr>
+<tr>
+<td>BoG chair</td>
+<td>Sets <code>human-approval:confirmed</code> on procedure changes after WG 3 decisions; prepares the meeting report</td>
+</tr>
+<tr>
+<td>Gate approver</td>
+<td>Approves publication and external submission (<a href="../docs/submission-approval-gate.html">gate</a>); records approvals</td>
+</tr>
+<tr>
+<td>Extension coordinator</td>
+<td>Keeps the entry's checklist evidence current; answers Khronos review comments through the tracking issue</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Records ISO stages, snapshot tags and missing-deliverable notes</td>
+</tr>
+<tr>
+<td>Liaison officer</td>
+<td>Raises external dependencies through the MPEG–Khronos liaison process</td>
+</tr>
+</tbody>
+</table>
+<h2 id="meeting-cycle">Meeting cycle</h2>
+<p>Before each MPEG meeting:</p>
+<ol>
+<li>Run <code>python -I tools/weekly_report.py</code> and <code>python -I tools/deadlines.py --meeting &lt;n&gt;</code>;
+   check due and overdue delivery obligations and the Khronos status.</li>
+<li>Review the project and time-plan information (<code>docs/projects.md</code>), taking the
+   status from the ISO project pages and the WG 3 output documents; historical
+   statuses are not carried forward.</li>
+<li>Prepare the meeting report from <a href="../templates/meeting-report.html">templates/meeting-report.md</a>,
+   including prefix, CLA, pull-request and blocker status and validator progress.</li>
+</ol>
+<p>At the meeting: WG 3 decisions on stages, missing deliverables, exceptions and
+publication are taken in the usual way and recorded in output documents.</p>
+<p>After the meeting: record the decisions in the register through pull requests
+(approval records cite the output documents), update <code>registry/milestones.yaml</code>
+with confirmed meeting dates, and close or relabel issues.</p>
+<p>Public comments raised in this repository during a ballot are input for
+national bodies and editors; formal ballot comments are made by national bodies
+through the ISO process (<a href="../docs/lifecycle.html#high-level-workflow">lifecycle</a>).</p>
+<h2 id="repositories">Repositories</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Visibility</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MPEGGroup/Scene-Description</td>
+<td>public</td>
+<td>procedures, register, dashboard, extension packages, issues</td>
+</tr>
+<tr>
+<td>MPEGGroup/glTF</td>
+<td>public</td>
+<td>submission branches for Khronos pull requests</td>
+</tr>
+<tr>
+<td>MPEG internal repositories (extension packages, glTF fork)</td>
+<td>MPEG members</td>
+<td>development branches and stage tags</td>
+</tr>
+<tr>
+<td>WG 3 document system</td>
+<td>MPEG members</td>
+<td>output documents, input contributions, restricted record</td>
+</tr>
+<tr>
+<td>KhronosGroup/glTF-Community</td>
+<td>public</td>
+<td>hosted vendor extensions</td>
+</tr>
+</tbody>
+</table>
+<p>Details: <a href="../docs/governance.html#3-repository-responsibilities">governance</a>.</p>
+<h2 id="register-changes">Register changes</h2>
+<ol>
+<li>Edit <code>registry/extensions.yaml</code> in a branch. For a stage change, record the
+   checklist evidence and approval records first, then check:
+   <code>python -I tools/lifecycle.py transition &lt;id&gt; &lt;stage&gt;</code>.</li>
+<li>Run the checks: <code>python -I tools/registry_report.py --check</code>,
+   <code>python -I tools/lifecycle.py check</code>, <code>python -I tools/deps_check.py</code>,
+   <code>python -I tools/publication_check.py</code>.</li>
+<li>Regenerate the views: <code>python -I tools/registry_report.py</code>,
+   <code>python -I tools/dashboard.py</code>, <code>python -I tools/traceability.py</code>.</li>
+<li>Open a pull request with the register or procedures template. The quality gate
+   lists the human approvals needed; a maintainer sets
+   <code>human-approval:confirmed</code> after checking them.</li>
+<li>Before merging anything that changes publication-relevant content, the
+   register maintainer runs
+   <code>python -I tools/publication_check.py --restricted &lt;record&gt; --commits &lt;base&gt;..HEAD</code>
+   locally with the restricted record (never in CI).</li>
+</ol>
+<h2 id="labels-milestones-and-the-project-board">Labels, milestones and the project board</h2>
+<p>The label set is in <a href="../.github/labels.yml">.github/labels.yml</a>; per-extension
+labels <code>ext:&lt;identifier&gt;</code> are derived from the register. Milestones come from
+<a href="../registry/milestones.yaml">registry/milestones.yaml</a>. The project board
+(fields and views) is described in <a href="../.github/project.yml">.github/project.yml</a>.</p>
+<p>Initial setup, after WG 3 adoption and by a repository administrator:</p>
+<pre><code>python -I tools/bootstrap_github.py --repo MPEGGroup/Scene-Description          # read-only plan against the live state
+python -I tools/bootstrap_github.py --repo MPEGGroup/Scene-Description --restricted &lt;record&gt; \
+    --apply --confirm MPEGGroup/Scene-Description                               # labels and milestones
+python -I tools/bootstrap_github.py ... --apply --confirm ... --issues          # seed issues (public!)
+python -I tools/bootstrap_github.py --project                                   # prints the project commands
+</code></pre>
+<p>The tool is idempotent: re-running it creates only what is missing and never
+deletes or closes anything. Seed issues carry a marker and are created once.</p>
+<h2 id="issue-forms">Issue forms</h2>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technology proposal</td>
+<td>new technology before the TuC</td>
+</tr>
+<tr>
+<td>Extension development</td>
+<td>lifecycle tracking of one extension</td>
+</tr>
+<tr>
+<td>Technical defect</td>
+<td>defects in schemas, examples, tools, pages</td>
+</tr>
+<tr>
+<td>Normative discrepancy</td>
+<td>published text, schema and repository disagree</td>
+</tr>
+<tr>
+<td>Publication</td>
+<td>publication gate preparation</td>
+</tr>
+<tr>
+<td>Khronos submission</td>
+<td>prefix, migration, submissions, Khronos review</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>reference software and validator</td>
+</tr>
+<tr>
+<td>Conformance</td>
+<td>conformance material, scenarios, assets</td>
+</tr>
+<tr>
+<td>Procedure change</td>
+<td>changes to procedures, model, schema, automation</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>changes to published extensions</td>
+</tr>
+</tbody>
+</table>
+<p>The forms replace the earlier nine forms of this proposal (new extension,
+extension update, Khronos migration, Khronos registration, validator,
+conformance and test assets, normative maintenance, licensing and provenance,
+external review); their fields are carried into the forms above.</p>
+<h2 id="public-and-internal-views">Public and internal views</h2>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Where</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public dashboard</td>
+<td>README and <code>site/</code></td>
+<td>public register only</td>
+</tr>
+<tr>
+<td>Public status pages</td>
+<td><code>docs/status/</code></td>
+<td>public register only</td>
+</tr>
+<tr>
+<td>Internal status views</td>
+<td>generated locally with <code>--restricted</code>, outside every repository</td>
+<td>public register + restricted record</td>
+</tr>
+<tr>
+<td>Internal issues and evidence</td>
+<td>WG 3 document system</td>
+<td>restricted material</td>
+</tr>
+</tbody>
+</table>
+<p>The rules are in <a href="../docs/publication.html#6-operational-channels">publication</a>.</p>
+<h2 id="retiring-duplicate-spreadsheets">Retiring duplicate spreadsheets</h2>
+<p>Operational spreadsheets that duplicate the register are retired after WG 3
+adoption: the register maintainer compares them field by field with the register,
+records differences as register changes or decisions, freezes the spreadsheet
+(read-only, with a pointer to this repository), runs both in parallel for one
+meeting cycle, and archives the frozen copy in the WG 3 document system.</p>
+</main><script src="../assets/preview.js"></script></body></html>

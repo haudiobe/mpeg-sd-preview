@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Known discrepancies</title><style>body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
+.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
+th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
+code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
+pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
+nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
+nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
+</style></head>
+<body><nav class="top"><a href="../index.html">Home</a><a href="../index.html#1-introduction">Learn</a><a href="../docs/extensions/index.html">Extensions</a><a href="../docs/implementations.html">Implementations</a><a href="../docs/gaps.html">Missing deliverables</a><a href="../docs/khronos-status.html">Khronos</a><a href="../docs/contributor-workflow.html">Contribute</a><a href="../docs/part24.html">Part 24</a><a href="../docs/repositories.html">Repositories</a><a href="../site/index.html">Dashboard</a></nav><div class="banner" role="note"><b>Proposal for WG 3 discussion — not an adopted MPEG procedure.</b> Preview of the proposed MPEGGroup/Scene-Description contributor environment, built from commit <a href="https://github.com/MPEGGroup/Scene-Description/commit/c949efd01e5b4ea43ae8dbd8de360d4a9a0141a3"><code>c949efd</code></a> of <a href="https://github.com/MPEGGroup/Scene-Description/pull/27">draft pull request #27</a>. The ISO/IEC text and the WG 3 procedures remain authoritative.</div>
+<main><div class="crumbs"><a href="../index.html">MPEGGroup/Scene-Description</a> / docs/known-discrepancies.md</div>
+<h1 id="known-discrepancies">Known discrepancies</h1>
+<p>Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3. Checked 2026-12-11.</p>
+<p>These are public discrepancies between the standard, published software, this repository and external
+implementations. Each one has a proposed resolution and a responsible role.</p>
+<ul>
+<li>Normative questions are <strong>not</strong> corrected here. They need a WG 3 decision (or an ISO/IEC maintenance action), and
+  the ISO/IEC text prevails.</li>
+<li>External resources are changed only by their maintainers. Reporting to them needs the BoG chair's agreement.</li>
+</ul>
+<p>Report a new discrepancy with the issue form <strong>Normative discrepancy</strong> or <strong>Technical defect</strong>.</p>
+<p>Type: <em>editorial</em> (wording, names in documentation), <em>technical</em> (software or schema defect without a change of
+normative meaning), <em>normative</em> (needs a decision on the normative text).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Discrepancy</th>
+<th>Sources</th>
+<th>Proposed resolution</th>
+<th>Responsible</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KD-01</td>
+<td>The published conformance software registers the YCbCr sampler extension as <code>MPEG_sampler_YCbrCr</code>, so documents using <code>MPEG_sampler_YCbCr</code> are not validated against its rules</td>
+<td>ISO/IEC 23090-24 Amd 1 electronic insert, validator 1.1.1 <code>mpeg_sampler_ycbcr.dart</code>; ISO/IEC 23090-14:2025</td>
+<td>Fix the identifier in the MPEG GitLab validator; add a unit test with the normative name; treat it as a Part 24 corrigendum or the next amendment</td>
+<td>Part 24 editors</td>
+<td>technical</td>
+</tr>
+<tr>
+<td>KD-02</td>
+<td>The reference software README lists extensions by informal names (<code>MPEG_video_texture</code>, <code>MPEG_circular_buffer</code>, <code>MPEG_timed_accessor</code>, <code>MPEG_spatial_audio</code>, <code>MPEG_recommended_viewport</code>). The code also defines an extra identifier <code>MPEG_material_haptic</code> and has the misspelling <code>MPEG_primtive_V3C</code> in an error message</td>
+<td>ISO/IEC 23090-24 Amd 1 electronic insert, reference-v3.0</td>
+<td>Use the normative identifiers in the README and messages; check whether <code>MPEG_material_haptic</code> is a leftover alias and remove it if so</td>
+<td>Part 24 editors</td>
+<td>editorial (README); technical (alias)</td>
+</tr>
+<tr>
+<td>KD-03</td>
+<td><code>MPEG_lights_texture_based.schema.json</code> is empty (0 bytes) in this repository and in the ISO/IEC 23090-14:2025 electronic insert (<code>ed-2/en/MPEG_lighting/schema/</code>); the ISO/IEC 23090-14:2025/Amd 1 electronic insert has a complete schema</td>
+<td>This repository; ISO Standards Maintenance Portal (ed-2 and ed-2/amd/1)</td>
+<td>Replace the file in this repository with the published Amd 1 schema in a reviewed pull request (open item on register entry 13); inform ISO/IEC through the Part 14 editor that the 2nd-edition insert file is empty</td>
+<td>Extension coordinator (lighting); Part 14 editor</td>
+<td>technical</td>
+</tr>
+<tr>
+<td>KD-04</td>
+<td>Interactivity schemas in this repository reference <code>MPEG_scene_interactivity.hapticActionNode.schema.json</code> and <code>MPEG_scene_interactivity.hapticActionMedia.schema.json</code>, but the files are named <code>MPEG_interactivity.*</code></td>
+<td><code>MPEG_interactivity/schema/</code> in this repository</td>
+<td>Align the references with the file names of the published package; check the result against the ISO/IEC schemas</td>
+<td>Extension coordinator (interactivity)</td>
+<td>technical</td>
+</tr>
+<tr>
+<td>KD-05</td>
+<td>The <code>MPEG_anchor</code> README describes a property <code>coordinates</code>, while the schema defines <code>coordinate</code> and requires <code>geoCoordinate</code></td>
+<td><code>MPEG_anchor/README.md</code> and <code>MPEG_anchor/schema/MPEG_anchor.trackable.schema.json</code> in this repository</td>
+<td>Compare both with the ISO/IEC 23090-14 text and correct the one that deviates; not changed until confirmed</td>
+<td>Extension coordinator (anchor); WG 3 if the ISO/IEC text is ambiguous</td>
+<td>normative (until the text is checked)</td>
+</tr>
+<tr>
+<td>KD-06</td>
+<td>An external validator reports that the <code>MPEG_viewport_recommended</code> schema requires a <code>viewports</code> array, while the text describes the viewport structure differently</td>
+<td>5G-MAG validator (rt-xr-content PR 45, closed); <code>MPEG_viewport_recommended/schema/</code></td>
+<td>Check against the ISO/IEC 23090-14:2025 table; record the result in the register</td>
+<td>Extension coordinator; register maintainer</td>
+<td>normative (unverified)</td>
+</tr>
+<tr>
+<td>KD-07</td>
+<td>WG 3 N1771 writes <code>MPEG_video_texture</code> in its test scenario example; the normative identifier is <code>MPEG_texture_video</code></td>
+<td>WG 3 N1771 clause 3.1; ISO/IEC 23090-14</td>
+<td>Correct in the successor document (N1897)</td>
+<td>Part 24 procedure editor</td>
+<td>editorial</td>
+</tr>
+<tr>
+<td>KD-08</td>
+<td>WG 3 N1835 lists gitlab.com <code>mpeg-i/scene-description</code> projects (including "MPEG Trimesh" reference software). WG 3 N1771 (approved 2026-06) lists the MPEG GitLab projects under <code>git.mpeg.expert/MPEG/Systems/SceneDescription</code>. The gitlab.com group is not publicly visible</td>
+<td>WG 3 N1835 clause 7; WG 3 N1771 clause 5.5; this repository's earlier conformance page</td>
+<td>Use the N1771 locations (done in <a href="../docs/conformance.html">conformance.md</a> and <a href="../docs/repositories.html">repositories.md</a>); N1896 to point to N1771 / N1897</td>
+<td>Procedure editor</td>
+<td>editorial</td>
+</tr>
+<tr>
+<td>KD-09</td>
+<td>5G-MAG documentation uses <code>MPEG_accessor_timer</code>, <code>MPEG_avatar</code> and <code>MPEG_light_punctual</code>, and lists <code>MPEG_node_interactivity.type</code> as an extension; the code uses the normative identifiers</td>
+<td>5G-MAG Getting-Started XR scope page; 5G-MAG code</td>
+<td>Suggest to 5G-MAG to use <code>MPEG_accessor_timed</code>, <code>MPEG_node_avatar</code>, <code>MPEG_lights_punctual</code>, and to treat <code>type</code> as a property</td>
+<td>BoG chair (liaison, when agreed)</td>
+<td>editorial (external)</td>
+</tr>
+<tr>
+<td>KD-10</td>
+<td>5G-MAG components cite ISO/IEC 23090-14:2024(E), the 2nd edition draft, or the 2023 edition; the published edition is ISO/IEC 23090-14:2025</td>
+<td>5G-MAG pull requests and code comments; ISO/IEC 23090-14:2025</td>
+<td>Suggest re-baselining clause references against the 2025 text and Amd 1</td>
+<td>BoG chair (liaison, when agreed)</td>
+<td>editorial (external)</td>
+</tr>
+<tr>
+<td>KD-11</td>
+<td>The 5G-MAG scene validator proposed in rt-xr-content PR 45 is not available: that pull request was closed without merge on 2026-10-24</td>
+<td>GitHub</td>
+<td>Record the current state at MPEG 157; the follow-up is 5G-MAG/glTF-Validator PR 9</td>
+<td>Contribution authors</td>
+<td>editorial</td>
+</tr>
+<tr>
+<td>KD-12</td>
+<td>The MPEG glTF-validator stores extensions in lower-case directories (<code>MPEG_primitive_v3c</code>, <code>MPEG_sampler_ycbcr</code>). The registered identifiers in its code are the normative ones, except KD-01</td>
+<td>MPEGGroup/glTF-Validator PR 1; validator 1.1.1</td>
+<td>Optional: align directory names with the identifiers</td>
+<td>Validator contributors</td>
+<td>editorial</td>
+</tr>
+<tr>
+<td>KD-13</td>
+<td>The N1896 editor's draft says the ISO process of ISO/IEC 23090-24/Amd 1 is ongoing; the Amd 1 electronic inserts have been on the ISO site since 2026-07-02</td>
+<td>WG 3 N1896 editor's draft clause 2; ISO Standards Maintenance Portal</td>
+<td>Confirm the stage from ISO project 87584 and update clause 2 and this README</td>
+<td>Procedure editor</td>
+<td>editorial</td>
+</tr>
+<tr>
+<td>KD-14</td>
+<td>WG 3 N1771 mixes automatic and typed clause numbers. As rendered, clause 5 has 5.3 Merge request template, 5.4 Scenarios, 5.5 Summary logistics and 5.6 Coordinators, but the note in clause 2.2 refers to "clause 5.4" for the test asset coordinators</td>
+<td>WG 3 N1771 (MDS 26163)</td>
+<td>This repository cites the rendered numbers (5.5 for the repository table and asset upload, 5.6 for coordinators). N1897 to use automatic numbering and fix the cross-reference</td>
+<td>Part 24 procedure editor</td>
+<td>editorial</td>
+</tr>
+</tbody>
+</table>
+</main><script src="../assets/preview.js"></script></body></html>
