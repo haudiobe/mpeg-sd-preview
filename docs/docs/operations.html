@@ -153,10 +153,10 @@ through the ISO process (<a href="../docs/lifecycle.html#high-level-workflow">li
    locally with the restricted record (never in CI).</li>
 </ol>
 <h2 id="labels-milestones-and-the-project-board">Labels, milestones and the project board</h2>
-<p>The label set is in <a href="../.github/labels.yml">.github/labels.yml</a>; per-extension
+<p>The label set is in <a href="../github/labels.yml">.github/labels.yml</a>; per-extension
 labels <code>ext:&lt;identifier&gt;</code> are derived from the register. Milestones come from
 <a href="../registry/milestones.yaml">registry/milestones.yaml</a>. The project board
-(fields and views) is described in <a href="../.github/project.yml">.github/project.yml</a>.</p>
+(fields and views) is described in <a href="../github/project.yml">.github/project.yml</a>.</p>
 <p>Initial setup, after WG 3 adoption and by a repository administrator:</p>
 <pre><code>python -I tools/bootstrap_github.py --repo MPEGGroup/Scene-Description          # read-only plan against the live state
 python -I tools/bootstrap_github.py --repo MPEGGroup/Scene-Description --restricted &lt;record&gt; \

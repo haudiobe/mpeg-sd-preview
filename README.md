@@ -29,6 +29,8 @@ The site in `docs/` is the portable build of the source commit. Only the followi
 - six links to repository folders (`docs/`, `docs/status/`, `tools/`, `templates/`, `migration/edition1/`), which
   GitHub shows as a folder but a static host cannot serve, point to the same folders on GitHub at the source
   commit;
+- GitHub Pages does not serve folders whose name starts with a dot, so `.github/` (issue forms, pull-request
+  templates, labels, project board) is served as `github/`, and the relative links to it are adjusted;
 - `VIEWING.txt` (instructions for opening the copy from disk) and the build marker are left out; `.nojekyll` is
   added so the files are served as they are.
 
