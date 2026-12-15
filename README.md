@@ -1,5 +1,9 @@
 # MPEG Scene Description contributor environment: preview
 
+> **Retired on 2026-12-15.** The official website is https://mpeggroup.github.io/Scene-Description/
+> (source: [MPEGGroup/Scene-Description](https://github.com/MPEGGroup/Scene-Description)). The landing page of
+> this preview now links there; the other pages are an unmaintained older copy.
+
 **Proposal for WG 3 discussion — not an adopted MPEG procedure.**
 
 Preview: https://haudiobe.github.io/mpeg-sd-preview/
